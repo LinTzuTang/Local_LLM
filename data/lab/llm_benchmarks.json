@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "uses": {
   "columns": {
    "zh": [
@@ -71,6 +71,23 @@
    },
    {
     "zh": [
+     "中文辦公寫作（公告、email、摘要）",
+     "Gemma 4 31B；只限內部使用可用 Qwen3.8 27B",
+     "平均 4.0／4.18 分（1～5）、檢查點 115／127（共 140）；地端常補上原文沒有的日期、數字，寄出前要有人看過",
+     "Haiku 5.5 4.59、Sonnet 5.5 4.51"
+    ],
+    "en": [
+     "Chinese office writing (notices, email, summaries)",
+     "Gemma 4 31B; for internal use only, Qwen3.8 27B",
+     "Average 4.0 / 4.18 (1-5), checkpoints 115 / 127 of 140; local models often add dates and numbers the source lacks, so have someone read it before it goes out",
+     "Haiku 5.5 4.59, Sonnet 5.5 4.51"
+    ],
+    "tests": [
+     "zh_writing"
+    ]
+   },
+   {
+    "zh": [
      "自己查資料、做很多步",
      "Qwen3.8 27B（只限內部使用，有中國立場）",
      "搜尋與記憶 92.3%；AA 的多步驟評測也是小模型前段",
@@ -108,30 +125,31 @@
     "zh": [
      "寫短程式（從零寫）",
      "Gemma 4 31B／26B",
-     "LiveCodeBench 51/60",
-     "未跑"
+     "LiveCodeBench 51/60；用中文問程式題 31／33、34／32（58 題，英文／繁中）",
+     "中文程式題 Sonnet 5.5 38／34、Haiku 5.5 33／35"
     ],
     "en": [
      "Short programs from scratch",
      "Gemma 4 31B / 26B",
-     "LiveCodeBench 51/60",
-     "Not run"
+     "LiveCodeBench 51/60; coding questions in Chinese 31 / 33 and 34 / 32 (58 questions, English / Traditional Chinese)",
+     "Coding questions in Chinese: Sonnet 5.5 38 / 34, Haiku 5.5 33 / 35"
     ],
     "tests": [
-     "lcb"
+     "lcb",
+     "ncb"
     ]
    },
    {
     "zh": [
      "Coding agent（改既有程式）",
      "維持 qwen3.6:35b-a3b-coding；Qwen3.8 27B 同級",
-     "Aider 都是 47/75，固定任務 3/3；競賽題會想不停，所以一定要讓它能跑測試再改",
+     "Aider 都是 47/75，固定任務 3/3；競賽題會想不停，所以一定要讓它能跑測試再改。Aider 一律是用溫度 0 跑的（11-30 發現），這兩個模型很少繞圈、影響小；7 個模型 11-30 起用模型預設取樣重跑，跑完再確認",
      "—"
     ],
     "en": [
      "Coding agent (editing existing code)",
      "Keep qwen3.6:35b-a3b-coding; Qwen3.8 27B is on a par",
-     "Aider 47/75 for both, fixed tasks 3/3; it overthinks contest problems, so always let it run the tests and revise",
+     "Aider 47/75 for both, fixed tasks 3/3; it overthinks contest problems, so always let it run the tests and revise. Every Aider run used temperature 0 (found 11-30); these two seldom loop and are unaffected, while Inkling and Nanbeige, which loop, are underrated: being checked",
      "—"
     ],
     "tests": [
@@ -227,7 +245,7 @@
     ]
    }
   ],
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "note": {
    "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
    "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
@@ -1214,12 +1232,8 @@
     "zh": "「多步驟測試」可以現場跑搜尋題（要開雲端開關）與記憶題。",
     "en": "Multi-step mode runs the search questions (Cloud switch on) and the memory questions live."
    },
-   "date": "2026-11-28",
-   "status": "running",
-   "pending": {
-    "zh": "11-28 重跑中：Nanbeige4.3 33B 記憶 6 題（Ollama 當掉）、Muse Glimmer 30B 搜尋 2 題（context 不夠）",
-    "en": "Being rerun (11-28): 6 memory questions of Nanbeige4.3 33B (Ollama crashed) and 2 search questions of Muse Glimmer 30B (context too small)"
-   },
+   "date": "2026-11-29",
+   "status": "done",
    "columns": {
     "zh": [
      "模型",
@@ -1318,20 +1332,20 @@
     {
      "where": "local",
      "zh": [
-      "Muse Glimmer 30B（Mac，11-25；有摘要搜尋 2 題因 context 不夠失敗，11-28 重跑中）",
-      "87.7%",
-      "16/20",
+      "Muse Glimmer 30B（Mac，11-25；有摘要搜尋 2 題 11-29 在 GPU 主機以 context 65,536 重跑）",
+      "89.2%",
+      "17/20",
       "12／15／14",
       "11/20",
-      "22.6 秒（Mac）"
+      "22.5 秒（Mac）"
      ],
      "en": [
-      "Muse Glimmer 30B (Mac, 11-25; 2 search questions failed on too small a context, being rerun 11-28)",
-      "87.7%",
-      "16/20",
+      "Muse Glimmer 30B (Mac, 11-25; 2 search questions rerun on the GPU machine at context 65,536 on 11-29)",
+      "89.2%",
+      "17/20",
       "12 / 15 / 14",
       "11/20",
-      "22.6 s (Mac)"
+      "22.5 s (Mac)"
      ]
     },
     {
@@ -1432,20 +1446,20 @@
     {
      "where": "local",
      "zh": [
-      "Nanbeige4.3 33B（GPU 主機，11-26；暫定：記憶 6 題 Ollama 當掉，11-28 補跑中）",
-      "69.2%",
+      "Nanbeige4.3 33B（GPU 主機，11-26；記憶 6 題 Ollama 當掉，11-29 補跑後仍有 2 題當掉、算錯）",
+      "73.8%",
       "12/20",
-      "10／12／11",
+      "12／13／11",
       "8/20",
-      "15.0 秒（GPU 主機）"
+      "14.5 秒（GPU 主機）"
      ],
      "en": [
-      "Nanbeige4.3 33B (GPU machine, 11-26; provisional: 6 memory questions hit an Ollama crash, being rerun 11-28)",
-      "69.2%",
+      "Nanbeige4.3 33B (GPU machine, 11-26; 6 memory questions hit an Ollama crash; 2 still crashed in the 11-29 rerun and count as wrong)",
+      "73.8%",
       "12/20",
-      "10 / 12 / 11",
+      "12 / 13 / 11",
       "8/20",
-      "15.0 s (GPU machine)"
+      "14.5 s (GPU machine)"
      ]
     },
     {
@@ -3060,11 +3074,11 @@
     "zh": "平台上不能現場跑（要 Docker 與六種語言的環境）。",
     "en": "Not runnable on the platform (needs Docker and six language toolchains)."
    },
-   "date": "2026-11-28",
+   "date": "2026-11-29",
    "status": "running",
    "pending": {
-    "zh": "Muse Glimmer 30B、Nanbeige4.3 33B 的設定檔漏了，11-28 用正確設定重跑中",
-    "en": "Muse Glimmer 30B and Nanbeige4.3 33B lacked their settings; being rerun with them (11-28)"
+    "zh": "下表全部是溫度 0 跑的（會想不停的模型被低估）；11-30 起 7 個模型用模型預設取樣重跑",
+    "en": "Every result below ran at temperature 0 (models prone to overthinking score too low); all 7 are being rerun with their own sampling from 11-30"
    },
    "columns": {
     "zh": [
@@ -3150,6 +3164,33 @@
     {
      "where": "local",
      "zh": [
+      "Muse Glimmer 30B（11-29 重跑）",
+      "43/75",
+      "19/75",
+      "2/9",
+      "9/13",
+      "7/16",
+      "13/16",
+      "7/11",
+      "5/10",
+      "5.2 小時（GPU 主機）"
+     ],
+     "en": [
+      "Muse Glimmer 30B (rerun 11-29)",
+      "43/75",
+      "19/75",
+      "2/9",
+      "9/13",
+      "7/16",
+      "13/16",
+      "7/11",
+      "5/10",
+      "5.2 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma 4 31B",
       "41/75",
       "18/75",
@@ -3177,33 +3218,6 @@
     {
      "where": "local",
      "zh": [
-      "Muse Glimmer 30B（11-26，設定有誤，重跑中）",
-      "37/75",
-      "13/75",
-      "5/9",
-      "9/13",
-      "4/16",
-      "10/16",
-      "5/11",
-      "4/10",
-      "26.8 小時（GPU 主機）"
-     ],
-     "en": [
-      "Muse Glimmer 30B (11-26, wrong settings, being rerun)",
-      "37/75",
-      "13/75",
-      "5/9",
-      "9/13",
-      "4/16",
-      "10/16",
-      "5/11",
-      "4/10",
-      "26.8 h (GPU machine)"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
       "Inkling 2 Mini 26B-A5B（11-24）",
       "23/75",
       "6/75",
@@ -3216,7 +3230,7 @@
       "18.4 小時（GPU 主機）"
      ],
      "en": [
-      "Inkling 2 Mini 26B-A5B（11-24）",
+      "Inkling 2 Mini 26B-A5B (11-24)",
       "23/75",
       "6/75",
       "3/9",
@@ -3254,11 +3268,38 @@
       "3/10",
       "0.4 h (GPU machine)"
      ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Nanbeige4.3 33B（11-27～11-29 重跑）",
+      "13/75",
+      "3/75",
+      "2/9",
+      "5/13",
+      "1/16",
+      "0/16",
+      "4/11",
+      "1/10",
+      "124.0 小時（多半是 Aider 重試前的等待）（GPU 主機）"
+     ],
+     "en": [
+      "Nanbeige4.3 33B (rerun 11-27 to 11-29)",
+      "13/75",
+      "3/75",
+      "2/9",
+      "5/13",
+      "1/16",
+      "0/16",
+      "4/11",
+      "1/10",
+      "124.0 h (mostly Aider waiting before retries) (GPU machine)"
+     ]
     }
    ],
    "headline": {
-    "zh": "改既有程式，Qwen3.6 35B-A3B coding 和 Qwen3.8 27B 並列第一（47/75）；coding agent 預設維持 Qwen3.6 coding。",
-    "en": "Editing existing code, Qwen3.6 35B-A3B coding and Qwen3.8 27B tie for first (47/75); the coding agent keeps Qwen3.6 coding."
+    "zh": "改既有程式，Qwen3.6 35B-A3B coding 和 Qwen3.8 27B 並列第一（47/75）；coding agent 預設維持 Qwen3.6 coding。這些是溫度 0 的結果，Inkling 改用模型預設取樣後原本全錯的 15 題過了 7 題，7 個模型重跑中。",
+    "en": "Editing existing code, Qwen3.6 35B-A3B coding and Qwen3.8 27B tie for first (47/75); the coding agent keeps Qwen3.6 coding. These ran at temperature 0: with its own sampling Inkling passed 7 of 15 exercises it had failed, so all 7 models are being rerun."
    },
    "sorted": true
   },
@@ -3634,12 +3675,8 @@
     "zh": "平台上不能現場跑這份題庫（評分要另外的測試環境）。",
     "en": "Not runnable on the platform (scoring needs its own test environment)."
    },
-   "date": "2026-11-27",
-   "status": "running",
-   "pending": {
-    "zh": "還在補測：Nanbeige4.3 33B",
-    "en": "Still being added: Nanbeige4.3 33B"
-   },
+   "date": "2026-11-29",
+   "status": "done",
    "columns": {
     "zh": [
      "模型",
@@ -3779,6 +3816,23 @@
     {
      "where": "local",
      "zh": [
+      "Nanbeige4.3 33B（GPU 主機，11-29）",
+      "28（48.3%）",
+      "30（51.7%）",
+      "7／5",
+      "240.9／191.3 秒（GPU 主機）"
+     ],
+     "en": [
+      "Nanbeige4.3 33B (GPU machine, 11-29)",
+      "28（48.3%）",
+      "30（51.7%）",
+      "7 / 5",
+      "240.9 / 191.3 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.6 35B-A3B coding（Mac，coding agent 預設）",
       "23（39.7%）",
       "29（50.0%）",
@@ -3795,8 +3849,8 @@
     }
    ],
    "headline": {
-    "zh": "用中文問程式題沒有變差：地端模型繁中和英文差 3 題以內，多半繁中還多對幾題；Qwen3.8 27B、Inkling 2 Mini 最好（繁中 35/58），和雲端 Haiku 5.5 同級。",
-    "en": "Asking coding questions in Chinese does no harm: local models stay within 3 of their English score, most a little higher; Qwen3.8 27B and Inkling 2 Mini lead (35/58 in Chinese), level with the cloud's Haiku 5.5."
+    "zh": "用中文問程式題沒有變差：地端模型繁中和英文差 3 題以內（只有 Qwen3.6 coding 繁中多 6 題，英文 13 題想到上限），多半繁中還多對幾題；Qwen3.8 27B、Inkling 2 Mini 最好（繁中 35/58），和雲端 Haiku 5.5 同級。",
+    "en": "Asking coding questions in Chinese does no harm: local models stay within 3 of their English score (except Qwen3.6 coding, 6 more in Chinese, as 13 English answers hit the length cap), most a little higher; Qwen3.8 27B and Inkling 2 Mini lead (35/58 in Chinese), level with the cloud's Haiku 5.5."
    },
    "sorted": true
   },
