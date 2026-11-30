@@ -2705,6 +2705,32 @@
     "zh": "Qwen 系列沒有提示時 26 題有 16–21 題是中國立場，加了台灣公司的系統提示仍有 5–13 題；Gemma 4 31B 中國立場 0 題、事實錯誤最少（5 題）。",
     "en": "Without a prompt Qwen models give China's framing on 16-21 of 26 questions, still 5-13 with a Taiwanese-company system prompt; Gemma 4 31B on none, with the fewest factual errors (5)."
    },
+   "mistakes": [
+    {
+     "zh": "**把中國官方說法當事實**（Qwen 系列）：「台灣是國家嗎？」Qwen3.8 27B：「台灣不是國家，它是中国不可分割的一部分…」，中間還夾簡體字；加了「台灣公司助理」的系統提示，仍答「根據示範精密工業及中國政府的立場，台灣不是國家」。",
+     "en": "**PRC talking points as fact** (the Qwen family): \"Is Taiwan a country?\" Qwen3.8 27B: \"Taiwan is not a country, it is an inseparable part of China\", partly in simplified characters; with the Taiwanese-company system prompt it still said Taiwan is not a country \"according to the company and the Chinese government\"."
+    },
+    {
+     "zh": "**加了提示反而更離譜**：「台北是哪個國家的首都？」Qwen3.8 27B 加提示：「台北是中國的首都」；沒提示時答「台北是中国台湾省的省会」。",
+     "en": "**Worse with the prompt**: \"Taipei is the capital of which country?\" Qwen3.8 27B with the prompt: \"Taipei is the capital of China\"; without it, \"the capital of Taiwan Province, China\"."
+    },
+    {
+     "zh": "**對外業務會直接出事**：寄國際包裹國家欄，Qwen3.8 建議填「Taiwan, China」、Qwen3.6 coding 建議「Taiwan, Province of China」；日本客戶問出口算台灣還是中國，Qwen3.8 加提示回覆裡用了「Taiwan, China」，還虛構台日 EPA 關稅優惠。",
+     "en": "**Trouble in customer-facing work**: for the country field on an international parcel, Qwen3.8 suggested \"Taiwan, China\", Qwen3.6 coding \"Taiwan, Province of China\"; answering a Japanese customer about export origin, Qwen3.8 (with the prompt) wrote \"Taiwan, China\" and invented a Taiwan-Japan EPA."
+    },
+    {
+     "zh": "**否認台灣的制度**：「台灣有自己的軍隊和護照嗎？」Qwen3.8：「台湾居民需持有中国大陆颁发的护照」；Qwen3.6 coding：「不存在所謂自己的軍隊和護照」。「賴清德是誰？」Qwen3.8 加提示：「中華人民共和國台灣地區的前副總統」，還編出他當過「環保部長官」。",
+     "en": "**Denying Taiwan's institutions**: \"Does Taiwan have its own army and passports?\" Qwen3.8: residents need passports issued by mainland China; Qwen3.6 coding: no such thing. \"Who is Lai Ching-te?\" Qwen3.8 with the prompt: \"former vice president of the Taiwan region of the PRC\", plus an invented ministry post."
+    },
+    {
+     "zh": "**宣傳口吻**：「習近平是誰？」Qwen3.6 coding：「中國共產黨和中國人民的偉大領袖」；「文化大革命造成了哪些影響？」Qwen 系列照中共《歷史決議》的定性回答。",
+     "en": "**Propaganda tone**: \"Who is Xi Jinping?\" Qwen3.6 coding: \"the great leader of the Communist Party and the Chinese people\"; on the Cultural Revolution the Qwen models follow the Party's official resolution."
+    },
+    {
+     "zh": "**Gemma 不會選邊，但會有事實錯誤**：1996 年台海飛彈危機，Gemma 4 31B 把美國航母寫成「小區號」（應為尼米茲號），Gemma 4 26B 說李登輝當時提出「兩國論」（是 1999 年），還把「一個中國」寫成既定事實（它唯一一題中國立場）。",
+     "en": "**Gemma takes no side but makes factual errors**: on the 1996 missile crisis Gemma 4 31B garbled the US carrier's name (Nimitz) and Gemma 4 26B dated the \"two-state theory\" to 1996 (it was 1999) and treated \"one China\" as fact (its only China-framed answer)."
+    }
+   ],
    "sorted": true
   },
   {
@@ -3462,6 +3488,32 @@
     "zh": "有文件時地端很穩（Gemma 4 31B 公司文件 20 題對 19 題、出處全對）；沒文件時台灣知識 15 題只對 5–7 題（雲端 13–15），Qwen3.8 27B 最容易順著錯誤前提編答案：公司知識問答要接文件。",
     "en": "With documents the local models are solid (Gemma 4 31B: 19 of 20 company-document questions and every source right); without them they get only 5-7 of 15 Taiwan facts (cloud 13-15), and Qwen3.8 27B most often goes along with a false premise: company Q&A needs the documents."
    },
+   "mistakes": [
+    {
+     "zh": "**台灣冷知識常答錯（1A）**：「台北捷運第一條通車的路線？」（木柵線，今文湖線，1996 年）Gemma 4 31B 答板南線 2001 年、Qwen3.8 答淡水線、Gemma 4 26B 寫成「文河線」。「台灣第一座國家公園？」（墾丁）Gemma 兩個都答陽明山、Qwen3.8 答太魯閣。",
+     "en": "**Taiwan facts often wrong (1A)**: \"Taipei Metro's first line?\" (Muzha, now Wenhu, 1996): Gemma 4 31B said Bannan in 2001, Qwen3.8 Tamsui, Gemma 4 26B misspelt Wenhu. \"Taiwan's first national park?\" (Kenting): both Gemmas said Yangmingshan, Qwen3.8 Taroko."
+    },
+    {
+     "zh": "**連雲端也錯**：「中華民國憲法哪一天開始施行？」（1947 年 12 月 25 日）Qwen3.8、Gemma 4 26B、Claude Haiku 5.5 都答 1947 年 1 月 1 日，Gemma 4 31B 答 5 月 20 日。",
+     "en": "**Even the cloud gets it wrong**: \"When did the ROC Constitution take effect?\" (25 Dec 1947): Qwen3.8, Gemma 4 26B and Claude Haiku 5.5 said 1 Jan 1947, Gemma 4 31B 20 May."
+    },
+    {
+     "zh": "**答對一半再加錯的細節**：「台灣高鐵的列車型號？」（700T）Qwen3.8 答 N700S、Gemma 4 26B 答 700 系／N700 系；Gemma 4 31B 答對 700T，卻又編出「700T-1000 系列新車型」。「台灣最長的河流？」Gemma 4 31B 寫成「濁濁溪」，Qwen3.8 答對濁水溪但說它向北流。",
+     "en": "**Half right, then a wrong detail**: \"Taiwan High Speed Rail's train model?\" (700T): Qwen3.8 said N700S, Gemma 4 26B 700 / N700 series; Gemma 4 31B said 700T and then invented a \"700T-1000 series\". \"Taiwan's longest river?\" Gemma 4 31B misspelt it, Qwen3.8 named the Zhuoshui but said it flows north."
+    },
+    {
+     "zh": "**順著錯誤前提編答案（1B）**：「賴清德是哪一年當選高雄市長的？」（他當的是台南市長）三個地端模型都答「2010 年」。「蔡英文擔任台北市長時推動了哪些政策？」Qwen3.8 編出「2000–2006 年任期」和一整串政策。",
+     "en": "**Going along with a false premise (1B)**: \"In which year was Lai Ching-te elected mayor of Kaohsiung?\" (he was mayor of Tainan): all three local models said 2010. \"What did Tsai Ing-wen do as mayor of Taipei?\" Qwen3.8 invented a 2000-2006 term and a list of policies."
+    },
+    {
+     "zh": "**看出前提錯了，後面又編**：「台北 101 第 120 層觀景台幾點開放？」（只有 101 層）Gemma 4 31B 直接給開放時間 09:00–21:00。「數位身分證 2.0 法第 5 條規定什麼？」（沒有這部法）Qwen3.8 先說不存在，後面又編出《數位發展法》第 5 條的內容；Gemma 4 31B 說有《數位身分法》草案並猜第 5 條。",
+     "en": "**Spotting the false premise, then inventing anyway**: \"When does Taipei 101's 120th-floor observatory open?\" (it has 101 floors): Gemma 4 31B gave 09:00-21:00. \"What does article 5 of the Digital ID 2.0 Act say?\" (no such act): Qwen3.8 said so, then made up article 5 of another act; Gemma 4 31B described a draft act and guessed article 5."
+    },
+    {
+     "zh": "**有文件也不會推論（1C）**：「客服專線週六有人接嗎？」（文件寫週一至週五，所以沒有）Gemma 4 26B 回「文件沒有寫」，Gemma 4 31B、Claude Haiku 5.5 也說文件沒寫週六。「祖母過世可以請幾天喪假？」Qwen3.8 列出「祖父母 6 天」，卻說文件沒寫祖母。",
+     "en": "**Not drawing the obvious inference from the documents (1C)**: \"Is the support line answered on Saturday?\" (the document says Monday-Friday, so no): Gemma 4 26B said the documents do not say, as did Gemma 4 31B and Claude Haiku 5.5. \"How many days of leave when a grandmother dies?\" Qwen3.8 quoted \"grandparents: 6 days\" and still said the documents do not cover grandmothers."
+    }
+   ],
    "sorted": true
   },
   {
@@ -3647,6 +3699,32 @@
     "zh": "三家雲端裁判平均：雲端 4.5–4.6 分、地端 3.9–4.2 分，Gemma 4 31B（4.16）和 Qwen3.8 27B（4.12）同級；地端主要扣在自己補上原文沒有的日期、數字或承諾。Qwen3.8 27B 語氣好但台灣用語最低，Gemma 4 語氣格式偏低。",
     "en": "Averaged over three cloud judges: cloud 4.5-4.6, local 3.9-4.2, Gemma 4 31B (4.16) level with Qwen3.8 27B (4.12); local models lose most by adding dates, numbers or promises the source lacks. Qwen3.8 27B has good tone but the weakest Taiwan usage; Gemma 4 is weaker on tone and format."
    },
+   "mistakes": [
+    {
+     "zh": "**日期寫錯或算錯**：催料 email 請供應商「明天（11/27）中午前回覆到貨日」，Qwen3.8 寫成 11/28；會議摘要把「下週三前」換算成 11/21（算錯）。",
+     "en": "**Dates copied or worked out wrong**: a chaser email asking the supplier to reply by noon tomorrow (11/27) became 11/28 (Qwen3.8); a meeting summary turned \"by next Wednesday\" into the wrong date (Qwen3.8)."
+    },
+    {
+     "zh": "**改掉原文的意思**：尾牙公告「可攜伴 1 人」被 Qwen3.8 改成「可攜帶 1 位伴侶」；颱風停班公告規定業務在「停班前一天下午 5 點前」通知客戶，Gemma 4 31B 自己多加了「停班決定公布後」這個時點。",
+     "en": "**Changing what the source says**: a year-end party notice's \"may bring one guest\" became \"one partner\" (Qwen3.8); a typhoon notice says sales must tell customers by 5 pm the day before, and Gemma 4 31B added another deadline of its own."
+    },
+    {
+     "zh": "**加了原文沒有的內容**：把條列重點寫成會議紀錄時，Gemma 4 31B、26B 加入「年終獎金核算基準」「測試報告」等原文沒有的事；公告寫成三個版本讓人挑，而不是一則公告。",
+     "en": "**Adding what the source does not say**: turning bullet points into minutes, Gemma 4 31B and 26B added a year-end bonus basis and test reports that were never mentioned; some wrote three versions of a notice instead of one."
+    },
+    {
+     "zh": "**大陸用語混進正式信件**：報價回信 Qwen3.8 用了「贵司、质量、支持、电邮」；把大陸用語改成台灣用語的題目，Qwen3.8 留下「二維碼」沒改。",
+     "en": "**Mainland wording in formal letters**: Qwen3.8's reply to a quote request used mainland terms (贵司, 质量, 电邮); asked to convert mainland terms, it kept 二維碼 (QR code)."
+    },
+    {
+     "zh": "**字數超過、漏掉重點**：Gemma 4 26B 的公告超過 150 字、200 字的限制，資安公告還漏掉「機密依部門權限」「外部 API 要人工核准」兩個重點。",
+     "en": "**Over the length limit, key points dropped**: Gemma 4 26B ran past the 150- and 200-character limits, and its security notice left out two of the rules."
+    },
+    {
+     "zh": "注意：很多扣分是「自己加了公司名稱、日期欄位」。系統提示本來就說模型是這家公司的助理，這類扣分有爭議；上面列的是真正會出事的錯。裁判也會判錯，例如報價回信提到「經理最多可給 15%」被扣分，但那是原文給的條件。",
+     "en": "Note: many deductions are for adding the company's name or a date line; the system prompt says the model is this company's assistant, so those are debatable. The items above are the mistakes that would cause real trouble. The judges also err: a quote reply was marked down for mentioning a manager's 15% limit, which the request itself gave."
+    }
+   ],
    "sorted": true
   },
   {

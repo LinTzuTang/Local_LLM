@@ -172,6 +172,14 @@ def html_table(head: str, body: list[str]) -> None:
     )
 
 
+def mistakes(t: dict) -> None:
+    """Typical mistakes the models made on this test (from the answers and the judges' notes)."""
+    if not t.get("mistakes"):
+        return
+    st.markdown(f"#### {tr('模型容易錯的例子', 'Typical mistakes')}")
+    st.markdown("\n".join(f"- {pick(m)}" for m in t["mistakes"]))
+
+
 def external_results(t: dict) -> None:
     """A planned test's outside results (other people's studies): name linked to the source."""
     ext = t.get("external")
@@ -459,6 +467,7 @@ if kind == "llm":
         t = pick_test("llm", tests, first="company_tools")
         method_card(t)
         scores_llm.test_results(t)
+        mistakes(t)
         external_results(t)
         plan_details(t)
     glossary()

@@ -36,6 +36,8 @@ def test_every_test_and_metric_states_its_method():
             check_table(t["columns"], t["rows"], t["id"])
         else:  # no results yet: only a running or planned test
             assert status in ("running", "planned"), t["id"]
+        for m in t.get("mistakes", []):  # typical mistakes under a test, both languages
+            assert m["zh"].strip() and m["en"].strip(), t["id"]
         if "external" in t:  # outside studies on a planned test: each row links its source
             ext = t["external"]
             width = len(ext["columns"]["zh"])
