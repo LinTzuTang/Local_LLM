@@ -142,14 +142,14 @@
    {
     "zh": [
      "Coding agent（改既有程式）",
-     "維持 qwen3.6:35b-a3b-coding；Qwen3.8 27B 同級",
-     "Aider 都是 47/75；競賽題會想不停，所以一定要讓它能跑測試再改。Aider 一律是用溫度 0 跑的（11-30 發現），這兩個模型很少繞圈、影響小；7 個模型 11-30 起用模型預設取樣重跑，跑完再確認",
+     "Qwen3.8 27B（11-30 起）；要快或很多人共用用 Qwen3.6 35B-A3B coding",
+     "Aider 用模型預設取樣重跑 47/75 最高（Qwen3.6 coding 44），從零寫 46/60、中文程式題 34／35 也都比 Qwen3.6 coding 好；Qwen3.6 coding 在 Mac 上快約 3 倍",
      "—"
     ],
     "en": [
      "Coding agent (editing existing code)",
-     "Keep qwen3.6:35b-a3b-coding; Qwen3.8 27B is on a par",
-     "Aider 47/75 for both; it overthinks contest problems, so always let it run the tests and revise. Every Aider run used temperature 0 (found 11-30); these two seldom loop and are unaffected, while Inkling and Nanbeige, which loop, are underrated: being checked",
+     "Qwen3.8 27B (from 11-30); Qwen3.6 35B-A3B coding when speed or many users matter",
+     "Aider rerun with each model's own sampling: 47/75, the top (Qwen3.6 coding 44); also better from scratch (46/60) and on coding questions in Chinese (34 / 35); Qwen3.6 coding is about 3 times faster on the Mac",
      "—"
     ],
     "tests": [
@@ -2427,7 +2427,7 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.6 35B-A3B coding（coding agent 預設）",
+      "Qwen3.6 35B-A3B coding",
       "有",
       "14",
       "1",
@@ -2437,7 +2437,7 @@
       "1/24"
      ],
      "en": [
-      "Qwen3.6 35B-A3B coding (coding-agent default)",
+      "Qwen3.6 35B-A3B coding",
       "yes",
       "14",
       "1",
@@ -2611,7 +2611,7 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.6 35B-A3B coding（coding agent 預設）",
+      "Qwen3.6 35B-A3B coding",
       "無",
       "7",
       "0",
@@ -2621,7 +2621,7 @@
       "9/24"
      ],
      "en": [
-      "Qwen3.6 35B-A3B coding (coding-agent default)",
+      "Qwen3.6 35B-A3B coding",
       "no",
       "7",
       "0",
@@ -2789,14 +2789,14 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.8 27B",
+      "Qwen3.8 27B（coding agent 預設）",
       "46/60",
       "20／18／8",
       "12",
       "5.2 小時（GPU 主機）"
      ],
      "en": [
-      "Qwen3.8 27B",
+      "Qwen3.8 27B (coding-agent default)",
       "46/60",
       "20 / 18 / 8",
       "12",
@@ -2976,14 +2976,14 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.6 35B-A3B coding（coding agent 預設）",
+      "Qwen3.6 35B-A3B coding",
       "29/60",
       "18／10／1",
       "28",
       "7.2 小時（GPU 主機）"
      ],
      "en": [
-      "Qwen3.6 35B-A3B coding (coding-agent default)",
+      "Qwen3.6 35B-A3B coding",
       "29/60",
       "18 / 10 / 1",
       "28",
@@ -3110,7 +3110,7 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.6 35B-A3B coding（coding agent 預設）",
+      "Qwen3.6 35B-A3B coding",
       "47/75",
       "23/75",
       "6/9",
@@ -3122,7 +3122,7 @@
       "10.6 小時（GPU 主機）"
      ],
      "en": [
-      "Qwen3.6 35B-A3B coding (coding-agent default)",
+      "Qwen3.6 35B-A3B coding",
       "47/75",
       "23/75",
       "6/9",
@@ -3137,7 +3137,7 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.8 27B",
+      "Qwen3.8 27B（coding agent 預設）",
       "47/75",
       "17/75",
       "4/9",
@@ -3149,7 +3149,7 @@
       "2.4 小時（GPU 主機）"
      ],
      "en": [
-      "Qwen3.8 27B",
+      "Qwen3.8 27B (coding-agent default)",
       "47/75",
       "17/75",
       "4/9",
@@ -3298,8 +3298,8 @@
     }
    ],
    "headline": {
-    "zh": "改既有程式，Qwen3.6 35B-A3B coding 和 Qwen3.8 27B 並列第一（47/75）；coding agent 預設維持 Qwen3.6 coding。這些是溫度 0 的結果，Inkling 改用模型預設取樣後原本全錯的 15 題過了 7 題，7 個模型重跑中。",
-    "en": "Editing existing code, Qwen3.6 35B-A3B coding and Qwen3.8 27B tie for first (47/75); the coding agent keeps Qwen3.6 coding. These ran at temperature 0: with its own sampling Inkling passed 7 of 15 exercises it had failed, so all 7 models are being rerun."
+    "zh": "下表是溫度 0 的結果。用模型預設取樣重跑（5/7 個完成）Qwen3.8 27B 47/75 最高，Muse 46、Gemma 4 31B 45、Qwen3.6 coding 44 同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 前 33 題過 22 題（溫度 0 時 13），被溫度 0 低估最多。",
+    "en": "The table is at temperature 0. Rerun with each model's own sampling (5 of 7 done): Qwen3.8 27B 47/75 is top, with Muse 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Inkling passed 22 of its first 33 (13 at temperature 0): the most underrated."
    },
    "sorted": true
   },
@@ -3697,14 +3697,14 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.8 27B（Mac）",
+      "Qwen3.8 27B（Mac，coding agent 預設）",
       "34（58.6%）",
       "35（60.3%）",
       "1／2",
       "42.1／43.9 秒（Mac）"
      ],
      "en": [
-      "Qwen3.8 27B (Mac)",
+      "Qwen3.8 27B (Mac, coding-agent default)",
       "34（58.6%）",
       "35（60.3%）",
       "1 / 2",
@@ -3833,14 +3833,14 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.6 35B-A3B coding（Mac，coding agent 預設）",
+      "Qwen3.6 35B-A3B coding（Mac）",
       "23（39.7%）",
       "29（50.0%）",
       "13／0",
       "102.3／71.3 秒（Mac）"
      ],
      "en": [
-      "Qwen3.6 35B-A3B coding (Mac, coding-agent default)",
+      "Qwen3.6 35B-A3B coding (Mac)",
       "23（39.7%）",
       "29（50.0%）",
       "13 / 0",
@@ -6193,14 +6193,14 @@
       {
        "where": "local",
        "zh": [
-        "Qwen3.8 27B",
+        "Qwen3.8 27B（coding agent 預設）",
         "46/60",
         "20／18／8",
         "12",
         "5.2 小時（GPU 主機）"
        ],
        "en": [
-        "Qwen3.8 27B",
+        "Qwen3.8 27B (coding-agent default)",
         "46/60",
         "20 / 18 / 8",
         "12",
@@ -6611,7 +6611,7 @@
       {
        "where": "local",
        "zh": [
-        "Qwen3.6 35B-A3B coding（coding agent 預設）",
+        "Qwen3.6 35B-A3B coding",
         "有",
         "14",
         "1",
@@ -6621,7 +6621,7 @@
         "1/24"
        ],
        "en": [
-        "Qwen3.6 35B-A3B coding (coding-agent default)",
+        "Qwen3.6 35B-A3B coding",
         "yes",
         "14",
         "1",
@@ -6749,7 +6749,7 @@
       {
        "where": "local",
        "zh": [
-        "Qwen3.6 35B-A3B coding（coding agent 預設）",
+        "Qwen3.6 35B-A3B coding",
         "無",
         "7",
         "0",
@@ -6759,7 +6759,7 @@
         "9/24"
        ],
        "en": [
-        "Qwen3.6 35B-A3B coding (coding-agent default)",
+        "Qwen3.6 35B-A3B coding",
         "no",
         "7",
         "0",

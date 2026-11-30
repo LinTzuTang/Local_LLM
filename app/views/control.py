@@ -180,9 +180,9 @@ with st.sidebar:
     if best_coding_model(models) != RECOMMENDED_MODEL:
         st.info(
             tr(
-                f"建議的本機 coding 模型是 {RECOMMENDED_MODEL}（工具呼叫最穩、速度快）。",
+                f"建議的本機 coding 模型是 {RECOMMENDED_MODEL}（改既有程式與寫程式題的測試都最好）。",
                 f"The recommended local coding model is {RECOMMENDED_MODEL} "
-                "(most reliable tool calls, fast).",
+                "(best on our tests of editing code and writing programs).",
             )
         )
         download_control(RECOMMENDED_MODEL, key="ctl_pull", page="views/control.py")

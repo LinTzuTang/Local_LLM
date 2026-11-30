@@ -40,11 +40,13 @@ from ..lab import control
 from ..providers import build_model
 from .workspace import CHECKS, PROJECT_ROOT, EditError, PathError, Workspace
 
-# Local coding models, best first (measured on this Mac, see docs/LOCAL_CODING_AGENT.md).
-# The first installed one is the default; general models with tool calling come last.
+# Local coding models, best first. The first installed one is the default; general models with
+# tool calling come last. 11-30: Qwen3.8 27B first (Aider rerun with each model's own sampling
+# 47/75 against 44, LiveCodeBench 46/60 against 29, coding questions in Chinese 34/35 against
+# 23/29); Qwen3.6 coding is about 3 times faster on the Mac.
 CODING_MODELS = (
-    "qwen3.6:35b-a3b-coding",
     "qwen3.8:27b",
+    "qwen3.6:35b-a3b-coding",
     "qwen3-coder-next:latest",
     "qwen3-coder:30b",
     "north-mini-code-1.0:latest",

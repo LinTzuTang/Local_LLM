@@ -116,9 +116,9 @@ TABLE_CSS = (
     "{white-space:nowrap}</style>"
 )
 GIST = {  # one line above the closed recommendations (the same picks as inside)
-    "llm": ("公司系統 agent：Gemma 4 31B（平台預設）｜寫程式：改既有程式 Qwen3.6 coding、從零寫 Gemma 4 31B｜"
+    "llm": ("公司系統 agent：Gemma 4 31B（平台預設）｜寫程式：改既有程式 Qwen3.8 27B、從零寫 Gemma 4 31B｜"
             "很多人同時用：vLLM，一張 RTX PRO 6000 約 160 位員工｜不要用：Qwen3 30B-A3B",
-            "Company-system agent: Gemma 4 31B (platform default) | Coding: Qwen3.6 coding to edit "
+            "Company-system agent: Gemma 4 31B (platform default) | Coding: Qwen3.8 27B to edit "
             "code, Gemma 4 31B from scratch | Many users: vLLM, one RTX PRO 6000 for about 160 "
             "staff | Avoid: Qwen3 30B-A3B"),
     "speech": ("錄音轉文字：Qwen3-ASR-1.7B｜會議講者：Nemotron 3｜即時字幕：Voxtral 4-bit｜"
