@@ -6841,17 +6841,51 @@
     "en": "Company systems keep adding tools and tasks often span several systems; local models also have smaller contexts. Splitting the work across agents may be more accurate, but every hand-off can lose information and costs more. Most outside studies find splitting is not reliably better (table below); we need to check on our own tasks."
    },
    "method": {
-    "zh": "同一個模型、同一批題目，只改架構，每種跑 3 次、用程式評分，逐題比較並記下錯在哪一層。A 公司系統：149 個工具（公司專案管理系統＋其他公司系統），比「一個 agent 全部工具」「先篩工具」「總管＋各系統 agent」；題目是現有 109 題加新出 40 題跨系統任務。B 查資料：比「一個 agent 自己搜尋、讀網頁」和「主 agent 把每個子問題交給子 agent，只拿回摘要」；BFCL 網路搜尋 99 題（英文多跳）加新出中文 30 題，context 64K 與 32K。模型：Gemma 4 31B、Qwen3.8 27B 等，雲端 Claude Haiku 5.5 對照。",
-    "en": "Same model, same questions, only the architecture changes; three runs each, graded by code, compared question by question with the failing layer noted. A, company systems: 149 tools (the company project-management system and other company systems): one agent with every tool, tools filtered first, or a lead with one agent per system; the existing 109 questions plus 40 new cross-system tasks. B, research: one agent searching and reading pages itself, or a lead handing each sub-question to a sub-agent and getting only a summary back; BFCL web search, 99 multi-hop English questions, plus 30 new Chinese ones, with 64K and 32K contexts. Models: Gemma 4 31B, Qwen3.8 27B and others, cloud Claude Haiku 5.5 as the reference."
+    "zh": "同一個模型、同一批題目，只改架構，比「一個 agent 做完」和「把工作交給其他 agent」。兩個實驗：A 公司系統（工具多、跨系統）、B 查資料（要讀很多網頁）。做法、題目、模型、怎麼算對，見下面「我們打算怎麼測」。",
+    "en": "Same model, same questions, only the architecture changes: one agent doing the whole job against handing work to other agents. Two experiments: A, company systems (many tools, work across systems); B, research (many pages to read). Set-ups, questions, models and scoring: see \"How we plan to test\" below."
    },
    "external": {
     "title": {
-     "zh": "外部研究的結果（我們還沒測，先列別人的）",
-     "en": "Outside studies (not run by us yet)"
+     "zh": "別人測的結果（我們還沒測）",
+     "en": "What others found (we have not run ours yet)"
     },
+    "conclusion": {
+     "zh": "預設用一個 agent。只有三種情況值得拆：任務能拆成互不相干、可以同時做的子任務（查資料、研究）；單一 agent 本來就做不好的題目；要讀的資料會塞爆 context。拆開要多付 1.3–5 倍成本，而且總管的模型要夠強。",
+     "en": "Default to one agent. Splitting pays off in three cases only: the work divides into independent sub-tasks that can run at once (research, looking things up); questions a single agent already fails; and reading that would overflow the context. Splitting costs 1.3-5 times as much and needs a strong lead model."
+    },
+    "discussion": [
+     {
+      "zh": "**公平比較時，一個 agent 通常不輸**：同一個模型、同一套工具下（BenchAgent、The Illusion、TeamBench），大部分多 agent 架構輸給一個 agent，或只多一點點、在誤差內。一個 agent 多答幾次取多數，或把思考調高，常常更便宜又更好（The Illusion、Vals.ai）。",
+      "en": "**Compared fairly, one agent usually holds its own**: with the same model and tools (BenchAgent, The Illusion, TeamBench), most multi-agent designs lose to one agent or gain within the noise. One agent answering several times and taking the majority, or thinking harder, is often cheaper and better (The Illusion, Vals.ai)."
+     },
+     {
+      "zh": "**有幫助的地方很集中**：可以拆開、同時做的任務（日常任務 53.6 → 71.8；可平行的合成任務 96.5% 對 57.0%），以及一個 agent 做不好的題目（最難的 1/5 題目 +15.7）。一個 agent 正確率超過約 45% 後，拆開反而變差（Scaling Agent Systems）。",
+      "en": "**The gains are concentrated**: work that divides and runs in parallel (everyday tasks 53.6 to 71.8; a parallel synthetic task 96.5% against 57.0%) and questions one agent fails (+15.7 on the hardest fifth). Once one agent is above about 45%, splitting does worse (Scaling Agent Systems)."
+     },
+     {
+      "zh": "**會變差的地方**：前後步驟緊密相關的任務（終端機、寫程式），每個 agent 只看到一部分，決定會互相衝突。工具很多時要看總管：總管強，把工具分給子 agent 最好；總管弱，一個 agent 加上工具檢索比較好（Route, Don't Overload）。",
+      "en": "**Where it hurts**: tightly coupled work (terminal tasks, coding), where each agent sees only part and decisions conflict. With many tools it depends on the lead: a strong lead does best splitting tools across sub-agents, a weak one does better as a single agent retrieving tools (Route, Don't Overload)."
+     },
+     {
+      "zh": "**交接會掉資訊，互相檢查也靠不住**：正確答案常在中間交接時弄丟（BenchAgent）；「檢查」角色放行了 49.4% 其實沒過的答案（TeamBench）。所以評分要用程式，不能讓 agent 自己說做完了。",
+      "en": "**Hand-offs lose information, and agents checking each other is unreliable**: right answers are often lost between agents (BenchAgent); the verifier passed 49.4% of failing submissions (TeamBench). So grading must be done by code, not by an agent saying it is done."
+     },
+     {
+      "zh": "**好處有一部分只是多花算力**：Anthropic 的研究系統比一個 agent 好 90.2%，但 token 約是聊天的 15 倍，表現有 80% 可以用 token 用量解釋，而且兩邊用的模型不同。",
+      "en": "**Part of the gain is just more compute**: Anthropic's research system beat one agent by 90.2%, but used about 15 times the tokens of a chat; token use explains 80% of the performance, and the two sides used different models."
+     },
+     {
+      "zh": "**小模型要特別小心**：沒專門訓練過的小模型可能根本不會派工作出去（SearchSwarm）；Gemma 4 31B 組成團隊比單人少 5.6 點（TeamBench）。",
+      "en": "**Small models need extra care**: a small model not trained to delegate may never hand work out (SearchSwarm); Gemma 4 31B as a team scored 5.6 points below working alone (TeamBench)."
+     },
+     {
+      "zh": "**對我們的意義**：公司工具測試裡一個 agent 已經 94–98%，照研究預期拆開不會更好。值得測的是跨系統任務、比較弱的小模型，以及地端 context 小、要讀很多網頁的查資料任務，也就是下面的 A、B。另外這些研究多半用大型雲端模型、英文題，不能直接套到地端中文。",
+      "en": "**What it means for us**: on our company-tools test one agent already scores 94-98%, so by these studies splitting should not help there. What is worth testing is cross-system work, weaker small models, and research that reads many pages within a small local context: experiments A and B below. Most of these studies use large cloud models and English tasks, so they do not carry over directly to local models in Chinese."
+     }
+    ],
     "note": {
-     "zh": "共同點：可以拆開、平行做的任務（查資料、研究），以及單一 agent 本來就做不好的題目，拆開才有幫助；前後步驟緊密相關的任務（寫程式、終端機）拆開通常變差，成本是 1.3–5 倍。數字取自各研究，我們沒有重測；各研究的模型、題目、算法不同，不能互相比。點研究名稱看原文。",
-     "en": "In common: splitting helps on work that can be divided and done in parallel (research, looking things up) and on questions a single agent already fails; on tightly coupled work (coding, terminal tasks) it usually hurts, at 1.3-5 times the cost. Numbers are the studies' own, not rerun by us; models, questions and scoring differ, so they do not compare with each other. Click a study's name for the source."
+     "zh": "數字取自各研究，我們沒有重測；各研究的模型、題目、算法不同，不能互相比。點研究名稱看原文。",
+     "en": "Numbers are the studies' own, not rerun by us; models, questions and scoring differ, so they do not compare with each other. Click a study's name for the source."
     },
     "columns": {
      "zh": [
@@ -6981,6 +7015,160 @@
        "SearchSwarm",
        "A 30B-A3B model whose lead hands searches to sub-agents; 200 BrowseComp questions",
        "Above another model of the same size (52.0 against 43.5), but it was trained to delegate; an untrained model never delegated"
+      ]
+     }
+    ]
+   },
+   "plan": {
+    "title": {
+     "zh": "我們打算怎麼測",
+     "en": "How we plan to test"
+    },
+    "rules": [
+     {
+      "zh": "只改架構：同一個模型擔任所有角色，題目、工具、假資料、評分程式都一樣。",
+      "en": "Only the architecture changes: one model plays every role; questions, tools, mock data and grading are the same."
+     },
+     {
+      "zh": "每種做法跑 3 次，逐題比：每題標成拆開「有幫助／沒差／變差」，用配對檢定判斷差距是不是誤差。",
+      "en": "Three runs per set-up, compared question by question: each question marked as helped / no difference / hurt by splitting, with a paired test for noise."
+     },
+     {
+      "zh": "所有 agent 的模型呼叫次數、token、時間都加總；出錯、逾時、context 爆掉都算錯。",
+      "en": "Model calls, tokens and time are summed over all agents; errors, timeouts and context overflows count as wrong."
+     },
+     {
+      "zh": "記下錯在哪一層：分派錯、交接時掉資訊、子 agent 做錯、總管彙整錯、該反問卻自己猜。",
+      "en": "Each failure is placed: wrong routing, information lost in a hand-off, a sub-agent's mistake, the lead's summary, or guessing instead of asking."
+     },
+     {
+      "zh": "難題另外看：一個 agent 3 次裡錯 2 次以上的題目，看拆開有沒有幫上忙。",
+      "en": "Hard questions on their own: those one agent gets wrong in 2 of 3 runs, to see whether splitting helps there."
+     },
+     {
+      "zh": "先用 10 題、Gemma 4 31B 試跑：確認模型真的會把工作派出去、量出實際時間，再決定全跑的範圍。",
+      "en": "A 10-question trial with Gemma 4 31B first: check the model really hands work out and measure the time, then settle the full run."
+     }
+    ],
+    "columns": {
+     "zh": [
+      "",
+      "A 公司系統（工具多、跨系統）",
+      "B 查資料（要讀很多網頁）"
+     ],
+     "en": [
+      "",
+      "A: company systems (many tools, across systems)",
+      "B: research (many pages to read)"
+     ]
+    },
+    "rows": [
+     {
+      "zh": [
+       "想回答",
+       "工具很多、一件事橫跨好幾個系統時，拆成「總管＋各系統 agent」會不會比較準？好處是來自工具變少，還是來自拆成多個 agent？",
+       "地端 context 小，要讀很多網頁時，讓子 agent 去讀、只回摘要，會不會比較準、比較不會爆？"
+      ],
+      "en": [
+       "Question",
+       "With many tools and work spanning several systems, is a lead with one agent per system more accurate? Does the gain come from fewer tools, or from splitting into agents?",
+       "With a small local context and many pages to read, is it more accurate and less likely to overflow if sub-agents read and return only summaries?"
+      ]
+     },
+     {
+      "zh": [
+       "比哪幾種做法",
+       "① 一個 agent 拿全部 149 個工具\n② 一個 agent，平台先用檢索篩出 28 個工具，不夠時自己搜尋\n③ 一個 agent，先判斷要用哪些系統，只給那些系統的工具\n④ 總管＋各系統 agent：總管只能「交給某系統的 agent」，各系統 agent 只有自己的工具，做完回一段文字\n②③ 是對照組：如果 ④ 比較好，用來分辨是工具變少的功勞，還是拆成多個 agent 的功勞",
+       "① 一個 agent 自己搜尋、讀網頁（網頁截到 2 萬字）\n② 主 agent 只能「研究（子問題）」，每次開一個新的子 agent 去搜尋、讀網頁，只回 150 字以內的答案和網址；可以一次問一跳，也可以一次派好幾個"
+      ],
+      "en": [
+       "Set-ups",
+       "1. One agent with all 149 tools\n2. One agent; the platform first retrieves 28 tools, and the agent can search for more\n3. One agent; first decide which systems are needed, then give only their tools\n4. A lead and one agent per system: the lead can only hand work to a system's agent; each system agent has only its own tools and replies with a short text\n2 and 3 are controls: if 4 wins, they tell whether fewer tools or the split itself made the difference",
+       "1. One agent searches and reads pages itself (pages cut to 20,000 characters)\n2. The lead can only call \"research (sub-question)\": each call starts a new sub-agent that searches and reads, returning an answer of at most 150 characters with URLs; one hop at a time or several at once"
+      ]
+     },
+     {
+      "zh": [
+       "題目",
+       "現有公司工具 109 題：只用專案管理系統，看拆開會不會讓原本做得好的變差（尤其該反問 8 題、不需要工具 6 題）\n新出 40 題跨系統：接力 20（後一個系統要用前一個查到的東西）、同時交代幾件事 10、從幾個系統查資料再整理 6、該反問 4；先替 Slack、信箱、人資、CRM、IT 服務台、行事曆補假資料",
+       "BFCL 網路搜尋 99 題：英文，每題 2–4 跳，每一跳都有標準答案（現在只用了 20 題）\n新出中文 30 題：分別查 3–5 件事再比較 20 題、中文多跳 10 題；答案不會隨時間變，出題時逐題上網核對"
+      ],
+      "en": [
+       "Questions",
+       "The existing 109 company-tools questions: project-management system only, to see whether splitting hurts what already works (especially the 8 to ask back and the 6 needing no tool)\n40 new cross-system tasks: 20 relays (one system needs what another returned), 10 with several unrelated jobs, 6 gathering from several systems, 4 to ask back; mock data added for Slack, mail, HR, CRM, IT helpdesk and calendar",
+       "BFCL web search, 99 questions: English, 2-4 hops each, every hop with its answer (only 20 used so far)\n30 new Chinese questions: 20 needing 3-5 separate look-ups then a comparison, 10 multi-hop; answers that do not change over time, each checked online when written"
+      ]
+     },
+     {
+      "zh": [
+       "怎麼算對",
+       "程式檢查最後寫入了什麼：該做的都做對、沒有多餘的寫入、沒寫到錯的系統；整理題看回覆有沒有提到每一項；反問題不能寫入、而且要反問",
+       "和標準答案比對（列出可接受的寫法）；BFCL 題另外看每一跳，抓出「子 agent 查對、主 agent 卻答錯」"
+      ],
+      "en": [
+       "Scoring",
+       "Code checks what was written in the end: every required change made, no extra writes, nothing in the wrong system; gathering tasks need every item in the reply; ask-back tasks need no write and a question back",
+       "Compared with the answer (accepted spellings listed); for BFCL each hop is also checked, to catch a sub-agent finding it and the lead still answering wrong"
+      ]
+     },
+     {
+      "zh": [
+       "限制條件",
+       "每個 agent 最多 8 輪；一題所有 agent 合計最多 30 次模型呼叫；總管只能往下派一層",
+       "context 64K（主要比較）和 32K（故意不夠）；主 agent 最多 12 次研究，一題合計最多 60 次模型呼叫"
+      ],
+      "en": [
+       "Limits",
+       "At most 8 rounds per agent and 30 model calls per question across all agents; the lead delegates one level only",
+       "Contexts of 64K (main comparison) and 32K (deliberately short); at most 12 research calls by the lead and 60 model calls per question"
+      ]
+     },
+     {
+      "zh": [
+       "模型",
+       "Gemma 4 31B、Qwen3.8 27B、Gemma 4 26B、Gemma 4 12B（一個 agent 時比較弱，看拆開能不能補）；雲端 Claude Haiku 5.5 對照",
+       "Qwen3.8 27B（搜尋最好）、Gemma 4 31B；雲端 Claude Haiku 5.5 對照"
+      ],
+      "en": [
+       "Models",
+       "Gemma 4 31B, Qwen3.8 27B, Gemma 4 26B, Gemma 4 12B (weaker as one agent: can splitting make up for it?); cloud Claude Haiku 5.5 as the reference",
+       "Qwen3.8 27B (best at search), Gemma 4 31B; cloud Claude Haiku 5.5 as the reference"
+      ]
+     },
+     {
+      "zh": [
+       "量什麼",
+       "正確率（逐題、分題型）；模型呼叫次數、token、時間；分派對不對；錯在哪一層",
+       "正確率；主 agent 最多用到多少 context、因 context 爆掉的題數；token、搜尋次數、時間；子 agent 查對但主 agent 答錯的題數"
+      ],
+      "en": [
+       "Measured",
+       "Accuracy (by question and type); model calls, tokens, time; whether routing was right; where failures happen",
+       "Accuracy; the lead's largest context and questions lost to overflow; tokens, searches, time; questions a sub-agent got right and the lead still got wrong"
+      ]
+     },
+     {
+      "zh": [
+       "預期",
+       "現有 109 題拆開不會更好，呼叫次數約 2 倍；跨系統題 Gemma 4 12B 可能受益；如果 ② 或 ③ 就拿到大部分好處，結論是「先篩工具就好，不用拆 agent」",
+       "32K 時一個 agent 常爆掉，拆開明顯比較好；64K 時差距變小，拆開多花 token"
+      ],
+      "en": [
+       "Expected",
+       "No gain on the existing 109, at about twice the calls; Gemma 4 12B may gain on cross-system tasks; if 2 or 3 get most of the gain, the answer is filter the tools, do not split the agent",
+       "At 32K one agent often overflows and splitting clearly wins; at 64K the gap narrows and splitting costs more tokens"
+      ]
+     },
+     {
+      "zh": [
+       "準備與時間（估計）",
+       "出題、補假資料、改程式約 2 天；GPU 主機約 14 小時",
+       "寫程式、出中文題約 1.5 天；GPU 主機約 26 小時；搜尋費約 20–100 美元"
+      ],
+      "en": [
+       "Effort (estimate)",
+       "About 2 days for questions, mock data and code; about 14 hours on the GPU machine",
+       "About 1.5 days for code and Chinese questions; about 26 hours on the GPU machine; about $20-100 of searches"
       ]
      }
     ]

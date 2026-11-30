@@ -177,7 +177,11 @@ def external_results(t: dict) -> None:
     ext = t.get("external")
     if not ext:
         return
-    st.markdown(f"**{pick(ext['title'])}**")
+    st.markdown(f"#### {pick(ext['title'])}")
+    if pick(ext.get("conclusion")):
+        st.markdown(f"**{tr('結論', 'Conclusion')}**　**{pick(ext['conclusion'])}**")
+    if ext.get("discussion"):
+        st.markdown("\n".join(f"- {pick(d)}" for d in ext["discussion"]))
     if pick(ext.get("note")):
         st.caption(pick(ext["note"]))
     head = "".join(f"<th>{html.escape(c)}</th>" for c in tr(*ext["columns"].values()))
@@ -187,6 +191,24 @@ def external_results(t: dict) -> None:
         link = f'<a href="{html.escape(r["url"])}" target="_blank">{html.escape(name)}</a>'
         body.append(
             f"<tr><td>{link}</td>" + "".join(f"<td>{html.escape(c)}</td>" for c in rest) + "</tr>"
+        )
+    html_table(head, body)
+
+
+def plan_details(t: dict) -> None:
+    """A planned test's plan in full: the rules every experiment keeps, then one column per
+    experiment (row label in bold; a newline in a cell starts a new line)."""
+    plan = t.get("plan")
+    if not plan:
+        return
+    st.markdown(f"#### {pick(plan['title'])}")
+    st.markdown("\n".join(f"- {pick(r)}" for r in plan["rules"]))
+    head = "".join(f"<th>{html.escape(c)}</th>" for c in tr(*plan["columns"].values()))
+    body = []
+    for r in plan["rows"]:
+        label, *cells = (html.escape(c).replace("\n", "<br>") for c in tr(r["zh"], r["en"]))
+        body.append(
+            f"<tr><td><b>{label}</b></td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
         )
     html_table(head, body)
 
@@ -438,6 +460,7 @@ if kind == "llm":
         method_card(t)
         scores_llm.test_results(t)
         external_results(t)
+        plan_details(t)
     glossary()
     st.stop()
 

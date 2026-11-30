@@ -43,6 +43,14 @@ def test_every_test_and_metric_states_its_method():
             for r in ext["rows"]:
                 assert r["url"].startswith("https://"), t["id"]
                 assert len(r["zh"]) == len(r["en"]) == width, (t["id"], r["zh"][0])
+            assert ext["conclusion"]["zh"].strip() and ext["conclusion"]["en"].strip(), t["id"]
+            assert all(d["zh"].strip() and d["en"].strip() for d in ext.get("discussion", []))
+        if "plan" in t:  # a planned test's plan in full: rules, then one column per experiment
+            plan = t["plan"]
+            width = len(plan["columns"]["zh"])
+            assert plan["rules"] and len(plan["columns"]["en"]) == width and plan["rows"], t["id"]
+            for r in plan["rows"]:
+                assert len(r["zh"]) == len(r["en"]) == width, (t["id"], r["zh"][0])
     gap = cat["gap"]  # local against cloud, ability by ability
     assert gap["rows"] and all(len(r["zh"]) == len(r["en"]) == 5 for r in gap["rows"])
     assert all(r["zh"][3] in ("同級", "接近", "差很遠") for r in gap["rows"])
