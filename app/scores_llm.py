@@ -273,6 +273,7 @@ SUMMARY = [
     ("zh_qa", 0, [6], ("中文：不知道就說不知道、照文件回答（60 題）",
                        "Chinese: saying \"I don't know\", answering from documents (60)")),
     ("zh_writing", 0, [1], ("中文辦公寫作（1–5 分）", "Chinese office writing (1-5)")),
+    ("taide_bench", 0, [1], ("TAIDE-bench（1–5 分）", "TAIDE-bench (1-5)")),
     ("ncb", 0, [2], ("寫程式：用中文問（NaturalCodeBench 58 題）",
                      "Coding asked in Chinese (NaturalCodeBench, 58)")),
     ("speed", 0, [1], ("速度：公司工具每題秒數（GPU 主機，越低越好）",

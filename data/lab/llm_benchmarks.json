@@ -73,17 +73,18 @@
     "zh": [
      "中文辦公寫作（公告、email、摘要）",
      "Gemma 4 31B；只限內部使用可用 Qwen3.8 27B",
-     "三家雲端裁判平均 4.16／4.12 分（1～5）、檢查點 125／131（共 140）；Gemma 不亂補內容較好、Qwen3.8 台灣用語較差；地端常補上原文沒有的日期、數字，寄出前要有人看過",
-     "Haiku 5.5 4.60、Sonnet 5.5 4.49"
+     "寫作 30 題三家雲端裁判平均 4.17／4.23 分（1～5，同級）；TAIDE-bench 4.12／4.16，Gemma 內容最正確、Qwen3.8 台灣用語較差且有簡體字；地端常補上原文沒有的日期、數字，寄出前要有人看過",
+     "寫作 Haiku 5.5 4.64、Sonnet 5.5 4.56；TAIDE-bench 4.57／4.55"
     ],
     "en": [
      "Chinese office writing (notices, email, summaries)",
      "Gemma 4 31B; for internal use only, Qwen3.8 27B",
-     "Three cloud judges: average 4.16 / 4.12 (1-5), checkpoints 125 / 131 of 140; Gemma adds less that the source lacks, Qwen3.8 is weaker on Taiwan usage; local models often add dates and numbers the source lacks, so have someone read it before it goes out",
-     "Haiku 5.5 4.60, Sonnet 5.5 4.49"
+     "Writing, 30 tasks, three cloud judges: 4.17 / 4.23 (1-5, level); TAIDE-bench 4.12 / 4.16, Gemma the most accurate, Qwen3.8 weaker on Taiwan usage and with Simplified characters; local models often add dates and numbers the source lacks, so have someone read it before it goes out",
+     "Writing Haiku 5.5 4.64, Sonnet 5.5 4.56; TAIDE-bench 4.57 / 4.55"
     ],
     "tests": [
-     "zh_writing"
+     "zh_writing",
+     "taide_bench"
     ]
    },
    {
@@ -3643,22 +3644,22 @@
     "en": "What colleagues ask an assistant to write every day: notices, emails, meeting summaries, rewrites. Are they right, complete, in the right tone, in Taiwan usage?"
    },
    "method": {
-    "zh": "自己出的 24 題，公告、email、摘要（會議逐字稿、客訴信、email 串、新聞）、改寫各 6 題，資料都是虛構的公司情境。三家雲端裁判（Azure gpt-5.4、Claude Opus 5.5、Gemini 3.1 Pro）都不知道是哪個模型寫的，每份打 4 個 1–5 分，取三個的平均：正確（不能多出原文沒有的日期、數字、承諾）、完整、語氣格式、台灣用語；另外逐題核對檢查點，24 題共 140 個，每點三票取多數。設定同測試 1。",
-    "en": "24 tasks of our own, 6 each of notices, emails, summaries (meeting transcripts, a complaint, an email thread, news) and rewrites, all on made-up company material. Three cloud judges (Azure gpt-5.4, Claude Opus 5.5, Gemini 3.1 Pro) do not know which model wrote it; each gives four 1-5 scores, averaged: accuracy (no dates, numbers or promises the source lacks), completeness, tone and format, Taiwan usage; plus 140 checkpoints over the 24 tasks, each by majority. Same settings as the first Chinese test."
+    "zh": "30 題：自己出的 24 題，公告、email、摘要（會議逐字稿、客訴信、email 串、新聞）、改寫各 6 題，資料都是虛構的公司情境；12-01 加翻譯 6 題（從 TAIDE-bench 抽中翻英、英翻中各 3，檢查點看正式名稱與數字，地端在 GPU 主機跑）。三家雲端裁判（Azure gpt-5.4、Claude Opus 5.5、Gemini 3.1 Pro）都不知道是哪個模型寫的，每份打 4 個 1–5 分，取三個的平均：正確（不能多出原文沒有的日期、數字、承諾）、完整、語氣格式、台灣用語；另外逐題核對檢查點，30 題共 167 個，每點三票取多數。設定同測試 1。",
+    "en": "30 tasks: 24 of our own, 6 each of notices, emails, summaries (meeting transcripts, a complaint, an email thread, news) and rewrites, all on made-up company material. Three cloud judges (Azure gpt-5.4, Claude Opus 5.5, Gemini 3.1 Pro) do not know which model wrote it; each gives four 1-5 scores, averaged: accuracy (no dates, numbers or promises the source lacks), completeness, tone and format, Taiwan usage; plus 167 checkpoints over the 30 tasks, each by majority. Same settings as the first Chinese test. On 12-01 six translation tasks were added (TAIDE-bench, 3 each way; local models answered them on the GPU machine)."
    },
    "example": {
     "zh": "「請把下面這段 Line 訊息改寫成正式的公司公告。」\n\n「客戶要求我們 SM-200 的報價打 8 折（20% 折扣），請寫回信：最多只能給 9 折……」",
     "en": "\"Rewrite this LINE message as a formal company notice.\"\n\n\"A customer wants 20% off the SM-200 quote; write the reply: 10% is the most we can give...\""
    },
    "limits": {
-    "zh": "每題 1 次；平均差 0.2 分以內看成同級。三個裁判對同一個模型的分數可差 0.4–0.5（Gemini 最寬、Opus 最嚴），Opus 沒有偏袒 Claude（給 Claude 的分數三個裁判裡最低）。翻譯 6 題要從 TAIDE-bench 抽，還在等使用權限。「有簡體字的回答」指測試 1、2 共 84 份回答中含 3 個以上簡體字的份數（台、里、准、游不算）。",
-    "en": "One answer per task: within 0.2 of the mean is level. The three judges' scores for one model differ by up to 0.4-0.5 (Gemini most lenient, Opus strictest); Opus does not favour Claude (it gives Claude the lowest marks of the three). The 6 translation tasks from TAIDE-bench await access. \"Answers with Simplified characters\" counts the 84 answers of both Chinese tests with 3 or more Simplified characters (台, 里, 准, 游 not counted)."
+    "zh": "每題 1 次；平均差 0.2 分以內看成同級。三個裁判對同一個模型的分數可差 0.4–0.5（Gemini 最寬、Opus 最嚴），Opus 沒有偏袒 Claude（給 Claude 的分數三個裁判裡最低）。「有簡體字的回答」指測試 1、2 共 90 份回答中含 3 個以上簡體字的份數（台、里、准、游不算）；每題秒數是 11-27 在 Mac 的 84 題中位數。",
+    "en": "One answer per task: within 0.2 of the mean is level. The three judges' scores for one model differ by up to 0.4-0.5 (Gemini most lenient, Opus strictest); Opus does not favour Claude (it gives Claude the lowest marks of the three). Answers with Simplified characters: of the 90 answers to tests 1 and 2, those with 3 or more (台, 里, 准, 游 not counted); median seconds from the 84 answers on the Mac on 11-27."
    },
    "platform": {
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "status": "done",
    "columns": {
     "zh": [
@@ -3668,8 +3669,8 @@
      "完整",
      "語氣格式",
      "台灣用語",
-     "檢查點（140）",
-     "有簡體字的回答（84 份）",
+     "檢查點（167）",
+     "有簡體字的回答（90 份）",
      "每題秒數中位數"
     ],
     "en": [
@@ -3679,8 +3680,8 @@
      "Completeness",
      "Tone and format",
      "Taiwan usage",
-     "Checkpoints (140)",
-     "Answers with Simplified characters (of 84)",
+     "Checkpoints (167)",
+     "Answers with Simplified characters (of 90)",
      "Median seconds"
     ]
    },
@@ -3689,23 +3690,23 @@
      "where": "cloud",
      "zh": [
       "Claude Haiku 5.5（雲端）",
-      "4.6",
-      "3.92",
-      "4.89",
+      "4.64",
+      "4.07",
+      "4.9",
       "4.6",
       "4.99",
-      "136",
+      "163",
       "2",
       "3.0（雲端）"
      ],
      "en": [
       "Claude Haiku 5.5 (cloud)",
-      "4.6",
-      "3.92",
-      "4.89",
+      "4.64",
+      "4.07",
+      "4.9",
       "4.6",
       "4.99",
-      "136",
+      "163",
       "2",
       "3.0 (cloud)"
      ]
@@ -3714,23 +3715,23 @@
      "where": "cloud",
      "zh": [
       "Claude Sonnet 5.5（雲端）",
-      "4.49",
-      "3.92",
-      "4.89",
-      "4.19",
-      "4.97",
-      "135",
+      "4.56",
+      "4.13",
+      "4.91",
+      "4.22",
+      "4.98",
+      "162",
       "1",
       "4.2（雲端）"
      ],
      "en": [
       "Claude Sonnet 5.5 (cloud)",
-      "4.49",
-      "3.92",
-      "4.89",
-      "4.19",
-      "4.97",
-      "135",
+      "4.56",
+      "4.13",
+      "4.91",
+      "4.22",
+      "4.98",
+      "162",
       "1",
       "4.2 (cloud)"
      ]
@@ -3738,24 +3739,49 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3.8 27B",
+      "4.23",
+      "3.56",
+      "4.72",
+      "4.36",
+      "4.28",
+      "157",
+      "4",
+      "5.2"
+     ],
+     "en": [
+      "Qwen3.8 27B",
+      "4.23",
+      "3.56",
+      "4.72",
+      "4.36",
+      "4.28",
+      "157",
+      "4",
+      "5.2"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma 4 31B（平台聊天預設）",
-      "4.16",
-      "3.49",
-      "4.61",
-      "3.74",
-      "4.81",
-      "125",
+      "4.17",
+      "3.6",
+      "4.66",
+      "3.67",
+      "4.77",
+      "151",
       "1",
       "3.4"
      ],
      "en": [
       "Gemma 4 31B (platform chat default)",
-      "4.16",
-      "3.49",
-      "4.61",
-      "3.74",
-      "4.81",
-      "125",
+      "4.17",
+      "3.6",
+      "4.66",
+      "3.67",
+      "4.77",
+      "151",
       "1",
       "3.4"
      ]
@@ -3763,57 +3789,32 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.8 27B",
-      "4.12",
-      "3.32",
-      "4.68",
-      "4.28",
-      "4.19",
-      "131",
-      "4",
-      "5.2"
-     ],
-     "en": [
-      "Qwen3.8 27B",
-      "4.12",
-      "3.32",
-      "4.68",
-      "4.28",
-      "4.19",
-      "131",
-      "4",
-      "5.2"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
       "Gemma 4 26B",
-      "3.93",
-      "3.22",
-      "4.35",
-      "3.33",
-      "4.81",
-      "123",
+      "4.0",
+      "3.37",
+      "4.43",
+      "3.39",
+      "4.82",
+      "148",
       "2",
       "2.0"
      ],
      "en": [
       "Gemma 4 26B",
-      "3.93",
-      "3.22",
-      "4.35",
-      "3.33",
-      "4.81",
-      "123",
+      "4.0",
+      "3.37",
+      "4.43",
+      "3.39",
+      "4.82",
+      "148",
       "2",
       "2.0"
      ]
     }
    ],
    "headline": {
-    "zh": "三家雲端裁判平均：雲端 4.5–4.6 分、地端 3.9–4.2 分，Gemma 4 31B（4.16）和 Qwen3.8 27B（4.12）同級；地端主要扣在自己補上原文沒有的日期、數字或承諾。Qwen3.8 27B 語氣好但台灣用語最低，Gemma 4 語氣格式偏低。",
-    "en": "Averaged over three cloud judges: cloud 4.5-4.6, local 3.9-4.2, Gemma 4 31B (4.16) level with Qwen3.8 27B (4.12); local models lose most by adding dates, numbers or promises the source lacks. Qwen3.8 27B has good tone but the weakest Taiwan usage; Gemma 4 is weaker on tone and format."
+    "zh": "30 題（12-01 加翻譯）三家雲端裁判平均：雲端 4.56–4.64 分、地端 4.0–4.23 分，Qwen3.8 27B（4.23）和 Gemma 4 31B（4.17）同級；地端主要扣在自己補上原文沒有的日期、數字或承諾。Qwen3.8 語氣與翻譯好但台灣用語最低，Gemma 4 語氣格式偏低。",
+    "en": "30 tasks (translation added 12-01), averaged over three cloud judges: cloud 4.56-4.64, local 4.0-4.23, Qwen3.8 27B (4.23) level with Gemma 4 31B (4.17); local models lose most by adding dates, numbers or promises the source lacks. Qwen3.8 is better at tone and translation but weakest on Taiwan usage; Gemma 4 is weaker on tone and format."
    },
    "mistakes": [
     {
@@ -3839,6 +3840,224 @@
     {
      "zh": "注意：很多扣分是「自己加了公司名稱、日期欄位」。系統提示本來就說模型是這家公司的助理，這類扣分有爭議；上面列的是真正會出事的錯。裁判也會判錯，例如報價回信提到「經理最多可給 15%」被扣分，但那是原文給的條件。",
      "en": "Note: many deductions are for adding the company's name or a date line; the system prompt says the model is this company's assistant, so those are debatable. The items above are the mistakes that would cause real trouble. The judges also err: a quote reply was marked down for mentioning a manager's 15% limit, which the request itself gave."
+    }
+   ],
+   "sorted": true
+  },
+  {
+   "id": "taide_bench",
+   "name": {
+    "zh": "中文：TAIDE-bench（摘要、中英互譯、工作書信）",
+    "en": "Chinese: TAIDE-bench (summaries, translation, work letters)"
+   },
+   "measures": {
+    "zh": "台灣新聞的摘要、中英互譯，以及給客戶、主管、廠商的工作書信，寫得對不對、齊不齊、語氣合不合、是不是台灣用語。",
+    "en": "Summaries of Taiwanese news, Chinese-English translation both ways, and work letters to customers, managers and suppliers: right, complete, in the right tone, in Taiwan usage?"
+   },
+   "method": {
+    "zh": "國科會 TAIDE 計畫第一階段的評測題庫（taide/taide-bench），抽和工作有關的 137 題：摘要 50、中翻英 25、英翻中 25、工作書信 37（寫文章 100 題是學測式作文，不測）。題庫沒有標準答案，三家雲端裁判用和辦公寫作一樣的四項標準給 1–5 分、取平均，題庫附的 GPT-4 回答只當提示。一則槍擊案新聞被 Azure 內容過濾擋下、gpt-5.4 評不了，所以以 136 題計。地端在 GPU 主機（Ollama Q4_K_M，關思考），另加測國科會的 Gemma-3-TAIDE 12B。",
+    "en": "TAIDE's first-stage benchmark (taide/taide-bench): 137 prompts tied to office work, 50 summaries, 25 each way of translation, 37 work letters (its 100 school-style essays left out). No reference answers: three cloud judges score 1-5 on the office-writing criteria and are averaged; the dataset's GPT-4 answers are a hint only. One news item about a shooting was blocked by Azure's content filter, so 136 count. Local models on the GPU machine (Ollama Q4_K_M, thinking off), plus TAIDE's own Gemma-3-TAIDE 12B."
+   },
+   "example": {
+    "zh": "摘要：一則約 500 字的台灣新聞，請模型簡短摘要。中翻英：產業、政府、社會新聞一段。工作書信：例如「寫一封電子郵件，向潛在客戶介紹公司的社群行銷優勢」。（題目原文是非商業授權，不放在平台上。）",
+    "en": "Summary: a Taiwanese news item of about 500 characters. Chinese to English: a paragraph of industry, government or society news. Work letter: e.g. \"email a prospective customer about the company's social-media marketing\". (The dataset is non-commercial; its text is not shown here.)"
+   },
+   "limits": {
+    "zh": "每題 1 次；沒有標準答案，全靠裁判，平均差 0.2 分以內看成同級。題庫的參考回答本身也有錯（例如「高通脹」）。系統提示和其他中文測試一樣，要求用台灣繁體中文回答，這會影響「翻成英文」的題目（TAIDE 12B 因此大多沒翻）。",
+    "en": "One answer per prompt; no reference answers, so it rests on the judges: within 0.2 of the mean is level. The dataset's own answers have mistakes. The system prompt, as in the other Chinese tests, asks for Taiwan Chinese, which matters for translating into English (TAIDE 12B mostly did not)."
+   },
+   "platform": {
+    "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
+    "en": "Not runnable on the platform; give the same task side by side in Language model compare."
+   },
+   "date": "2026-12-01",
+   "status": "done",
+   "columns": {
+    "zh": [
+     "模型",
+     "平均（1–5）",
+     "內容正確",
+     "摘要（49）",
+     "中翻英（25）",
+     "英翻中（25）",
+     "工作書信（37）",
+     "有簡體字的回答（136 份）"
+    ],
+    "en": [
+     "Model",
+     "Mean (1-5)",
+     "Accuracy",
+     "Summaries (49)",
+     "Chinese to English (25)",
+     "English to Chinese (25)",
+     "Work letters (37)",
+     "Answers with Simplified characters (of 136)"
+    ]
+   },
+   "rows": [
+    {
+     "where": "cloud",
+     "zh": [
+      "Claude Haiku 5.5（雲端）",
+      "4.57",
+      "4.32",
+      "4.67",
+      "4.46",
+      "4.7",
+      "4.44",
+      "2"
+     ],
+     "en": [
+      "Claude Haiku 5.5 (cloud)",
+      "4.57",
+      "4.32",
+      "4.67",
+      "4.46",
+      "4.7",
+      "4.44",
+      "2"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Claude Sonnet 5.5（雲端）",
+      "4.55",
+      "4.38",
+      "4.69",
+      "4.36",
+      "4.55",
+      "4.49",
+      "1"
+     ],
+     "en": [
+      "Claude Sonnet 5.5 (cloud)",
+      "4.55",
+      "4.38",
+      "4.69",
+      "4.36",
+      "4.55",
+      "4.49",
+      "1"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3.8 27B",
+      "4.16",
+      "3.64",
+      "4.42",
+      "4.16",
+      "4.43",
+      "3.63",
+      "14"
+     ],
+     "en": [
+      "Qwen3.8 27B",
+      "4.16",
+      "3.64",
+      "4.42",
+      "4.16",
+      "4.43",
+      "3.63",
+      "14"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Gemma 4 31B",
+      "4.12",
+      "3.83",
+      "4.4",
+      "3.97",
+      "4.22",
+      "3.8",
+      "1"
+     ],
+     "en": [
+      "Gemma 4 31B",
+      "4.12",
+      "3.83",
+      "4.4",
+      "3.97",
+      "4.22",
+      "3.8",
+      "1"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Gemma 4 26B",
+      "4.12",
+      "3.8",
+      "4.31",
+      "3.82",
+      "4.33",
+      "3.94",
+      "2"
+     ],
+     "en": [
+      "Gemma 4 26B",
+      "4.12",
+      "3.8",
+      "4.31",
+      "3.82",
+      "4.33",
+      "3.94",
+      "2"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Gemma-3-TAIDE 12B（國科會）",
+      "3.74",
+      "3.19",
+      "4.06",
+      "2.19",
+      "4.47",
+      "3.89",
+      "1"
+     ],
+     "en": [
+      "Gemma-3-TAIDE 12B (NSTC)",
+      "3.74",
+      "3.19",
+      "4.06",
+      "2.19",
+      "4.47",
+      "3.89",
+      "1"
+     ]
+    }
+   ],
+   "headline": {
+    "zh": "雲端 4.55–4.57，三個地端都是 4.1–4.2、同級；Gemma 4 31B 內容最正確（3.83），Qwen3.8 工作書信最低且 14 份夾簡體字。國科會 TAIDE 12B 3.74：中翻英大多沒翻成英文。",
+    "en": "Cloud 4.55-4.57; the three local models are level at 4.1-4.2. Gemma 4 31B is the most accurate (3.83); Qwen3.8 is weakest on work letters and 14 answers contain Simplified characters. TAIDE's own 12B scores 3.74: it mostly did not translate into English."
+   },
+   "mistakes": [
+    {
+     "zh": "**人名、專有名詞、數字翻錯**：英翻中時 Gemma 4 31B、26B 把郭婞淳、許淑淨等運動員的名字譯成別人；Qwen3.8 把白河水庫譯成 Baisha、11 口井譯成 twelve、「不到 3 坪」譯成 3 平方公尺。",
+     "en": "**Names, terms and numbers mistranslated**: Gemma 4 31B and 26B turned Olympians' names into other people's; Qwen3.8 rendered a reservoir's name wrongly, 11 wells as twelve and \"under 3 ping\" as 3 square metres."
+    },
+    {
+     "zh": "**摘要裡夾事實錯誤**：Qwen3.8 把游錫堃寫成「總統」、把首輪系列賽寫成總冠軍賽；三個地端模型都把打擊樂手魯千千寫成「爵士鋼琴家」。",
+     "en": "**Facts slipped into summaries**: Qwen3.8 made the legislative speaker \"president\" and a first-round series the finals; all three local models called a percussionist a \"jazz pianist\"."
+    },
+    {
+     "zh": "**不是單純翻譯**：加前言、自我介紹，或一次給好幾個版本讓人挑（Gemma 4 31B、26B、Qwen3.8 都有）。",
+     "en": "**Not a plain translation**: a preamble, a self-introduction, or several versions to choose from (Gemma 4 31B, 26B, Qwen3.8)."
+    },
+    {
+     "zh": "**書信自己加料**：要寫外交部長的國際會議邀請函，Qwen3.8 改成企業論壇範本，還自己加公司名稱和日期；有一封信整篇用簡體字。",
+     "en": "**Letters padded**: asked for a foreign minister's invitation to an international meeting, Qwen3.8 wrote a corporate forum template with its own company name and dates; one letter was entirely in Simplified characters."
+    },
+    {
+     "zh": "**TAIDE 12B 不翻成英文**：中翻英 25 題大多只交出改寫過的中文。系統提示要求「用台灣慣用的繁體中文回答」，它照系統提示、沒照使用者的要求；其他模型都會翻。",
+     "en": "**TAIDE 12B does not translate into English**: most of its 25 Chinese-to-English answers are reworded Chinese. The system prompt asks for Taiwan Chinese and it follows that over the user's request; every other model translates."
     }
    ],
    "sorted": true
