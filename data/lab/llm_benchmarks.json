@@ -6826,6 +6826,168 @@
   },
   {
    "date": null,
+   "id": "multi_agent",
+   "status": "planned",
+   "name": {
+    "zh": "一個 agent 還是 agent 呼叫 agent",
+    "en": "One agent, or agents calling agents"
+   },
+   "measures": {
+    "zh": "什麼時候該讓 agent 把工作交給別的 agent（總管＋子 agent），什麼時候一個 agent 就好：比正確率、模型呼叫次數、token 與時間。",
+    "en": "When an agent should hand work to other agents (a lead with sub-agents) and when one agent is enough: accuracy, model calls, tokens and time."
+   },
+   "why": {
+    "zh": "公司系統的工具越來越多，又常要跨系統做事；地端模型的 context 也比較小。拆成多個 agent 可能比較準，但每交接一次都可能掉資訊、成本也變高。外部研究大多發現拆開不一定比較好（見下表），要用我們自己的任務確認。",
+    "en": "Company systems keep adding tools and tasks often span several systems; local models also have smaller contexts. Splitting the work across agents may be more accurate, but every hand-off can lose information and costs more. Most outside studies find splitting is not reliably better (table below); we need to check on our own tasks."
+   },
+   "method": {
+    "zh": "同一個模型、同一批題目，只改架構，每種跑 3 次、用程式評分，逐題比較並記下錯在哪一層。A 公司系統：149 個工具（公司專案管理系統＋其他公司系統），比「一個 agent 全部工具」「先篩工具」「總管＋各系統 agent」；題目是現有 109 題加新出 40 題跨系統任務。B 查資料：比「一個 agent 自己搜尋、讀網頁」和「主 agent 把每個子問題交給子 agent，只拿回摘要」；BFCL 網路搜尋 99 題（英文多跳）加新出中文 30 題，context 64K 與 32K。模型：Gemma 4 31B、Qwen3.8 27B 等，雲端 Claude Haiku 5.5 對照。",
+    "en": "Same model, same questions, only the architecture changes; three runs each, graded by code, compared question by question with the failing layer noted. A, company systems: 149 tools (the company project-management system and other company systems): one agent with every tool, tools filtered first, or a lead with one agent per system; the existing 109 questions plus 40 new cross-system tasks. B, research: one agent searching and reading pages itself, or a lead handing each sub-question to a sub-agent and getting only a summary back; BFCL web search, 99 multi-hop English questions, plus 30 new Chinese ones, with 64K and 32K contexts. Models: Gemma 4 31B, Qwen3.8 27B and others, cloud Claude Haiku 5.5 as the reference."
+   },
+   "external": {
+    "title": {
+     "zh": "外部研究的結果（我們還沒測，先列別人的）",
+     "en": "Outside studies (not run by us yet)"
+    },
+    "note": {
+     "zh": "共同點：可以拆開、平行做的任務（查資料、研究），以及單一 agent 本來就做不好的題目，拆開才有幫助；前後步驟緊密相關的任務（寫程式、終端機）拆開通常變差，成本是 1.3–5 倍。數字取自各研究，我們沒有重測；各研究的模型、題目、算法不同，不能互相比。點研究名稱看原文。",
+     "en": "In common: splitting helps on work that can be divided and done in parallel (research, looking things up) and on questions a single agent already fails; on tightly coupled work (coding, terminal tasks) it usually hurts, at 1.3-5 times the cost. Numbers are the studies' own, not rerun by us; models, questions and scoring differ, so they do not compare with each other. Click a study's name for the source."
+    },
+    "columns": {
+     "zh": [
+      "研究",
+      "怎麼比",
+      "結果"
+     ],
+     "en": [
+      "Study",
+      "What was compared",
+      "Result"
+     ]
+    },
+    "rows": [
+     {
+      "url": "https://arxiv.org/html/2606.05670v2",
+      "zh": [
+       "BenchAgent",
+       "同一個模型，單一 agent 對 6 個多 agent 框架；10 個題庫 3,302 題，跑 3 次",
+       "只有 1 個多 agent 贏（+3.05 點，token 1.27 倍），其他 5 個落後 1.7–8.8 點；正確答案常在中間交接時弄丟"
+      ],
+      "en": [
+       "BenchAgent",
+       "Same model, one agent against 6 multi-agent frameworks; 3,302 questions from 10 benchmarks, 3 runs",
+       "Only 1 multi-agent system won (+3.05 points at 1.27 times the tokens); the other 5 trailed by 1.7-8.8 points; right answers were often lost in hand-offs"
+      ]
+     },
+     {
+      "url": "https://arxiv.org/html/2606.13003",
+      "zh": [
+       "The Illusion of Multi-Agent Advantage",
+       "單一 agent（答 5 次取多數）對 6 個自動設計的多 agent 框架；4 個模型、1,358 題",
+       "單一 agent 取多數常用不到 1/10 的成本贏；BrowseComp-Plus 83.9% 對 71.6%（66.8 對 1,370 美元）。只有可拆開、可平行的任務，人工設計的多 agent 大勝（96.5% 對 57.0%）"
+      ],
+      "en": [
+       "The Illusion of Multi-Agent Advantage",
+       "One agent (majority of 5 answers) against 6 automatically designed multi-agent frameworks; 4 models, 1,358 questions",
+       "The single agent often won at under a tenth of the cost; BrowseComp-Plus 83.9% against 71.6% ($66.8 against $1,370). Only on divisible, parallel tasks did a hand-built multi-agent system win clearly (96.5% against 57.0%)"
+      ]
+     },
+     {
+      "url": "https://arxiv.org/html/2605.07073",
+      "zh": [
+       "TeamBench",
+       "單人對「規劃／執行／檢查」三人組，同一個模型，權限強制分開；155 題",
+       "整體只多 0.5 點（不顯著）；單人最差的 1/5 題目團隊多 15.7 點，其他題目少 6.8–10.1 點；檢查角色放行了 49.4% 其實沒過的答案；Gemma 4 31B 組團隊少 5.6 點"
+      ],
+      "en": [
+       "TeamBench",
+       "One agent against a planner / executor / verifier team, same model, roles enforced; 155 tasks",
+       "+0.5 points overall (not significant); +15.7 on the fifth of tasks the single agent did worst, 6.8-10.1 points lower on the rest; the verifier passed 49.4% of failing submissions; Gemma 4 31B as a team: 5.6 points lower"
+      ]
+     },
+     {
+      "url": "https://arxiv.org/html/2609.19759",
+      "zh": [
+       "When to Use Subagents",
+       "單一 agent 對 4 種多 agent（最多 4 個 agent、只派一層）；終端機、研究、日常任務",
+       "終端機任務單一 agent 好（76.7 對 67.5–71.5）；可拆開的日常任務多 agent 好（53.6 → 71.8）；agent 上限 4 個最好，再多反而下降"
+      ],
+      "en": [
+       "When to Use Subagents",
+       "One agent against 4 multi-agent designs (at most 4 agents, one level); terminal, research and everyday tasks",
+       "Terminal tasks: the single agent is better (76.7 against 67.5-71.5); divisible everyday tasks: multi-agent is better (53.6 to 71.8); a cap of 4 agents worked best, more did worse"
+      ]
+     },
+     {
+      "url": "https://www.vals.ai/blog/multi-agent-vibe-code-bench",
+      "zh": [
+       "Vals.ai Multi-Agent Vibe Code Bench",
+       "同一個模型與工具，只關掉「開子 agent」；2 個模型 × 2 種思考強度；50 個網頁應用",
+       "團隊成本 1.8–5.1 倍；4 種設定只有 1 種顯著變好（+7.3 點）；同一個模型把思考調高就多 11.4 點，比組團隊還多"
+      ],
+      "en": [
+       "Vals.ai Multi-Agent Vibe Code Bench",
+       "Same model and tools, only spawning sub-agents switched off; 2 models × 2 reasoning efforts; 50 web apps",
+       "Teams cost 1.8-5.1 times as much; 1 of 4 settings improved significantly (+7.3 points); raising the same model's reasoning gave +11.4, more than the team"
+      ]
+     },
+     {
+      "url": "https://arxiv.org/html/2512.08296",
+      "zh": [
+       "Towards a Science of Scaling Agent Systems",
+       "單一 agent 對 4 種多 agent 結構，總 token 固定一樣；9 個模型 × 6 個題庫",
+       "單一 agent 正確率超過約 45% 後，多 agent 反而變差；工具越多越吃虧；依任務從 +80.8% 到 −70%"
+      ],
+      "en": [
+       "Towards a Science of Scaling Agent Systems",
+       "One agent against 4 multi-agent structures at the same total tokens; 9 models × 6 benchmarks",
+       "Once a single agent is above about 45%, multi-agent does worse; more tools hurt it more; from +80.8% to -70% by task"
+      ]
+     },
+     {
+      "url": "https://neurips.cc/virtual/2026/169814",
+      "zh": [
+       "Route, Don't Overload（只讀到摘要）",
+       "工具放大到 120–400 個：單一 agent 全給、單一 agent 檢索工具、多 agent 分工具；開源模型",
+       "全部給單一 agent 成本約 4 倍、準確率沒差；總管夠強時分給子 agent 最好，總管弱時單一 agent 加檢索比較好"
+      ],
+      "en": [
+       "Route, Don't Overload (abstract only)",
+       "Tools scaled to 120-400: one agent with all, one agent retrieving tools, or tools split across agents; open models",
+       "All tools in one agent cost about 4 times as much with no accuracy difference; with a strong lead, splitting tools across sub-agents is best, with a weak one a single agent with retrieval"
+      ]
+     },
+     {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "zh": [
+       "Anthropic 多 agent 研究系統",
+       "主 agent（Opus 4）＋子 agent（Sonnet 4）對單一 Opus 4；內部研究題",
+       "研究任務好 90.2%，但 token 約是聊天的 15 倍；表現 80% 可用 token 用量解釋；兩邊模型不同"
+      ],
+      "en": [
+       "Anthropic's multi-agent research system",
+       "Lead (Opus 4) with sub-agents (Sonnet 4) against Opus 4 alone; internal research questions",
+       "90.2% better on research, at about 15 times the tokens of a chat; token use explains 80% of the performance; the two sides use different models"
+      ]
+     },
+     {
+      "url": "https://arxiv.org/html/2606.09730",
+      "zh": [
+       "SearchSwarm",
+       "30B-A3B 小模型，主 agent 把搜尋交給子 agent；BrowseComp 200 題",
+       "比同大小的另一個模型高（52.0 對 43.5），但它專門訓練過派工作；沒訓練過的模型從來不派"
+      ],
+      "en": [
+       "SearchSwarm",
+       "A 30B-A3B model whose lead hands searches to sub-agents; 200 BrowseComp questions",
+       "Above another model of the same size (52.0 against 43.5), but it was trained to delegate; an untrained model never delegated"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "date": null,
    "id": "refusal",
    "status": "planned",
    "name": {

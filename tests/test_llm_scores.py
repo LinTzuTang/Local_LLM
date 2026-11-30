@@ -36,6 +36,13 @@ def test_every_test_and_metric_states_its_method():
             check_table(t["columns"], t["rows"], t["id"])
         else:  # no results yet: only a running or planned test
             assert status in ("running", "planned"), t["id"]
+        if "external" in t:  # outside studies on a planned test: each row links its source
+            ext = t["external"]
+            width = len(ext["columns"]["zh"])
+            assert ext["title"]["zh"] and ext["title"]["en"] and len(ext["columns"]["en"]) == width
+            for r in ext["rows"]:
+                assert r["url"].startswith("https://"), t["id"]
+                assert len(r["zh"]) == len(r["en"]) == width, (t["id"], r["zh"][0])
     gap = cat["gap"]  # local against cloud, ability by ability
     assert gap["rows"] and all(len(r["zh"]) == len(r["en"]) == 5 for r in gap["rows"])
     assert all(r["zh"][3] in ("同級", "接近", "差很遠") for r in gap["rows"])

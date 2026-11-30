@@ -172,6 +172,25 @@ def html_table(head: str, body: list[str]) -> None:
     )
 
 
+def external_results(t: dict) -> None:
+    """A planned test's outside results (other people's studies): name linked to the source."""
+    ext = t.get("external")
+    if not ext:
+        return
+    st.markdown(f"**{pick(ext['title'])}**")
+    if pick(ext.get("note")):
+        st.caption(pick(ext["note"]))
+    head = "".join(f"<th>{html.escape(c)}</th>" for c in tr(*ext["columns"].values()))
+    body = []
+    for r in ext["rows"]:
+        name, *rest = tr(r["zh"], r["en"])
+        link = f'<a href="{html.escape(r["url"])}" target="_blank">{html.escape(name)}</a>'
+        body.append(
+            f"<tr><td>{link}</td>" + "".join(f"<td>{html.escape(c)}</td>" for c in rest) + "</tr>"
+        )
+    html_table(head, body)
+
+
 def uses_table(columns: dict, rows: list[dict], names: dict | None = None) -> None:
     """Use | local pick | why | cloud: the local column blue, the cloud column orange (as on the
     speech recommendations). `names` (test id -> name) adds which tests each row rests on."""
@@ -418,6 +437,7 @@ if kind == "llm":
         t = pick_test("llm", tests, first="company_tools")
         method_card(t)
         scores_llm.test_results(t)
+        external_results(t)
     glossary()
     st.stop()
 
