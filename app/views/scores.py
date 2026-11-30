@@ -427,12 +427,12 @@ if kind == "llm":
             st.markdown(f"**{tr('地端和雲端差多少', 'How far local is from cloud')}**")
             st.caption(
                 tr(
-                    "短任務（挑工具、查資料）地端已經接近雲端；長時間自主工作、冷門知識、不知道就說不知道，"
+                    "短任務（挑工具、查資料）、從零寫短程式，地端已經接近雲端；改既有程式、長時間自主工作、冷門知識、不知道就說不知道，"
                     "雲端強很多。各取地端最好與雲端最好的模型；AA 的分數是英文、完整精度。"
                     "差多少：差距在 3% 內算同級、12% 內算接近（Elo 以 400 分為基準）。"
                     "「地端最好」只是這一項分數最高的地端模型，不是建議；建議看上面的「依情境選模型」。",
-                    "On short tasks (picking tools, looking things up) local models are close to the "
-                    "cloud; on long autonomous work, obscure knowledge and admitting what they do "
+                    "On short tasks (picking tools, looking things up) and short programs local models are close to the "
+                    "cloud; on editing existing code, long autonomous work, obscure knowledge and admitting what they do "
                     "not know, the cloud is far stronger. Best local against best cloud; AA's "
                     "scores are English, full precision. Gap: within 3% is level, within 12% close "
                     '(Elo: against 400 points). "Best local" is just the local model with the top '

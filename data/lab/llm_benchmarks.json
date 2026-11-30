@@ -126,13 +126,13 @@
      "寫短程式（從零寫）",
      "Gemma 4 31B／26B",
      "LiveCodeBench 51/60；用中文問程式題 31／33、34／32（58 題，英文／繁中）",
-     "中文程式題 Sonnet 5.5 38／34、Haiku 5.5 33／35"
+     "LiveCodeBench Sonnet 5.5 57/60、Haiku 5.5 51/60；中文程式題 Sonnet 5.5 38／34、Haiku 5.5 33／35"
     ],
     "en": [
      "Short programs from scratch",
      "Gemma 4 31B / 26B",
      "LiveCodeBench 51/60; coding questions in Chinese 31 / 33 and 34 / 32 (58 questions, English / Traditional Chinese)",
-     "Coding questions in Chinese: Sonnet 5.5 38 / 34, Haiku 5.5 33 / 35"
+     "LiveCodeBench Sonnet 5.5 57/60, Haiku 5.5 51/60; coding questions in Chinese: Sonnet 5.5 38 / 34, Haiku 5.5 33 / 35"
     ],
     "tests": [
      "lcb",
@@ -144,13 +144,13 @@
      "Coding agent（改既有程式）",
      "Qwen3.8 27B（11-30 起）；要快或很多人共用用 Qwen3.6 35B-A3B coding",
      "Aider 用模型預設取樣重跑 47/75 最高（Qwen3.6 coding 44），從零寫 46/60、中文程式題 34／35 也都比 Qwen3.6 coding 好；Qwen3.6 coding 在 Mac 上快約 3 倍",
-     "—"
+     "Aider Sonnet 5.5 74/75、Haiku 5.5 60/75（差最多）"
     ],
     "en": [
      "Coding agent (editing existing code)",
      "Qwen3.8 27B (from 11-30); Qwen3.6 35B-A3B coding when speed or many users matter",
      "Aider rerun with each model's own sampling: 47/75, the top (Qwen3.6 coding 44); also better from scratch (46/60) and on coding questions in Chinese (34 / 35); Qwen3.6 coding is about 3 times faster on the Mac",
-     "—"
+     "Aider Sonnet 5.5 74/75, Haiku 5.5 60/75 (the widest gap)"
     ],
     "tests": [
      "aider"
@@ -315,6 +315,38 @@
      "Claude Opus 5.5 96.9%",
      "close",
      "Web search and memory (BFCL agentic)"
+    ]
+   },
+   {
+    "zh": [
+     "改既有程式（Aider）",
+     "Qwen3.8 27B 47/75",
+     "Claude Sonnet 5.5 74/75",
+     "差很遠",
+     "寫程式：Aider Polyglot"
+    ],
+    "en": [
+     "Editing existing code (Aider)",
+     "Qwen3.8 27B 47/75",
+     "Claude Sonnet 5.5 74/75",
+     "far behind",
+     "Coding: Aider Polyglot"
+    ]
+   },
+   {
+    "zh": [
+     "從零寫短程式（LiveCodeBench）",
+     "Gemma 4 31B 51/60",
+     "Claude Sonnet 5.5 57/60",
+     "接近",
+     "寫程式：LiveCodeBench v6"
+    ],
+    "en": [
+     "Short programs from scratch (LiveCodeBench)",
+     "Gemma 4 31B 51/60",
+     "Claude Sonnet 5.5 57/60",
+     "close",
+     "Coding: LiveCodeBench v6"
     ]
    },
    {
@@ -2759,7 +2791,7 @@
     "zh": "「寫程式測試」可以現場挑這 60 題來跑。",
     "en": "Coding mode runs any of these 60 questions live."
    },
-   "date": "2026-11-28",
+   "date": "2026-11-30",
    "status": "done",
    "columns": {
     "zh": [
@@ -2778,6 +2810,40 @@
     ]
    },
    "rows": [
+    {
+     "where": "cloud",
+     "zh": [
+      "Claude Sonnet 5.5（雲端，開思考）",
+      "57/60",
+      "20／19／18",
+      "0",
+      "0.2 小時（雲端）"
+     ],
+     "en": [
+      "Claude Sonnet 5.5 (cloud, thinking on)",
+      "57/60",
+      "20 / 19 / 18",
+      "0",
+      "0.2 h (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Claude Haiku 5.5（雲端，開思考）",
+      "51/60",
+      "20／16／15",
+      "3",
+      "0.3 小時（雲端）"
+     ],
+     "en": [
+      "Claude Haiku 5.5 (cloud, thinking on)",
+      "51/60",
+      "20 / 16 / 15",
+      "3",
+      "0.3 h (cloud)"
+     ]
+    },
     {
      "where": "local",
      "zh": [
@@ -3069,8 +3135,8 @@
     }
    ],
    "headline": {
-    "zh": "從零寫演算法，Gemma 4 31B 和 Gemma 4 26B 並列最好（51/60）。",
-    "en": "Writing algorithms from scratch, Gemma 4 31B and Gemma 4 26B tie for best (51/60)."
+    "zh": "從零寫演算法，地端 Gemma 4 31B 和 Gemma 4 26B 並列最好（51/60），和雲端 Claude Haiku 5.5（51）同級；Sonnet 5.5 57/60。",
+    "en": "Writing algorithms from scratch, Gemma 4 31B and Gemma 4 26B tie for best locally (51/60), level with cloud Claude Haiku 5.5 (51); Sonnet 5.5 57/60."
    },
    "sorted": true
   },
@@ -3133,6 +3199,60 @@
     ]
    },
    "rows": [
+    {
+     "where": "cloud",
+     "zh": [
+      "Claude Sonnet 5.5（雲端，開思考）",
+      "74/75",
+      "62/75",
+      "9/9",
+      "13/13",
+      "15/16",
+      "16/16",
+      "11/11",
+      "10/10",
+      "0.3 小時（雲端）"
+     ],
+     "en": [
+      "Claude Sonnet 5.5 (cloud, thinking on)",
+      "74/75",
+      "62/75",
+      "9/9",
+      "13/13",
+      "15/16",
+      "16/16",
+      "11/11",
+      "10/10",
+      "0.3 h (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Claude Haiku 5.5（雲端，開思考）",
+      "60/75",
+      "38/75",
+      "7/9",
+      "11/13",
+      "9/16",
+      "15/16",
+      "9/11",
+      "9/10",
+      "0.3 小時（雲端）"
+     ],
+     "en": [
+      "Claude Haiku 5.5 (cloud, thinking on)",
+      "60/75",
+      "38/75",
+      "7/9",
+      "11/13",
+      "9/16",
+      "15/16",
+      "9/11",
+      "9/10",
+      "0.3 h (cloud)"
+     ]
+    },
     {
      "where": "local",
      "zh": [
@@ -3324,8 +3444,8 @@
     }
    ],
    "headline": {
-    "zh": "改既有程式，Qwen3.8 27B 47/75 最高，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
-    "en": "Editing existing code, Qwen3.8 27B is top at 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
+    "zh": "改既有程式雲端強很多：Claude Sonnet 5.5 74/75、Haiku 5.5 60/75。地端 Qwen3.8 27B 47/75 最高，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
+    "en": "Editing existing code, the cloud is far ahead: Claude Sonnet 5.5 74/75, Haiku 5.5 60/75. Locally Qwen3.8 27B is top at 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
    },
    "sorted": true
   },
