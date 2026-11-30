@@ -229,13 +229,13 @@
    {
     "zh": [
      "不要用",
-     "Qwen3 30B-A3B（平台舊預設）；用 Breeze 2／TAIDE 呼叫工具；想靠消融版修正中國立場",
+     "Qwen3 30B-A3B（平台舊預設）；用 Breeze 2／TAIDE 呼叫工具；想靠消融版修正中國立場；11-30 起淘汰、不再測：Qwen3-Coder 30B、GLM-4.7-Flash、gpt-oss 20B、Gemma 4 E4B、Nemotron E4B、一般版 Qwen3.6、沒選上的消融版",
      "立場、工具呼叫都落後；消融版改不了中國立場",
      "—"
     ],
     "en": [
      "Avoid",
-     "Qwen3 30B-A3B (old platform default); Breeze 2 / TAIDE for tool calls; abliterated builds to fix China-framed answers",
+     "Qwen3 30B-A3B (old platform default); Breeze 2 / TAIDE for tool calls; abliterated builds to fix China-framed answers; retired on 11-30, no further tests: Qwen3-Coder 30B, GLM-4.7-Flash, gpt-oss 20B, Gemma 4 E4B, Nemotron E4B, the general Qwen3.6, the abliterated builds not picked",
      "Behind on stance and tool calling; abliteration does not fix China-framed answers",
      "—"
     ],
