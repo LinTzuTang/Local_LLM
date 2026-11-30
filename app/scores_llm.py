@@ -283,8 +283,8 @@ SUMMARY = [
 # Rows that are another setting of the same model, not its usual one.
 _OTHER_SETTING = ("關思考", "原廠取樣", "溫度", "只跑", "turned off", "vendor sampling")
 # Rows that are tests (thinking), abliterated builds, or a re-cut of tools_zh (zh_en_gap).
-# moe: its rows are groups; coding_fixed: its rows are Ollama tags, not the names used elsewhere
-_SKIP_TESTS = {"thinking", "abliterated", "zh_en_gap", "moe", "coding_fixed"}
+# moe: its rows are groups, not the names used elsewhere
+_SKIP_TESTS = {"thinking", "abliterated", "zh_en_gap", "moe"}
 
 
 def model_key(name: str) -> str | None:

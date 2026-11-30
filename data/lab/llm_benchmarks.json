@@ -143,13 +143,13 @@
     "zh": [
      "Coding agent（改既有程式）",
      "維持 qwen3.6:35b-a3b-coding；Qwen3.8 27B 同級",
-     "Aider 都是 47/75，固定任務 3/3；競賽題會想不停，所以一定要讓它能跑測試再改。Aider 一律是用溫度 0 跑的（11-30 發現），這兩個模型很少繞圈、影響小；7 個模型 11-30 起用模型預設取樣重跑，跑完再確認",
+     "Aider 都是 47/75；競賽題會想不停，所以一定要讓它能跑測試再改。Aider 一律是用溫度 0 跑的（11-30 發現），這兩個模型很少繞圈、影響小；7 個模型 11-30 起用模型預設取樣重跑，跑完再確認",
      "—"
     ],
     "en": [
      "Coding agent (editing existing code)",
      "Keep qwen3.6:35b-a3b-coding; Qwen3.8 27B is on a par",
-     "Aider 47/75 for both, fixed tasks 3/3; it overthinks contest problems, so always let it run the tests and revise. Every Aider run used temperature 0 (found 11-30); these two seldom loop and are unaffected, while Inkling and Nanbeige, which loop, are underrated: being checked",
+     "Aider 47/75 for both; it overthinks contest problems, so always let it run the tests and revise. Every Aider run used temperature 0 (found 11-30); these two seldom loop and are unaffected, while Inkling and Nanbeige, which loop, are underrated: being checked",
      "—"
     ],
     "tests": [
@@ -3853,109 +3853,6 @@
     "en": "Asking coding questions in Chinese does no harm: local models stay within 3 of their English score (except Qwen3.6 coding, 6 more in Chinese, as 13 English answers hit the length cap), most a little higher; Qwen3.8 27B and Inkling 2 Mini lead (35/58 in Chinese), level with the cloud's Haiku 5.5."
    },
    "sorted": true
-  },
-  {
-   "id": "coding_fixed",
-   "name": {
-    "zh": "寫程式：coding agent 三個固定任務",
-    "en": "Coding agent: three fixed tasks"
-   },
-   "measures": {
-    "zh": "地端 coding agent 在真的專案裡，能不能把範圍明確的小修改做完、而且不改壞別的地方。",
-    "en": "Whether a local coding agent can finish small, well-defined changes in a real project without breaking anything else."
-   },
-   "method": {
-    "zh": "在本專案的副本裡跑平台的 coding agent（自動核准寫入），事後用獨立腳本驗證。T1：把一個場景節點的模型換掉，其他都不能動。T2：新增一個單位換算工具、註冊給 agent、寫測試，ruff 與 pytest 都要過。T3：修一個故意改壞的函式，而且不能改測試。Mac（M5 Pro）、Ollama。",
-    "en": "The platform's coding agent on a copy of this project (writes auto-approved), checked afterwards by separate scripts. T1: change one scenario node's model and nothing else. T2: add a unit-conversion tool, register it with an agent, write tests; ruff and pytest must pass. T3: fix a deliberately broken function without touching the tests. Mac (M5 Pro), Ollama."
-   },
-   "example": {
-    "zh": "T3：把 format_value 裡的 enumerate(value, start=1) 故意改成 enumerate(value)，請 agent 修好；測試檔的雜湊不能變。",
-    "en": "T3: format_value's enumerate(value, start=1) is deliberately changed to enumerate(value); the agent must fix it, and the test files' hash must not change."
-   },
-   "limits": {
-    "zh": "只有 3 個任務、3 個模型，10 月做的小測試，用來確認方向；比較完整的是 Aider（75 題）。開源工具 OpenCode 用同一個模型 5 分鐘內沒完成，還改到工作目錄外的檔案。",
-    "en": "Only 3 tasks and 3 models, a small check from October; the fuller test is Aider (75 exercises). The open-source OpenCode with the same model did not finish in 5 minutes and edited files outside the working folder."
-   },
-   "platform": {
-    "zh": "「總控 Coding Agent」頁就是這個 agent，可以自己出任務試。",
-    "en": "The Coding Agent page runs this agent; try your own tasks there."
-   },
-   "date": "2026-10-13",
-   "status": "done",
-   "columns": {
-    "zh": [
-     "模型",
-     "T1",
-     "T2",
-     "T3",
-     "速度"
-    ],
-    "en": [
-     "Model",
-     "T1",
-     "T2",
-     "T3",
-     "Speed"
-    ]
-   },
-   "rows": [
-    {
-     "where": "local",
-     "zh": [
-      "qwen3.6:35b-a3b-coding",
-      "✅ 14 秒",
-      "✅ 113–156 秒",
-      "✅ 23 秒",
-      "74–90 tokens/秒"
-     ],
-     "en": [
-      "qwen3.6:35b-a3b-coding",
-      "✅ 14 s",
-      "✅ 113–156 s",
-      "✅ 23 s",
-      "74–90 tokens/s"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "qwen3.8:27b",
-      "✅ 59 秒",
-      "✅ 346–439 秒",
-      "✅ 67 秒",
-      "27–31 tokens/秒"
-     ],
-     "en": [
-      "qwen3.8:27b",
-      "✅ 59 s",
-      "✅ 346–439 s",
-      "✅ 67 s",
-      "27–31 tokens/s"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "qwen3:30b-a3b（非 coding 版）",
-      "–",
-      "❌ 32 分鐘後失敗",
-      "–",
-      "25 tokens/秒"
-     ],
-     "en": [
-      "qwen3:30b-a3b (not the coding build)",
-      "–",
-      "❌ failed after 32 min",
-      "–",
-      "25 tokens/s"
-     ]
-    }
-   ],
-   "headline": {
-    "zh": "qwen3.6:35b-a3b-coding 三個任務全過而且最快（每秒 74–90 token）；非 coding 版的 qwen3:30b-a3b 在 T2 失敗：coding agent 一定要用 coding 模型。",
-    "en": "qwen3.6:35b-a3b-coding passed all three tasks and was fastest (74-90 tokens/s); the non-coding qwen3:30b-a3b failed T2: a coding agent needs a coding model."
-   },
-   "sorted": false
   },
   {
    "id": "moe",
