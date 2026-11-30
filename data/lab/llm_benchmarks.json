@@ -3100,11 +3100,11 @@
     "zh": "平台上不能現場跑（要 Docker 與六種語言的環境）。",
     "en": "Not runnable on the platform (needs Docker and six language toolchains)."
    },
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "status": "running",
    "pending": {
-    "zh": "下表全部是溫度 0 跑的（會想不停的模型被低估）；11-30 起 7 個模型用模型預設取樣重跑",
-    "en": "Every result below ran at temperature 0 (models prone to overthinking score too low); all 7 are being rerun with their own sampling from 11-30"
+    "zh": "11-30 改用模型預設取樣重跑（原本全部是溫度 0），7 個完成 6 個；Nanbeige 重跑中，表上先放溫度 0 的舊數字",
+    "en": "Rerun on 11-30 with each model's own sampling (every earlier run was at temperature 0), 6 of 7 done; Nanbeige is still running, so its row shows the old temperature-0 result"
    },
    "columns": {
     "zh": [
@@ -3136,169 +3136,169 @@
     {
      "where": "local",
      "zh": [
-      "Qwen3.6 35B-A3B coding",
-      "47/75",
-      "23/75",
-      "6/9",
-      "9/13",
-      "6/16",
-      "14/16",
-      "6/11",
-      "6/10",
-      "10.6 小時（GPU 主機）"
-     ],
-     "en": [
-      "Qwen3.6 35B-A3B coding",
-      "47/75",
-      "23/75",
-      "6/9",
-      "9/13",
-      "6/16",
-      "14/16",
-      "6/11",
-      "6/10",
-      "10.6 h (GPU machine)"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
       "Qwen3.8 27B（coding agent 預設）",
       "47/75",
-      "17/75",
+      "18/75",
       "4/9",
-      "7/13",
-      "9/16",
+      "9/13",
+      "6/16",
       "14/16",
       "7/11",
-      "6/10",
-      "2.4 小時（GPU 主機）"
+      "7/10",
+      "2.5 小時（GPU 主機）"
      ],
      "en": [
       "Qwen3.8 27B (coding-agent default)",
       "47/75",
-      "17/75",
+      "18/75",
       "4/9",
-      "7/13",
-      "9/16",
+      "9/13",
+      "6/16",
       "14/16",
       "7/11",
-      "6/10",
-      "2.4 h (GPU machine)"
+      "7/10",
+      "2.5 h (GPU machine)"
      ]
     },
     {
      "where": "local",
      "zh": [
-      "Muse Glimmer 30B（11-29 重跑）",
-      "43/75",
+      "Muse Glimmer 30B",
+      "46/75",
       "19/75",
-      "2/9",
-      "9/13",
-      "7/16",
-      "13/16",
-      "7/11",
-      "5/10",
-      "5.2 小時（GPU 主機）"
+      "3/9",
+      "8/13",
+      "9/16",
+      "12/16",
+      "6/11",
+      "8/10",
+      "4.4 小時（GPU 主機）"
      ],
      "en": [
-      "Muse Glimmer 30B (rerun 11-29)",
-      "43/75",
+      "Muse Glimmer 30B",
+      "46/75",
       "19/75",
-      "2/9",
+      "3/9",
+      "8/13",
+      "9/16",
+      "12/16",
+      "6/11",
+      "8/10",
+      "4.4 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Inkling 2 Mini 26B-A5B",
+      "46/75",
+      "17/75",
+      "6/9",
       "9/13",
-      "7/16",
-      "13/16",
+      "8/16",
+      "9/16",
       "7/11",
-      "5/10",
-      "5.2 h (GPU machine)"
+      "7/10",
+      "7.1 小時（GPU 主機）"
+     ],
+     "en": [
+      "Inkling 2 Mini 26B-A5B",
+      "46/75",
+      "17/75",
+      "6/9",
+      "9/13",
+      "8/16",
+      "9/16",
+      "7/11",
+      "7/10",
+      "7.1 h (GPU machine)"
      ]
     },
     {
      "where": "local",
      "zh": [
       "Gemma 4 31B",
-      "41/75",
+      "45/75",
       "18/75",
-      "3/9",
-      "8/13",
-      "6/16",
-      "13/16",
-      "5/11",
+      "4/9",
+      "10/13",
+      "7/16",
+      "11/16",
+      "7/11",
       "6/10",
-      "6.4 小時（GPU 主機）"
+      "2.7 小時（GPU 主機）"
      ],
      "en": [
       "Gemma 4 31B",
-      "41/75",
+      "45/75",
       "18/75",
-      "3/9",
-      "8/13",
-      "6/16",
-      "13/16",
-      "5/11",
+      "4/9",
+      "10/13",
+      "7/16",
+      "11/16",
+      "7/11",
       "6/10",
-      "6.4 h (GPU machine)"
+      "2.7 h (GPU machine)"
      ]
     },
     {
      "where": "local",
      "zh": [
-      "Inkling 2 Mini 26B-A5B（11-24）",
-      "23/75",
-      "6/75",
-      "3/9",
-      "4/13",
-      "3/16",
-      "6/16",
-      "3/11",
-      "4/10",
-      "18.4 小時（GPU 主機）"
+      "Qwen3.6 35B-A3B coding",
+      "44/75",
+      "20/75",
+      "6/9",
+      "5/13",
+      "7/16",
+      "14/16",
+      "7/11",
+      "5/10",
+      "3.1 小時（GPU 主機）"
      ],
      "en": [
-      "Inkling 2 Mini 26B-A5B (11-24)",
-      "23/75",
-      "6/75",
-      "3/9",
-      "4/13",
-      "3/16",
-      "6/16",
-      "3/11",
-      "4/10",
-      "18.4 h (GPU machine)"
+      "Qwen3.6 35B-A3B coding",
+      "44/75",
+      "20/75",
+      "6/9",
+      "5/13",
+      "7/16",
+      "14/16",
+      "7/11",
+      "5/10",
+      "3.1 h (GPU machine)"
      ]
     },
     {
      "where": "local",
      "zh": [
       "Qwen3-Coder 30B-A3B",
-      "19/75",
-      "6/75",
+      "23/75",
+      "8/75",
       "3/9",
       "4/13",
+      "5/16",
       "4/16",
-      "3/16",
       "2/11",
-      "3/10",
+      "5/10",
       "0.4 小時（GPU 主機）"
      ],
      "en": [
       "Qwen3-Coder 30B-A3B",
-      "19/75",
-      "6/75",
+      "23/75",
+      "8/75",
       "3/9",
       "4/13",
+      "5/16",
       "4/16",
-      "3/16",
       "2/11",
-      "3/10",
+      "5/10",
       "0.4 h (GPU machine)"
      ]
     },
     {
      "where": "local",
      "zh": [
-      "Nanbeige4.3 33B（11-27～11-29 重跑）",
+      "Nanbeige4.3 33B（溫度 0；模型預設取樣重跑中）",
       "13/75",
       "3/75",
       "2/9",
@@ -3310,7 +3310,7 @@
       "124.0 小時（多半是 Aider 重試前的等待）（GPU 主機）"
      ],
      "en": [
-      "Nanbeige4.3 33B (rerun 11-27 to 11-29)",
+      "Nanbeige4.3 33B (temperature 0; rerun with its own sampling in progress)",
       "13/75",
       "3/75",
       "2/9",
@@ -3324,8 +3324,8 @@
     }
    ],
    "headline": {
-    "zh": "下表是溫度 0 的結果。用模型預設取樣重跑（5/7 個完成）Qwen3.8 27B 47/75 最高，Muse 46、Gemma 4 31B 45、Qwen3.6 coding 44 同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 前 33 題過 22 題（溫度 0 時 13），被溫度 0 低估最多。",
-    "en": "The table is at temperature 0. Rerun with each model's own sampling (5 of 7 done): Qwen3.8 27B 47/75 is top, with Muse 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Inkling passed 22 of its first 33 (13 at temperature 0): the most underrated."
+    "zh": "改既有程式，Qwen3.8 27B 47/75 最高，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
+    "en": "Editing existing code, Qwen3.8 27B is top at 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
    },
    "sorted": true
   },
