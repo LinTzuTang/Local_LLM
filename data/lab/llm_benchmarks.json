@@ -7252,16 +7252,16 @@
     "en": "Company systems keep adding tools and tasks often span several systems; local models also have smaller contexts. Splitting the work across agents may be more accurate, but every hand-off can lose information and costs more. Most outside studies find splitting is not reliably better (table below); we need to check on our own tasks."
    },
    "method": {
-    "zh": "同一個模型、同樣的公司工具 109 題（只用專案管理一個系統），工具混入其他公司系統共 149 個，比三種做法：\n\n- **一個 agent**：一個人拿著全部 149 個工具，自己挑、自己做。\n- **先篩系統**：先判斷這件事要用哪幾個系統，只把那些系統的工具交給一個人做。\n- **總管分派**：總管自己不動手，把工作交給各系統的專員（只有自己系統的工具），專員做完回報總管。\n\n程式評分。Gemma 4 31B 跑了 3 次，其他模型先跑 1 次，正在補到 3 次。跨好幾個系統的工作還沒測，完整測法見最下面。",
-    "en": "Same model, the same 109 company-tool questions (project management only), with other company systems' tools mixed in for 149 in all. Three set-ups:\n\n- **One agent**: one worker holds all 149 tools, picks and does the job.\n- **Filter systems first**: first decide which systems the job needs, then give one worker only their tools.\n- **Lead hands out the work**: the lead does nothing itself and passes the job to each system's specialist (with only that system's tools), who reports back.\n\nGraded by code. Gemma 4 31B ran three times, the others once so far, being topped up to three. Work spanning several systems is not tested yet; the full plan is at the bottom."
+    "zh": "同一個模型、同樣的公司工具 109 題（只用專案管理一個系統），工具混入其他公司系統共 149 個，比三種做法：\n\n- **一個 agent**：一個人拿著全部 149 個工具，自己挑、自己做。\n- **先篩系統**：先判斷這件事要用哪幾個系統，只把那些系統的工具交給一個人做。\n- **總管分派**：總管自己不動手，把工作交給各系統的專員（只有自己系統的工具），專員做完回報總管。\n\n先篩系統和總管分派都會先判斷要用哪些系統，差別是誰動手：先篩系統像是「自己做，但先把用不到的工具收起來」，動手的人看得到使用者的原話、中間不交接；總管分派像是「當主管，用講的交代給各部門的同事去做」，專員只看到總管轉述的指示，每派一件工作就多交接一次。\n\n程式評分；多數模型跑 3 次。跨好幾個系統的工作還沒測，完整測法見最下面。",
+    "en": "Same model, the same 109 company-tool questions (project management only), with other company systems' tools mixed in for 149 in all. Three set-ups:\n\n- **One agent**: one worker holds all 149 tools, picks and does the job.\n- **Filter systems first**: first decide which systems the job needs, then give one worker only their tools.\n- **Lead hands out the work**: the lead does nothing itself and passes the job to each system's specialist (with only that system's tools), who reports back.\n\nBoth filtering and the lead first decide which systems are needed; the difference is who does the work. Filtering is \"do it yourself, but put away the tools you will not use\": the worker sees the user's own words and nothing is handed over. The lead is \"a manager telling colleagues in each department what to do\": a specialist sees only the lead's retelling, and every piece of work handed out is one more hand-off.\n\nGraded by code; most models ran three times. Work spanning several systems is not tested yet; the full plan is at the bottom."
    },
    "example": {
     "zh": "「#36 昨天下午花了 1.5 小時寫報告」→ 一個 agent 直接查卡、記工時；總管分派時，總管轉述成「請先確認 #36 卡片存在，再記工時」，專員查完就停，工時沒記上（Claude Haiku 5.5）。\n\n「我現在有在追蹤哪幾張卡？」→ 總管轉述成「負責或追蹤的卡」，專員就查錯了（Gemma 4 12B）。",
     "en": "\"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B)."
    },
    "limits": {
-    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。目前 Gemma 4 31B、Qwen3.8、Haiku 跑了 3 次，Gemma 4 26B 2 次，Gemma 4 12B 1 次，差 1–3 題可能只是運氣。Gemma 4 12B 這次在 Mac 跑，GPU 主機補跑的 3 次會取代它。",
-    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. So far Gemma 4 31B, Qwen3.8 and Haiku have three runs, Gemma 4 26B two, Gemma 4 12B one, so gaps of 1-3 may be luck. Gemma 4 12B ran on the Mac this time; three runs on the GPU machine will replace it."
+    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。目前 Gemma 4 31B、Qwen3.8、Haiku 跑了 3 次，Gemma 4 26B 2 次，Gemma 4 12B 1 次，差 1–3 題可能只是運氣。Gemma 4 12B 只在 Mac 跑了 1 次。",
+    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. So far Gemma 4 31B, Qwen3.8 and Haiku have three runs, Gemma 4 26B two, Gemma 4 12B one, so gaps of 1-3 may be luck. Gemma 4 12B ran once, on the Mac."
    },
    "external": {
     "title": {
@@ -7593,10 +7593,10 @@
     ]
    },
    "date": "2026-12-01",
-   "status": "running",
+   "status": "done",
    "pending": {
-    "zh": "還在跑：每個模型補到 3 次（GPU 主機；Haiku 在 Mac 呼叫雲端），跑完一個就更新。已排入：跨好幾個系統的工作 40 題（出題中，題目確認後上 GPU 主機）。",
-    "en": "Still running: every model topped up to three runs (GPU machine; Haiku from the Mac), updated as each finishes. Scheduled: 40 tasks spanning several systems (being written; on the GPU machine once the questions are approved)."
+    "zh": "還在跑：Gemma 4 26B 第 3 次。之後不再加模型，改做不同的測法（規劃中）。",
+    "en": "Still running: Gemma 4 26B's third run. No more models after that; different test designs are being planned."
    },
    "columns": {
     "zh": [
