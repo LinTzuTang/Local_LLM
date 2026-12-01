@@ -240,9 +240,10 @@ def tab_music() -> None:
 
 
 def tab_design() -> None:
-    st.caption(tr("用文字描述產生新聲音，一次給 3 個候選試聽。要存成可用的聲音需要 voices_write 權限（這把金鑰沒有）。",
-                  "A new voice from a description, three previews. Saving one needs the voices_write permission, "
-                  "which this key lacks."))  # fmt: skip
+    st.caption(tr("用文字描述產生新聲音，一次給 3 個候選試聽。這頁只試聽，還不能把候選存成聲音"
+                  "（要存需要金鑰有 voices_write 權限；12-01 換的金鑰有）。",
+                  "A new voice from a description, three previews. This page only previews them; saving one "
+                  "is not built yet (it needs the voices_write permission, which the key since 12-01 has)."))  # fmt: skip
     desc = st.text_area(tr("描述聲音", "Describe the voice"), "一位語氣溫和、咬字清楚的年輕台灣女性，說台灣華語，適合當客服助理",
                         key="el_design_desc")  # fmt: skip
     text = st.text_area(tr("試聽文字（至少 100 字；留空就自動產生）", "Preview text (100+ characters; empty = generated)"), "",
@@ -282,9 +283,10 @@ def tab_align() -> None:
 
 
 def tab_dub() -> None:
-    st.warning(tr("這把金鑰沒有 dubbing_write 權限，配音會被拒絕；要在 ElevenLabs 網站把金鑰的配音權限打開。",
-                  "This key lacks the dubbing_write permission; turn it on for the key on the ElevenLabs website."),
-               icon=":material/lock:")  # fmt: skip
+    st.caption(tr("把錄音配成另一種語言（需要金鑰有 dubbing_write 權限；12-01 換的金鑰有）。"
+                  "ElevenLabs 處理要幾分鐘，完成前請留在這頁。",
+                  "Dubs a recording into another language (needs the dubbing_write permission, which the key "
+                  "since 12-01 has). ElevenLabs takes a few minutes; stay on this page until it is done."))  # fmt: skip
     data, _ = audio_source("el_dub")
     target = st.selectbox(tr("配成", "Dub into"), ["en", "ja", "ko", "es", "fr", "de"], key="el_dub_to")
     api("POST /v1/dubbing  (→ GET /v1/dubbing/{id} → GET /v1/dubbing/{id}/audio/{lang})")

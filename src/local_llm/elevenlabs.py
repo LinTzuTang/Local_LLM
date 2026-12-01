@@ -10,8 +10,9 @@ clearly as v4 (1.6-1.9% round-trip error over 9 Taiwanese voices) and starts in 
 WebSocket; Flash v2.5 misreads 10-19% and ran away on some lines for 3 of 8 voices; Scribe v2 is
 close to the local Qwen3-ASR-1.7B but not better; its diarization is weak with 4 speakers.
 
-What this key cannot do (missing permissions): add or save voices (voices_write) and dubbing
-(dubbing_write).
+Permissions: saving or cloning voices needs voices_write, dubbing needs dubbing_write. The key
+until 2026-11 had neither; the key put in on 2026-12-01 has both (probed with requests that fail on
+a missing field, so nothing was created).
 """
 
 import base64
@@ -53,7 +54,6 @@ TTS_MODELS = {
 DIALOGUE_MODELS = ["eleven_v4", "eleven_v3"]
 STT_MODEL = "scribe_v2"
 STS_MODEL = "eleven_multilingual_sts_v2"
-MISSING = {"dubbing": "dubbing_write", "save_voice": "voices_write"}
 
 
 def _env() -> dict:
