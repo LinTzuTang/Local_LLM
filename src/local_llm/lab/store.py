@@ -67,56 +67,65 @@ class Check:
         return not self.errors
 
 
-def validate_scenario(s: dict, agent_ids: set[str] | None = None) -> Check:
-    """Structural checks that keep a scenario runnable."""
-    check = Check()
-    err, warn = check.errors.append, check.warnings.append
-    for key in ("id", "name", "nodes", "edges"):
-        if key not in s:
-            err(f"missing field '{key}'")
-    if check.errors:
-        return check
-    agent_ids = agent_ids if agent_ids is not None else {a["id"] for a in agents()}
+def _check_node(node: dict, nid: str, agent_ids: set[str], err) -> None:
+    """One node's own settings: known type, known and required params, type-specific shapes."""
+    ntype = node.get("type")
+    if ntype not in NODE_TYPES:
+        err(f"node '{nid}': unknown type '{ntype}' (known: {sorted(NODE_TYPES)})")
+        return
+    spec, params = NODE_TYPES[ntype].params, node.get("params", {})
+    for name in params:
+        if name not in spec:
+            err(f"node '{nid}': unknown param '{name}' for type {ntype} ({sorted(spec)})")
+    for name, p in spec.items():
+        if p.required and params.get(name) in (None, "", [], {}):
+            err(f"node '{nid}': param '{name}' is required")
+    if ntype == "agent" and params.get("agent") and params["agent"] not in agent_ids:
+        err(f"node '{nid}': agent '{params['agent']}' is not defined in agents.json")
+    if ntype == "router" and not isinstance(params.get("options"), dict):
+        err(f"node '{nid}': options must be an object {{key: description}}")
+    if ntype == "rrf" and not isinstance(params.get("inputs"), list):
+        err(f"node '{nid}': inputs must be a list of state keys")
+    if node.get("join") not in (None, "any", "all"):
+        err(f"node '{nid}': join must be 'any' or 'all'")
+
+
+def _check_nodes(s: dict, agent_ids: set[str], err) -> dict:
+    """Every node by id, after checking ids are usable and each node is well formed."""
     nodes = {}
     for node in s["nodes"]:
-        nid, ntype = node.get("id"), node.get("type")
+        nid = node.get("id")
         if not nid or nid in (START, END):
             err(f"node id {nid!r} is not allowed")
             continue
         if nid in nodes:
             err(f"duplicate node id '{nid}'")
         nodes[nid] = node
-        if ntype not in NODE_TYPES:
-            err(f"node '{nid}': unknown type '{ntype}' (known: {sorted(NODE_TYPES)})")
-            continue
-        spec, params = NODE_TYPES[ntype].params, node.get("params", {})
-        for name in params:
-            if name not in spec:
-                err(f"node '{nid}': unknown param '{name}' for type {ntype} ({sorted(spec)})")
-        for name, p in spec.items():
-            if p.required and params.get(name) in (None, "", [], {}):
-                err(f"node '{nid}': param '{name}' is required")
-        if ntype == "agent" and params.get("agent") and params["agent"] not in agent_ids:
-            err(f"node '{nid}': agent '{params['agent']}' is not defined in agents.json")
-        if ntype == "router" and not isinstance(params.get("options"), dict):
-            err(f"node '{nid}': options must be an object {{key: description}}")
-        if ntype == "rrf" and not isinstance(params.get("inputs"), list):
-            err(f"node '{nid}': inputs must be a list of state keys")
-        if node.get("join") not in (None, "any", "all"):
-            err(f"node '{nid}': join must be 'any' or 'all'")
+        _check_node(node, nid, agent_ids, err)
+    return nodes
 
+
+def _edge_problem(e: dict, nodes: dict) -> str | None:
+    """Why an edge cannot be part of the graph at all, or None."""
+    src, dst = e.get("from"), e.get("to")
+    if src != START and src not in nodes:
+        return f"edge from unknown node '{src}'"
+    if dst != END and dst not in nodes:
+        return f"edge to unknown node '{dst}'"
+    if src == END or dst == START:
+        return f"edge {src} → {dst} goes the wrong way"
+    return None
+
+
+def _check_edges(s: dict, nodes: dict, err) -> tuple[dict, dict]:
+    """Edges per node, both ways. A conditional edge must leave a router and name its option."""
     outgoing, incoming = defaultdict(list), defaultdict(list)
     for e in s["edges"]:
+        problem = _edge_problem(e, nodes)
+        if problem:
+            err(problem)
+            continue
         src, dst = e.get("from"), e.get("to")
-        if src != START and src not in nodes:
-            err(f"edge from unknown node '{src}'")
-            continue
-        if dst != END and dst not in nodes:
-            err(f"edge to unknown node '{dst}'")
-            continue
-        if src == END or dst == START:
-            err(f"edge {src} → {dst} goes the wrong way")
-            continue
         if e.get("when"):
             router = nodes.get(src, {})
             if router.get("type") != "router":
@@ -127,20 +136,34 @@ def validate_scenario(s: dict, agent_ids: set[str] | None = None) -> Check:
         incoming[dst].append(e)
     if not outgoing[START]:
         err("nothing starts: add an edge from START")
-    if check.errors:
-        return check
+    return outgoing, incoming
 
-    def reach(start: str, graph: dict, key: str) -> set:
-        seen, todo = {start}, deque([start])
-        while todo:
-            for e in graph[todo.popleft()]:
-                if e[key] not in seen:
-                    seen.add(e[key])
-                    todo.append(e[key])
-        return seen
 
-    from_start = reach(START, outgoing, "to")
-    to_end = reach(END, incoming, "from")
+def _reach(start: str, graph: dict, key: str) -> set:
+    seen, todo = {start}, deque([start])
+    while todo:
+        for e in graph[todo.popleft()]:
+            if e[key] not in seen:
+                seen.add(e[key])
+                todo.append(e[key])
+    return seen
+
+
+def _check_router_edges(nid: str, node: dict, outgoing: dict, err, warn) -> None:
+    conditional = [e for e in outgoing[nid] if e.get("when")]
+    if not conditional:
+        return
+    if len(conditional) != len(outgoing[nid]):
+        err(f"router '{nid}': mix of conditional and unconditional outgoing edges")
+    missing = set(node["params"]["options"]) - {e["when"] for e in conditional}
+    if missing and not any(e["when"] == "*" for e in conditional):
+        warn(f"router '{nid}': options {sorted(missing)} have no edge (they end the run)")
+
+
+def _check_paths(nodes: dict, outgoing: dict, incoming: dict, err, warn) -> None:
+    """Every node lies on a path from START to END; joins and router branches make sense."""
+    from_start = _reach(START, outgoing, "to")
+    to_end = _reach(END, incoming, "from")
     for nid, node in nodes.items():
         if nid not in from_start:
             err(f"node '{nid}' is not reachable from START")
@@ -149,15 +172,12 @@ def validate_scenario(s: dict, agent_ids: set[str] | None = None) -> Check:
         plain_in = [e for e in incoming[nid] if not e.get("when")]
         if node.get("join") == "all" and len(plain_in) < 2:
             warn(f"node '{nid}': join 'all' only matters with two or more incoming edges")
-        router = node.get("type") == "router"
-        conditional = [e for e in outgoing[nid] if e.get("when")]
-        if router and conditional and len(conditional) != len(outgoing[nid]):
-            err(f"router '{nid}': mix of conditional and unconditional outgoing edges")
-        if router and conditional:
-            missing = set(node["params"]["options"]) - {e["when"] for e in conditional}
-            if missing and not any(e["when"] == "*" for e in conditional):
-                warn(f"router '{nid}': options {sorted(missing)} have no edge (they end the run)")
+        if node.get("type") == "router":
+            _check_router_edges(nid, node, outgoing, err, warn)
 
+
+def _check_data_flow(s: dict, nodes: dict, err, warn) -> None:
+    """Placeholders, inputs and the scenario output refer to keys that something produces."""
     produced = {i["key"] for i in s.get("inputs", [])}
     for node in nodes.values():
         p = node.get("params", {})
@@ -175,6 +195,24 @@ def validate_scenario(s: dict, agent_ids: set[str] | None = None) -> Check:
             err(f"input '{i.get('key')}': type must be one of {sorted(INPUT_TYPES)}")
     if s.get("output") and s["output"] not in produced:
         warn(f"scenario output '{s['output']}' is not produced by any node")
+
+
+def validate_scenario(s: dict, agent_ids: set[str] | None = None) -> Check:
+    """Structural checks that keep a scenario runnable."""
+    check = Check()
+    err, warn = check.errors.append, check.warnings.append
+    for key in ("id", "name", "nodes", "edges"):
+        if key not in s:
+            err(f"missing field '{key}'")
+    if check.errors:
+        return check
+    agent_ids = agent_ids if agent_ids is not None else {a["id"] for a in agents()}
+    nodes = _check_nodes(s, agent_ids, err)
+    outgoing, incoming = _check_edges(s, nodes, err)
+    if check.errors:
+        return check
+    _check_paths(nodes, outgoing, incoming, err, warn)
+    _check_data_flow(s, nodes, err, warn)
     return check
 
 
