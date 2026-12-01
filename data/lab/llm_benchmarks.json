@@ -7260,8 +7260,8 @@
     "en": "\"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B)."
    },
    "limits": {
-    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。目前 Gemma 4 31B 跑了 3 次、Haiku 2 次，其他模型 1 次，差 1–3 題可能只是運氣。Gemma 4 12B 這次在 Mac 跑，GPU 主機補跑的 3 次會取代它。",
-    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. So far Gemma 4 31B has three runs and Haiku two, the others one, so gaps of 1-3 may be luck. Gemma 4 12B ran on the Mac this time; three runs on the GPU machine will replace it."
+    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。目前 Gemma 4 31B、Haiku 跑了 3 次，Qwen3.8 2 次，其他模型 1 次，差 1–3 題可能只是運氣。Gemma 4 12B 這次在 Mac 跑，GPU 主機補跑的 3 次會取代它。",
+    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. So far Gemma 4 31B and Haiku have three runs, Qwen3.8 two, the others one, so gaps of 1-3 may be luck. Gemma 4 12B ran on the Mac this time; three runs on the GPU machine will replace it."
    },
    "external": {
     "title": {
@@ -7659,19 +7659,19 @@
      "where": "local",
      "zh": [
       "Qwen3.8 27B",
-      "107",
-      "96",
-      "94",
-      "2.8 → 6.2",
-      "1 次・GPU"
+      "106–107",
+      "96–99",
+      "94–97",
+      "2.8 → 5.9",
+      "2 次・GPU"
      ],
      "en": [
       "Qwen3.8 27B",
-      "107",
-      "96",
-      "94",
-      "2.8 → 6.2",
-      "1 run, GPU"
+      "106–107",
+      "96–99",
+      "94–97",
+      "2.8 → 5.9",
+      "2 次・GPU"
      ]
     },
     {
@@ -7697,19 +7697,19 @@
      "where": "cloud",
      "zh": [
       "Claude Haiku 5.5（雲端）",
-      "107",
+      "105–107",
       "104–105",
       "93–97",
       "2.8 → 5.4",
-      "2 次・雲端"
+      "3 次・雲端"
      ],
      "en": [
       "Claude Haiku 5.5 (cloud)",
-      "107",
+      "105–107",
       "104–105",
       "93–97",
       "2.8 → 5.4",
-      "2 次・雲端"
+      "3 次・雲端"
      ]
     }
    ],
