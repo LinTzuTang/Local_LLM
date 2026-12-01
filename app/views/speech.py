@@ -29,6 +29,7 @@ ui.page_header(
         "translation, simultaneous interpreting, who spoke when in a meeting, live-caption latency and text-to-speech "
         "voices. Everything runs on this machine, in the background, so you can switch pages.",
     ),
+    eyebrow=tr("模型", "Models"),
 )
 
 MODES = {

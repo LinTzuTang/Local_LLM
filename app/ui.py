@@ -360,7 +360,36 @@ button[kind="primary"]:hover { transform: translateY(-1px); filter: brightness(1
 .lab-pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px;
   border-radius: 6px; font-size: .78rem; background: var(--lab-surface-2);
   color: var(--lab-text-2); border: 1px solid var(--lab-border); font-family: var(--lab-mono); }
+.lab-badge.sm { padding: 0 8px; font-size: .74rem; }
+.lab-badge.sm .ms { font-size: 13px; }
 .lab-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+/* our own HTML tables (ui.table): a rounded frame, a header band and cells that wrap. The caller
+   gives each column its share of the width, so the longest text gets the widest column; on a
+   narrow window the frame scrolls sideways instead of squeezing the columns. */
+.lab-table-wrap { overflow-x: auto; margin: .35rem 0 .9rem 0; border: 1px solid var(--lab-border);
+  border-radius: 10px; background: var(--lab-surface); }
+table.lab-table { width: 100%; min-width: 640px; margin: 0; border-collapse: collapse;
+  font-size: .9rem; line-height: 1.55; color: var(--lab-text); }
+table.lab-table th, table.lab-table td { padding: 8px 12px; text-align: left; vertical-align: top;
+  border: 0; border-bottom: 1px solid var(--lab-border); overflow-wrap: break-word; }
+table.lab-table th + th, table.lab-table td + td { border-left: 1px solid var(--lab-border); }
+table.lab-table tbody tr:last-child td { border-bottom: 0; }
+table.lab-table th { font-size: .8rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--lab-text-3); background: var(--lab-surface-2); white-space: nowrap; }
+table.lab-table td.key { font-weight: 650; color: var(--lab-heading); }
+table.lab-table td.dim { color: var(--lab-text-3); }
+table.lab-table .nowrap { white-space: nowrap; }
+table.lab-table small { display: block; margin-top: 4px; font-size: .78rem; line-height: 1.45;
+  color: var(--lab-muted); }
+/* local and cloud columns: the same blue and orange as the charts, as a bar and a tint */
+table.lab-table th.local, table.lab-table th.cloud { color: var(--lab-heading); }
+table.lab-table th.local { box-shadow: inset 0 3px 0 var(--lab-local);
+  background: linear-gradient(var(--lab-local-tint), var(--lab-local-tint)), var(--lab-surface-2); }
+table.lab-table th.cloud { box-shadow: inset 0 3px 0 var(--lab-cloud);
+  background: linear-gradient(var(--lab-cloud-tint), var(--lab-cloud-tint)), var(--lab-surface-2); }
+table.lab-table td.local { background: var(--lab-local-tint); }
+table.lab-table td.cloud { background: var(--lab-cloud-tint); }
 .lab-kv { color: var(--lab-muted); font-size: .85rem; }
 .lab-big { font-size: 1.6rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 /* Run history is a plain link (main.py), which Streamlit always puts before the section menus;
@@ -371,8 +400,30 @@ button[kind="primary"]:hover { transform: translateY(-1px); filter: brightness(1
 
 
 def _palette_css(name: str) -> str:
-    rules = "; ".join(f"--lab-{k}: {v}" for k, v in PALETTES[name].items())
+    where = {"local": LOCAL_COLOR, "cloud": CLOUD_COLOR,
+             "local-tint": LOCAL_TINT, "cloud-tint": CLOUD_TINT}  # fmt: skip
+    rules = "; ".join(f"--lab-{k}: {v}" for k, v in (PALETTES[name] | where).items())
     return f"<style>:root {{ {rules}; }}</style>"
+
+
+def table(head: str, body: list[str], widths: tuple = ()) -> str:
+    """Our own HTML table, the same on every page (render with st.markdown(...,
+    unsafe_allow_html=True)). `head` is the `<th>` cells and `body` the `<tr>` rows. `widths` are
+    the columns' shares of the width in percent: give the column with the longest text the most,
+    or leave them out and the browser decides. Cell classes: `key` (the row's name), `dim`
+    (secondary text), `local` / `cloud` (the blue / orange column), `nowrap`."""
+    cols = "".join(f'<col style="width:{w}%">' for w in widths)
+    return (
+        f'<div class="lab-table-wrap"><table class="lab-table"><colgroup>{cols}</colgroup>'
+        f"<thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+    )
+
+
+def chip(text: str, color: str, icon_name: str = "") -> str:
+    """A small coloured pill (a state, a verdict) for our own HTML: text, faint border and fill."""
+    mark = icon(icon_name) if icon_name else ""
+    label = html.escape(text)
+    return f'<span class="lab-badge sm" style="{chip_style(color)}">{mark}{label}</span>'
 
 
 def card_title(icon_name: str, title: str) -> None:

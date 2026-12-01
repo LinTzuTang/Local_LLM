@@ -30,6 +30,7 @@ def _component():
 def switch() -> None:
     _component()(
         key="lal_theme_switch",
+        width=104,  # the icon and the longer label ("Night"); main.py's row does not stretch it
         data={
             "current": ui.theme(),
             "labels": {"Light": tr("白天", "Day"), "Dark": tr("黑夜", "Night")},

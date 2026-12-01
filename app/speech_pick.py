@@ -27,28 +27,20 @@ def table(rows: list[dict]) -> str:
     local, cloud = ui.where_names()
     head = (
         f"<th>{tr('任務', 'Task')}</th><th>{tr('語言', 'Language')}</th>"
-        f'<th style="background:{ui.LOCAL_COLOR};color:#fff">{local}</th>'
-        f'<th style="background:{ui.CLOUD_COLOR};color:#fff">{cloud}</th>'
+        f'<th class="local">{local}</th><th class="cloud">{cloud}</th>'
         f"<th>{tr('怎麼比', 'Measured on')}</th>"
     )
     body = []
     for r in rows:
         task, lang = html.escape(tr(*r["task"])), html.escape(tr(*r["lang"]))
         body.append(
-            f"<tr><td><b>{task}</b></td><td>{lang}</td>"
-            + f'<td style="background:{ui.LOCAL_TINT}">{html.escape(tr(*r["local"]))}</td>'
-            + f'<td style="background:{ui.CLOUD_TINT}">{html.escape(tr(*r["cloud"]))}</td>'
-            + f'<td style="color:var(--lab-muted)">{html.escape(tr(*r["note"]))}</td></tr>'
+            f'<tr><td class="key">{task}</td><td>{lang}</td>'
+            + f'<td class="local">{html.escape(tr(*r["local"]))}</td>'
+            + f'<td class="cloud">{html.escape(tr(*r["cloud"]))}</td>'
+            + f'<td class="dim">{html.escape(tr(*r["note"]))}</td></tr>'
         )  # fmt: skip
-    return (
-        '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;'
-        'font-size:0.92rem">'
-        f'<thead><tr style="text-align:left">{head}</tr></thead>'
-        f"<tbody>{''.join(body)}</tbody></table></div>"
-        "<style>table td,table th{border:1px solid var(--lab-border);padding:6px 8px;"
-        "vertical-align:top}"
-        "</style>"
-    )
+    # the two picks hold the model names and figures, so they get the most room
+    return ui.table(head, body, (16, 9, 32, 23, 20))
 
 
 def pick_page(url: str | None = None, status: dict | None = None) -> None:

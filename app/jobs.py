@@ -181,7 +181,7 @@ def header_popover() -> None:
         else tr("背景工作", "Tasks")
     )
     icon = ":material/progress_activity:" if active_jobs else ":material/task_alt:"
-    with st.popover(label, icon=icon, use_container_width=True):
+    with st.popover(label, icon=icon):  # as wide as its label (main.py's top-right row)
         st.markdown(
             tr(
                 "**背景工作**（切換頁面不會中斷）",

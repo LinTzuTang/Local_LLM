@@ -298,7 +298,8 @@ def tab_dub() -> None:
 ui.page_header("record_voice_over", tr("ElevenLabs（雲端）", "ElevenLabs (cloud)"),
                tr("直接試 ElevenLabs 的語音功能：文字轉語音、多人對話、轉文字、換聲、去背景音、音效、音樂、聲音設計、文字對齊、配音。",
                   "Try ElevenLabs' speech features: text to speech, dialogue, speech to text, voice changer, "
-                  "voice isolator, sound effects, music, voice design, forced alignment, dubbing."))  # fmt: skip
+                  "voice isolator, sound effects, music, voice design, forced alignment, dubbing."),
+               eyebrow=tr("模型", "Models"))  # fmt: skip
 if not el.available():
     st.error(tr("沒有 ElevenLabs 金鑰：在專案資料夾執行 `npx -y @elevenlabs/cli@latest onboard init`，它會把 "
                 "ELEVENLABS_API_KEY 寫進 .env。", "No ElevenLabs key: run `npx -y @elevenlabs/cli@latest onboard init` "

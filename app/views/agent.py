@@ -45,6 +45,7 @@ ui.page_header(
         "identity that decides what data it can see — and test it on the right. Save it and it "
         "appears in All agents, agent comparison and scenarios.",
     ),
+    eyebrow="Agents",
 )
 require_ollama()
 

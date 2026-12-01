@@ -90,28 +90,21 @@ if who["role"] != "admin":
 current = st.navigation(pages, position="top")
 
 # Top-right corner of every page: background tasks and the language switch (and, when shared,
-# who is signed in).
-if who["user"]:
-    _, user_col, cloud_col, tasks_col, theme_col, lang_col = st.columns(
-        [4.2, 1.4, 1.4, 1.7, 1.0, 1.3], vertical_alignment="center"
-    )
-    with user_col:
+# who is signed in). A right-aligned row where each control keeps its own width, so no label is
+# cut or wrapped when the page is narrow (a sidebar, a small window); it wraps to a second line
+# instead.
+with st.container(
+    key="lab_topbar", horizontal=True, horizontal_alignment="right", vertical_alignment="center"
+):
+    if who["user"]:
         with st.popover(who["user"], icon=":material/account_circle:"):
             st.caption(tr("管理者", "Admin") if who["role"] == "admin" else tr("使用者", "User"))
             # Both are pages of the login service (auth_server.py): the password never
             # passes through the platform itself.
             st.markdown(f"[{tr('修改密碼', 'Change password')}](/auth/password)")
             st.markdown(f"[{tr('登出', 'Sign out')}](/auth/logout)")
-else:
-    _, cloud_col, tasks_col, theme_col, lang_col = st.columns(
-        [5.6, 1.4, 1.7, 1.0, 1.3], vertical_alignment="center"
-    )
-with cloud_col:
     common.cloud_switch()
-with tasks_col:
     jobs.header_popover()
-with theme_col:
     theme_switch.switch()
-with lang_col:
     i18n.switch()
 current.run()

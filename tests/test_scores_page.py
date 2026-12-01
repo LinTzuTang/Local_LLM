@@ -41,6 +41,40 @@ def test_every_kind_and_test_draws():
             assert not at.exception, (kind, option, at.exception[0].value)
 
 
+def test_tables_fit_the_page():
+    """Our own tables give each column a set share of the width, the longest text the most ("why"
+    on the recommendations, the conclusion on the list of tests), and keep no whole column on one
+    line: a table used to run off the page when one cell was long."""
+    import re
+    import sys
+
+    sys.path.insert(0, str(APP))
+    import ui
+
+    out = ui.table("<th>a</th><th>b</th>", ["<tr><td>1</td><td>2</td></tr>"], (30, 70))
+    assert '<col style="width:30%"><col style="width:70%">' in out
+
+    def widths(table: str) -> list[int]:
+        return [int(w) for w in re.findall(r'<col style="width:(\d+)%">', table)]
+
+    at = AppTest.from_string(SCRIPT, default_timeout=180)
+    at.run()
+    for kind in ("llm", "speech", "ocr"):
+        at.segmented_control[0].set_value(kind).run()
+        tables = [m.value for m in at.markdown if 'class="lab-table"' in m.value]
+        picks = [t for t in tables if 'th class="local"' in t]  # the recommendations come first
+        tests_list = [t for t in tables if "lab-badge" in t and 'class="local"' not in t]
+        assert picks and tests_list, kind
+        for t in tables:
+            assert sum(widths(t)) in (0, 100), (kind, widths(t))
+            assert "white-space:nowrap" not in t.replace(" ", ""), kind
+        if kind != "speech":  # use | local | why | cloud: "why" is the widest
+            w = widths(picks[0])
+            assert w[2] == max(w), (kind, w)
+        w = widths(tests_list[0])  # test | state | last run | conclusion
+        assert w[3] == max(w) and w[3] > 50, (kind, w)
+
+
 def test_compare_models():
     """Language models, "compare models": a summary row per headline test and a column per chosen
     model; a model's own name is the key across tests, whatever setting or machine it ran on."""

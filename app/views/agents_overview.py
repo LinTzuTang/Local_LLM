@@ -17,6 +17,7 @@ ui.page_header(
         "Agent studio; definitions live in `data/lab/agents.json`, and the coding agent can "
         "change them too.",
     ),
+    eyebrow="Agents",
 )
 
 definitions = load_agent_definitions()
