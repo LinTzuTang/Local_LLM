@@ -7260,8 +7260,8 @@
     "en": "\"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B)."
    },
    "limits": {
-    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。目前 Gemma 4 31B、Qwen3.8、Haiku 跑了 3 次，Gemma 4 26B 2 次，Gemma 4 12B 1 次，差 1–3 題可能只是運氣。Gemma 4 12B 只在 Mac 跑了 1 次。",
-    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. So far Gemma 4 31B, Qwen3.8 and Haiku have three runs, Gemma 4 26B two, Gemma 4 12B one, so gaps of 1-3 may be luck. Gemma 4 12B ran once, on the Mac."
+    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。",
+    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck."
    },
    "external": {
     "title": {
@@ -7595,8 +7595,8 @@
    "date": "2026-12-01",
    "status": "done",
    "pending": {
-    "zh": "還在跑：Gemma 4 26B 第 3 次。之後不再加模型，改做不同的測法（規劃中）。",
-    "en": "Still running: Gemma 4 26B's third run. No more models after that; different test designs are being planned."
+    "zh": "第一輪結束；不再加模型。接著測跨好幾個系統的工作（40 題，出題中，題目確認後上 GPU 主機）。",
+    "en": "First round finished; no more models. Next: 40 tasks spanning several systems (being written; on the GPU machine once the questions are approved)."
    },
    "columns": {
     "zh": [
@@ -7640,19 +7640,19 @@
      "where": "local",
      "zh": [
       "Gemma 4 26B",
-      "104–106",
+      "102–106",
       "98–100",
       "91–94",
       "2.9 → 5.3",
-      "2 次・GPU"
+      "3 次・GPU"
      ],
      "en": [
       "Gemma 4 26B",
-      "104–106",
+      "102–106",
       "98–100",
       "91–94",
       "2.9 → 5.3",
-      "2 次・GPU"
+      "3 runs, GPU"
      ]
     },
     {
