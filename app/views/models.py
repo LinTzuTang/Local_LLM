@@ -101,12 +101,13 @@ st.markdown(
   background: var(--lab-surface-2); border-radius: 999px; padding: 2px 10px; white-space: nowrap;}
 /* list layout: one compact row per model */
 .ml-grid {display: grid; gap: 12px; align-items: center;
-  grid-template-columns: minmax(0, 2.3fr) minmax(0, .7fr) minmax(0, .6fr) minmax(0, .55fr)
-    minmax(0, 3fr) minmax(0, .9fr);}
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, .7fr) minmax(0, .6fr) minmax(0, .7fr)
+    minmax(0, 2.95fr) minmax(0, .9fr);}
 .ml-grid.cloud {grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.15fr) minmax(0, .6fr)
     minmax(0, 3.2fr) minmax(0, .9fr);}
 .ml-head {font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .05em;
   color: var(--lab-muted); padding: 2px 0 6px 0;}
+.ml-head span {white-space: nowrap;}  /* a title never breaks inside a word ("CONTEX/T") */
 .ml-name {display: flex; align-items: center; gap: 6px; min-width: 0;}
 .ml-name b {font-weight: 700; font-size: .95rem; color: var(--lab-text); overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;}

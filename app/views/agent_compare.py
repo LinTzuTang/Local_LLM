@@ -27,6 +27,7 @@ ui.page_header(
         "and time side by side. The default is the three department agents — same model and "
         "tools, different database identity — which shows how permissions shape the answer.",
     ),
+    eyebrow="Agents",
 )
 require_ollama()
 

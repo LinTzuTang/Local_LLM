@@ -89,9 +89,12 @@ st.markdown(
   box-shadow: 0 18px 34px -20px rgba(10, 20, 22, .6);}
 .st-key-lab_shortcuts [data-testid="stPageLink"] a span {color: var(--lab-heading); font-weight: 650;
   font-size: .95rem; line-height: 1.3;}
+/* the icon tile is the span around the icon: the icon itself is a flex item that Streamlit sizes */
+.st-key-lab_shortcuts [data-testid="stPageLink"] a > span:first-child {
+  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 9px; background: var(--lab-tint);
+  display: inline-flex; align-items: center; justify-content: center; transition: transform .2s;}
 .st-key-lab_shortcuts [data-testid="stPageLink"] a [data-testid="stIconMaterial"] {
-  color: var(--lab-primary); background: var(--lab-tint); width: 34px; height: 34px; border-radius: 9px;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 20px;}
+  color: var(--lab-primary); font-size: 20px;}
 .st-key-lab_shortcuts [data-testid="stPageLink"] a::after {content: "arrow_forward";
   font-family: "Material Symbols Rounded"; font-size: 18px; position: absolute; right: .9rem;
   bottom: .85rem; color: var(--lab-primary); opacity: 0; transform: translateX(-6px);
@@ -119,10 +122,8 @@ st.markdown(
 .st-key-lab_shortcuts [data-testid="stColumn"]:nth-child(4) {animation-delay: .28s;}
 .st-key-lab_shortcuts [data-testid="stColumn"]:nth-child(5) {animation-delay: .34s;}
 @keyframes lab-rise {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: none;}}
-.st-key-lab_shortcuts [data-testid="stPageLink"] a [data-testid="stIconMaterial"] {
-  transition: transform .2s;}
-.st-key-lab_shortcuts [data-testid="stPageLink"] a:hover [data-testid="stIconMaterial"] {
-  transform: scale(1.18);}
+.st-key-lab_shortcuts [data-testid="stPageLink"] a:hover > span:first-child {
+  transform: scale(1.12);}
 .lab-mem div {transition: width .8s cubic-bezier(.2, .7, .2, 1);}
 .lab-mem::after {content: ""; position: absolute; inset: 0; width: 30%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);

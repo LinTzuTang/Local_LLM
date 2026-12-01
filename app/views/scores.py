@@ -57,6 +57,10 @@ STATES = {  # state -> (zh, en, icon, badge colour)
     "writing": ("已跑完・整理中", "Run, being written up", "progress_activity", "orange"),
     "planned": ("待測", "Planned", "schedule", "gray"),
 }
+# The same colours as Streamlit's badges, for the chips in our own tables (ui.chip).
+CHIP_COLORS = {"green": "#15803D", "blue": "#2563EB", "orange": "#C2410C", "gray": "#64748B",
+               "red": "#B91C1C"}  # fmt: skip
+GAP_COLORS = {"同級": "green", "接近": "orange", "差很遠": "red"}  # the verdict column of "gap"
 
 
 def state_name(t: dict) -> str:
@@ -109,12 +113,6 @@ def method_card(t: dict) -> None:
             st.caption(f":material/play_circle: {pick(t['platform'])}")
 
 
-TABLE_CSS = (
-    "<style>.lab-uses td,.lab-uses th{border:1px solid var(--lab-border);padding:6px 8px;"
-    "vertical-align:top}.lab-uses td small{color:var(--lab-muted)}"
-    ".lab-uses td:first-child{min-width:6.5em}.lab-uses td:nth-child(4),.lab-uses th:nth-child(4)"
-    "{white-space:nowrap}</style>"
-)
 GIST = {  # one line above the closed recommendations (the same picks as inside)
     "llm": ("公司系統 agent：Gemma 4 31B（平台預設）｜寫程式：改既有程式 Qwen3.8 27B、從零寫 Gemma 4 31B｜"
             "很多人同時用：vLLM，一張 RTX PRO 6000 約 160 位員工｜不要用：Qwen3 30B-A3B",
@@ -162,14 +160,9 @@ def vram_table(t: dict) -> None:
     html_table(head, body)
 
 
-def html_table(head: str, body: list[str]) -> None:
-    st.markdown(
-        '<div style="overflow-x:auto"><table class="lab-uses" style="width:100%;'
-        'border-collapse:collapse;font-size:0.92rem">'
-        f'<thead><tr style="text-align:left">{head}</tr></thead>'
-        f"<tbody>{''.join(body)}</tbody></table></div>" + TABLE_CSS,
-        unsafe_allow_html=True,
-    )
+def html_table(head: str, body: list[str], widths: tuple = ()) -> None:
+    """`widths`: each column's share of the width in percent (see ui.table)."""
+    st.markdown(ui.table(head, body, widths), unsafe_allow_html=True)
 
 
 def mistakes(t: dict) -> None:
@@ -198,7 +191,9 @@ def external_results(t: dict) -> None:
         name, *rest = tr(r["zh"], r["en"])
         link = f'<a href="{html.escape(r["url"])}" target="_blank">{html.escape(name)}</a>'
         body.append(
-            f"<tr><td>{link}</td>" + "".join(f"<td>{html.escape(c)}</td>" for c in rest) + "</tr>"
+            f'<tr><td class="key">{link}</td>'
+            + "".join(f"<td>{html.escape(c)}</td>" for c in rest)
+            + "</tr>"
         )
     html_table(head, body)
 
@@ -216,34 +211,37 @@ def plan_details(t: dict) -> None:
     for r in plan["rows"]:
         label, *cells = (html.escape(c).replace("\n", "<br>") for c in tr(r["zh"], r["en"]))
         body.append(
-            f"<tr><td><b>{label}</b></td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+            f'<tr><td class="key">{label}</td>' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
         )
     html_table(head, body)
 
 
-def uses_table(columns: dict, rows: list[dict], names: dict | None = None) -> None:
+def uses_table(
+    columns: dict, rows: list[dict], names: dict | None = None, widths: tuple = (15, 24, 38, 23)
+) -> None:
     """Use | local pick | why | cloud: the local column blue, the cloud column orange (as on the
-    speech recommendations). `names` (test id -> name) adds which tests each row rests on."""
+    speech recommendations). `names` (test id -> name) adds which tests each row rests on.
+    `widths`: the columns' shares in percent; "why" has the most text, so it is the widest."""
     cells = [html.escape(tr(columns["zh"][i], columns["en"][i])) for i in range(4)]
     head = (
         f"<th>{cells[0]}</th>"
-        f'<th style="background:{ui.LOCAL_COLOR};color:#fff">{cells[1]}</th>'
+        f'<th class="local">{cells[1]}</th>'
         f"<th>{cells[2]}</th>"
-        f'<th style="background:{ui.CLOUD_COLOR};color:#fff">{cells[3]}</th>'
+        f'<th class="cloud">{cells[3]}</th>'
     )
     body = []
     for r in rows:
         use, local, why, cloud = (html.escape(c) for c in tr(r["zh"], r["en"]))
         refs = [names[i] for i in r.get("tests", []) if names and i in names]
         if refs:
-            why += "<br><small>" + tr("見：", "See: ") + html.escape("、".join(refs)) + "</small>"
+            why += "<small>" + tr("見：", "See: ") + html.escape("、".join(refs)) + "</small>"
         body.append(
-            f"<tr><td><b>{use}</b></td>"
-            f'<td style="background:{ui.LOCAL_TINT}">{local}</td>'
-            f'<td style="color:var(--lab-muted)">{why}</td>'
-            f'<td style="background:{ui.CLOUD_TINT}">{cloud}</td></tr>'
+            f'<tr><td class="key">{use}</td>'
+            f'<td class="local">{local}</td>'
+            f'<td class="dim">{why}</td>'
+            f'<td class="cloud">{cloud}</td></tr>'
         )
-    html_table(head, body)
+    html_table(head, body, widths)
 
 
 def overview(tests: list[dict]) -> None:
@@ -279,20 +277,21 @@ def overview(tests: list[dict]) -> None:
     body = []
     for t in tests:
         said = pick(t.get("headline")) or pick(t.get("measures")) or ""
+        _, _, icon, color = STATES[state(t)]
         body.append(
-            f"<tr><td><b>{html.escape(pick(t['name']))}</b></td>"
-            f"<td style='white-space:nowrap'>{html.escape(state_name(t))}"
+            f'<tr><td class="key">{html.escape(pick(t["name"]))}</td>'
+            f"<td>{ui.chip(state_name(t), CHIP_COLORS[color], icon)}"
             + (
-                f"<br><small>{html.escape(pick(t['pending']))}</small>"
+                f"<small>{html.escape(pick(t['pending']))}</small>"
                 if pick(t.get("pending"))
                 else ""
             )
             + "</td>"
-            f"<td style='white-space:nowrap'>{html.escape(t.get('date') or '—')}</td>"
+            f'<td class="nowrap">{html.escape(t.get("date") or "—")}</td>'
             f"<td>{html.escape(said)}</td></tr>"
         )
-    with box:
-        html_table(head, body)
+    with box:  # the conclusion is the long column; the state's note wraps under its chip
+        html_table(head, body, (20, 17, 10, 53))
 
 
 def pick_test(kind: str, tests: list[dict], first: str | None = None) -> dict:
@@ -439,14 +438,28 @@ if kind == "llm":
                     'score on that line, not a recommendation; see "Which model for what" above.',
                 )
             )
-            body = [
-                "<tr>"
-                + "".join(f"<td>{html.escape(c)}</td>" for c in tr(r["zh"], r["en"]))
-                + "</tr>"
-                for r in gap["rows"]
-            ]
-            head = "".join(f"<th>{html.escape(c)}</th>" for c in tr(*gap["columns"].values()))
-            html_table(head, body)
+            # ability | best local | best cloud | gap | source: local blue, cloud orange, and the
+            # verdict as a chip (green level, orange close, red far behind)
+            classes = ("key", "local", "cloud", "nowrap", "dim")
+            body = []
+            for r in gap["rows"]:
+                cells = [html.escape(c) for c in tr(r["zh"], r["en"])]
+                if r["zh"][3] in GAP_COLORS:
+                    cells[3] = ui.chip(
+                        tr(r["zh"][3], r["en"][3]), CHIP_COLORS[GAP_COLORS[r["zh"][3]]]
+                    )
+                body.append(
+                    "<tr>"
+                    + "".join(
+                        f'<td class="{k}">{c}</td>' for k, c in zip(classes, cells, strict=False)
+                    )
+                    + "</tr>"
+                )
+            head = "".join(
+                f'<th class="{k if k in ("local", "cloud") else ""}">{html.escape(c)}</th>'
+                for k, c in zip(classes, tr(*gap["columns"].values()), strict=False)
+            )
+            html_table(head, body, (28, 19, 21, 10, 22))
     overview(tests)
     elsewhere("llm")
     st.session_state.setdefault("scores_llm_view", "test")
@@ -573,7 +586,7 @@ if ocr.get("uses"):
                 "human labels (0 = identical, lower is better) and seconds per page.",
             )
         )
-        uses_table(ocr["uses"]["columns"], ocr["uses"]["rows"])
+        uses_table(ocr["uses"]["columns"], ocr["uses"]["rows"], widths=(20, 22, 44, 14))
 tests = ocr.get("tests") or []
 overview(tests)
 st.markdown(f"### {tr('測試內容與結果', 'The test and its results')}")

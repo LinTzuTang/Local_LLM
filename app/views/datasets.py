@@ -105,28 +105,39 @@ for s in [x for x in cat["sets"] if x["group"] == group]:
             st.markdown(f"**{tr('在平台上怎麼用', 'On the platform')}**：{pick(s['use'])}")
         if s.get("why_not"):
             st.caption(":material/block: " + pick(s["why_not"]))
-        foot = st.columns([2, 3], vertical_alignment="center")
-        if s["files"] and files:
-            paths = tuple(files)
-            data = payload(paths, tuple((ROOT / f).stat().st_mtime for f in paths))
-            name = Path(paths[0]).name if len(paths) == 1 else f"{s['id']}.zip"
-            foot[0].download_button(
-                tr(f"下載（{size_text(len(data))}）", f"Download ({size_text(len(data))})"),
-                data,
-                file_name=name,
-                mime="application/json" if name.endswith(".json") else None,
-                icon=":material/download:",
-                key=f"ds_dl_{s['id']}",
-                on_click="ignore",
-            )
-            foot[1].caption(
-                ("、".join(Path(f).name for f in paths))
-                if len(paths) > 1
-                else tr("JSON 檔，可直接上傳回平台", "JSON, uploads back as it is")
-                if name.endswith(".json")
-                else ""
-            )
-        elif s["files"]:
-            foot[0].caption(tr("這台伺服器上沒有這個檔案。", "This server does not have the file."))
-        if s.get("source"):
-            foot[1].markdown(f"[{tr('來源', 'Source')}]({s['source']})")
+        if not (s["files"] or s.get("source")):
+            continue
+        # One row from the left: download, source, then what the file is.
+        with st.container(horizontal=True, vertical_alignment="center"):
+            note = ""
+            if s["files"] and files:
+                paths = tuple(files)
+                data = payload(paths, tuple((ROOT / f).stat().st_mtime for f in paths))
+                name = Path(paths[0]).name if len(paths) == 1 else f"{s['id']}.zip"
+                st.download_button(
+                    tr(f"下載（{size_text(len(data))}）", f"Download ({size_text(len(data))})"),
+                    data,
+                    file_name=name,
+                    mime="application/json" if name.endswith(".json") else None,
+                    icon=":material/download:",
+                    key=f"ds_dl_{s['id']}",
+                    on_click="ignore",
+                )
+                note = (
+                    ("、".join(Path(f).name for f in paths))
+                    if len(paths) > 1
+                    else tr("JSON 檔，可直接上傳回平台", "JSON, uploads back as it is")
+                    if name.endswith(".json")
+                    else ""
+                )
+            elif s["files"]:
+                note = tr("這台伺服器上沒有這個檔案。", "This server does not have the file.")
+            if s.get("source"):
+                st.link_button(
+                    tr("來源", "Source"),
+                    s["source"],
+                    icon=":material/open_in_new:",
+                    type="tertiary",
+                )
+            if note:
+                st.caption(note)

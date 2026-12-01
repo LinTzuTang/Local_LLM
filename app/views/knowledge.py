@@ -22,6 +22,7 @@ ui.page_header(
         "embeddings). Each document is tagged with the departments allowed to read it; retrieval "
         "filters by permission first, so restricted passages never reach a prompt.",
     ),
+    eyebrow=tr("多 Agent 場景", "Scenarios"),
 )
 
 
@@ -262,7 +263,11 @@ with tab_search:
                     "#": i,
                     tr("文件", "Doc"): h["title"],
                     "score": h["score"],
-                    **{f"{tr('原排名', 'rank')} {x}": h.get(x) for x in extras},
+                    # a passage one search did not return has no rank there: a dash, not "None"
+                    **{
+                        f"{tr('原排名', 'rank')} {x}": "—" if h.get(x) is None else str(h[x])
+                        for x in extras
+                    },
                     tr("段落", "Passage"): h["text"].split("\n", 1)[-1][:80],
                 }
                 for i, h in enumerate(hits[:top_k], start=1)
