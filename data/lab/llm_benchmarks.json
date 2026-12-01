@@ -246,7 +246,7 @@
     ]
    }
   ],
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "note": {
    "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
    "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
@@ -7252,16 +7252,16 @@
     "en": "Company systems keep adding tools and tasks often span several systems; local models also have smaller contexts. Splitting the work across agents may be more accurate, but every hand-off can lose information and costs more. Most outside studies find splitting is not reliably better (table below); we need to check on our own tasks."
    },
    "method": {
-    "zh": "同一個模型、同一批題目，只改架構，比三種做法：一個 agent 拿全部 149 個工具；先篩系統（模型先判斷要用哪些系統，只給那些工具）；總管＋系統 agent（總管只能把工作交給某系統的 agent，各系統 agent 只有自己的工具）。目前跑完的是 A-1：公司工具 109 題，只用專案管理一個系統，看拆開會不會讓原本做得好的變差。每個 agent 最多 8 輪、一題合計最多 30 次模型呼叫，程式評分。Gemma 4 31B 跑 3 次（GPU 主機），Qwen3.8 27B（GPU 主機）、Gemma 4 12B（Mac）、雲端 Claude Haiku 5.5 各 1 次。跨系統題（A-2）和查資料（B）還沒測，完整測法見下面。",
-    "en": "Same model, same questions, only the architecture changes. Three set-ups: one agent with all 149 tools; filter the systems first (the model picks the systems it needs and gets only their tools); a lead with one agent per system (the lead can only hand work to a system's agent, which has only its own tools). Run so far is A-1: the 109 company-tool questions, project management only, to see whether splitting hurts what already works. At most 8 rounds per agent and 30 model calls per question, graded by code. Gemma 4 31B three runs (GPU machine); Qwen3.8 27B (GPU machine), Gemma 4 12B (Mac) and cloud Claude Haiku 5.5 one run each. Cross-system questions (A-2) and research (B) are not run yet; the full plan is below."
+    "zh": "同一個模型、同樣的公司工具 109 題（只用專案管理一個系統），工具混入其他公司系統共 149 個，比三種做法：\n\n- **一個 agent**：一個人拿著全部 149 個工具，自己挑、自己做。\n- **先篩系統**：先判斷這件事要用哪幾個系統，只把那些系統的工具交給一個人做。\n- **總管分派**：總管自己不動手，把工作交給各系統的專員（只有自己系統的工具），專員做完回報總管。\n\n程式評分。Gemma 4 31B 跑了 3 次，其他模型先跑 1 次，正在補到 3 次。跨好幾個系統的工作還沒測，完整測法見最下面。",
+    "en": "Same model, the same 109 company-tool questions (project management only), with other company systems' tools mixed in for 149 in all. Three set-ups:\n\n- **One agent**: one worker holds all 149 tools, picks and does the job.\n- **Filter systems first**: first decide which systems the job needs, then give one worker only their tools.\n- **Lead hands out the work**: the lead does nothing itself and passes the job to each system's specialist (with only that system's tools), who reports back.\n\nGraded by code. Gemma 4 31B ran three times, the others once so far, being topped up to three. Work spanning several systems is not tested yet; the full plan is at the bottom."
    },
    "example": {
-    "zh": "「#36 昨天下午花了 1.5 小時寫報告」→ 一個 agent 直接查卡、記工時；總管做法裡，總管轉述成「請先確認 #36 卡片存在，再記工時」，系統 agent 查完就停，工時沒記上（Claude Haiku 5.5）。\n\n「我現在有在追蹤哪幾張卡？」→ 總管轉述成「負責或追蹤的卡」，系統 agent 就用錯工具（Gemma 4 12B）。",
-    "en": "\"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the system agent stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the system agent used the wrong tool (Gemma 4 12B)."
+    "zh": "「#36 昨天下午花了 1.5 小時寫報告」→ 一個 agent 直接查卡、記工時；總管分派時，總管轉述成「請先確認 #36 卡片存在，再記工時」，專員查完就停，工時沒記上（Claude Haiku 5.5）。\n\n「我現在有在追蹤哪幾張卡？」→ 總管轉述成「負責或追蹤的卡」，專員就查錯了（Gemma 4 12B）。",
+    "en": "\"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B)."
    },
    "limits": {
-    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統任務還沒測。只有 Gemma 4 31B 跑了 3 次，其他模型 1 次，差幾題的要再跑才算數。Gemma 4 26B、Qwen3.8 第 2、3 次還在跑。",
-    "en": "These questions use one system, so there is little to split; cross-system tasks, where splitting may help, are not run yet. Only Gemma 4 31B ran three times, the others once, so small gaps need more runs. Gemma 4 26B and Qwen3.8's runs 2 and 3 are still running."
+    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。目前只有 Gemma 4 31B 跑了 3 次，其他模型 1 次，差 1–3 題可能只是運氣。Gemma 4 12B 這次在 Mac 跑，GPU 主機補跑的 3 次會取代它。",
+    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. Only Gemma 4 31B has three runs so far, the others one, so gaps of 1-3 may be luck. Gemma 4 12B ran on the Mac this time; three runs on the GPU machine will replace it."
    },
    "external": {
     "title": {
@@ -7595,27 +7595,25 @@
    "date": "2026-12-01",
    "status": "running",
    "pending": {
-    "zh": "A-1 進行中：Gemma 4 26B（3 次）、Qwen3.8 27B 第 2、3 次在 GPU 主機跑，跑完補上；跨系統題（A-2）與查資料（B）還沒測。",
-    "en": "A-1 in progress: Gemma 4 26B (three runs) and Qwen3.8 27B's runs 2 and 3 are running on the GPU machine; cross-system tasks (A-2) and research (B) are not run yet."
+    "zh": "還在跑：每個模型補到 3 次（GPU 主機；Haiku 在 Mac 呼叫雲端），跑完一個就更新。已排入：跨好幾個系統的工作 40 題（出題中，題目確認後上 GPU 主機）。",
+    "en": "Still running: every model topped up to three runs (GPU machine; Haiku from the Mac), updated as each finishes. Scheduled: 40 tasks spanning several systems (being written; on the GPU machine once the questions are approved)."
    },
    "columns": {
     "zh": [
      "模型",
-     "做法",
-     "答對（109）",
-     "多對／多錯",
-     "模型呼叫",
-     "送出 token",
-     "次數、機器"
+     "一個 agent",
+     "先篩系統",
+     "總管分派",
+     "每題呼叫模型次數（一個 agent → 總管分派）",
+     "跑了幾次"
     ],
     "en": [
      "Model",
-     "Set-up",
-     "Correct (of 109)",
-     "Gained / lost",
-     "Model calls",
-     "Tokens sent",
-     "Runs, machine"
+     "One agent",
+     "Filter systems first",
+     "Lead hands out the work",
+     "Model calls per question (one agent → lead)",
+     "Runs"
     ]
    },
    "rows": [
@@ -7623,83 +7621,37 @@
      "where": "local",
      "zh": [
       "Gemma 4 31B",
-      "一個 agent",
-      "106／107／107（98%）",
-      "—",
-      "2.8",
-      "41,375",
+      "106–107",
+      "102–103",
+      "100–101",
+      "2.8 → 5.0",
       "3 次・GPU"
      ],
      "en": [
       "Gemma 4 31B",
-      "One agent",
-      "106 / 107 / 107（98%）",
-      "—",
-      "2.8",
-      "41,375",
+      "106–107",
+      "102–103",
+      "100–101",
+      "2.8 → 5.0",
       "3 runs, GPU"
      ]
     },
     {
      "where": "local",
      "zh": [
-      "Gemma 4 31B",
-      "先篩系統",
-      "102／103／103（94%）",
-      "+1／−4",
-      "3.8",
-      "28,559",
-      "3 次・GPU"
-     ],
-     "en": [
-      "Gemma 4 31B",
-      "Filter systems first",
-      "102 / 103 / 103（94%）",
-      "+1 / −4",
-      "3.8",
-      "28,559",
-      "3 runs, GPU"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Gemma 4 31B",
-      "總管＋系統 agent",
-      "100／101／100（92%）",
-      "+0／−3",
-      "5.0",
-      "32,598",
-      "3 次・GPU"
-     ],
-     "en": [
-      "Gemma 4 31B",
-      "Lead + system agents",
-      "100 / 101 / 100（92%）",
-      "+0 / −3",
-      "5.0",
-      "32,598",
-      "3 runs, GPU"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Qwen3.8 27B",
-      "一個 agent",
-      "107（98%）",
-      "—",
-      "2.8",
-      "46,643",
+      "Gemma 4 26B",
+      "106",
+      "100",
+      "91",
+      "3.0 → 5.5",
       "1 次・GPU"
      ],
      "en": [
-      "Qwen3.8 27B",
-      "One agent",
-      "107（98%）",
-      "—",
-      "2.8",
-      "46,643",
+      "Gemma 4 26B",
+      "106",
+      "100",
+      "91",
+      "3.0 → 5.5",
       "1 run, GPU"
      ]
     },
@@ -7707,41 +7659,18 @@
      "where": "local",
      "zh": [
       "Qwen3.8 27B",
-      "先篩系統",
-      "96（88%）",
-      "+2／−13",
-      "3.7",
-      "30,411",
+      "107",
+      "96",
+      "94",
+      "2.8 → 6.2",
       "1 次・GPU"
      ],
      "en": [
       "Qwen3.8 27B",
-      "Filter systems first",
-      "96（88%）",
-      "+2 / −13",
-      "3.7",
-      "30,411",
-      "1 run, GPU"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Qwen3.8 27B",
-      "總管＋系統 agent",
-      "94（86%）",
-      "+2／−15",
-      "6.2",
-      "51,286",
-      "1 次・GPU"
-     ],
-     "en": [
-      "Qwen3.8 27B",
-      "Lead + system agents",
-      "94（86%）",
-      "+2 / −15",
-      "6.2",
-      "51,286",
+      "107",
+      "96",
+      "94",
+      "2.8 → 6.2",
       "1 run, GPU"
      ]
     },
@@ -7749,62 +7678,18 @@
      "where": "local",
      "zh": [
       "Gemma 4 12B",
-      "一個 agent",
-      "83（76%）",
-      "—",
-      "3.3",
-      "49,403",
+      "83",
+      "82",
+      "80",
+      "3.3 → 5.3",
       "1 次・Mac"
      ],
      "en": [
       "Gemma 4 12B",
-      "One agent",
-      "83（76%）",
-      "—",
-      "3.3",
-      "49,403",
-      "1 run, Mac"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Gemma 4 12B",
-      "先篩系統",
-      "82（75%）",
-      "+7／−8",
-      "4.2",
-      "32,471",
-      "1 次・Mac"
-     ],
-     "en": [
-      "Gemma 4 12B",
-      "Filter systems first",
-      "82（75%）",
-      "+7 / −8",
-      "4.2",
-      "32,471",
-      "1 run, Mac"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Gemma 4 12B",
-      "總管＋系統 agent",
-      "80（73%）",
-      "+9／−12",
-      "5.3",
-      "37,429",
-      "1 次・Mac"
-     ],
-     "en": [
-      "Gemma 4 12B",
-      "Lead + system agents",
-      "80（73%）",
-      "+9 / −12",
-      "5.3",
-      "37,429",
+      "83",
+      "82",
+      "80",
+      "3.3 → 5.3",
       "1 run, Mac"
      ]
     },
@@ -7812,86 +7697,42 @@
      "where": "cloud",
      "zh": [
       "Claude Haiku 5.5（雲端）",
-      "一個 agent",
-      "107（98%）",
-      "—",
-      "2.8",
-      "65,125",
+      "107",
+      "105",
+      "97",
+      "2.8 → 5.8",
       "1 次・雲端"
      ],
      "en": [
       "Claude Haiku 5.5 (cloud)",
-      "One agent",
-      "107（98%）",
-      "—",
-      "2.8",
-      "65,125",
-      "1 run, cloud"
-     ]
-    },
-    {
-     "where": "cloud",
-     "zh": [
-      "Claude Haiku 5.5（雲端）",
-      "先篩系統",
-      "105（96%）",
-      "+0／−2",
-      "3.8",
-      "45,804",
-      "1 次・雲端"
-     ],
-     "en": [
-      "Claude Haiku 5.5 (cloud)",
-      "Filter systems first",
-      "105（96%）",
-      "+0 / −2",
-      "3.8",
-      "45,804",
-      "1 run, cloud"
-     ]
-    },
-    {
-     "where": "cloud",
-     "zh": [
-      "Claude Haiku 5.5（雲端）",
-      "總管＋系統 agent",
-      "97（89%）",
-      "+0／−10",
-      "5.8",
-      "70,875",
-      "1 次・雲端"
-     ],
-     "en": [
-      "Claude Haiku 5.5 (cloud)",
-      "Lead + system agents",
-      "97（89%）",
-      "+0 / −10",
-      "5.8",
-      "70,875",
+      "107",
+      "105",
+      "97",
+      "2.8 → 5.8",
       "1 run, cloud"
      ]
     }
    ],
    "headline": {
-    "zh": "只用一個系統的題目，拆成多個 agent 沒有幫助：4 個模型都是一個 agent 最好（Gemma 4 31B 3 次 106–107 題，總管做法 100–101 題；Qwen3.8 107 對 94；Haiku 107 對 97），總管做法模型呼叫是 1.6–2.2 倍。弱的 Gemma 4 12B 也沒有被拆開補起來。跨系統任務還沒測。",
-    "en": "On questions that use one system, splitting into agents does not help: one agent is best for all 4 models (Gemma 4 31B 106-107 of 109 in three runs against 100-101 with a lead; Qwen3.8 107 against 94; Haiku 107 against 97), and a lead takes 1.6-2.2 times the model calls. The weaker Gemma 4 12B is not rescued by splitting either. Cross-system tasks are not tested yet."
+    "zh": "只用一個系統的工作，交給一個 agent 做就好。拆給多個 agent 反而答錯比較多（5 個模型都是一個 agent 最好），呼叫模型的次數也多將近一倍。跨好幾個系統的工作還沒測。",
+    "en": "For work in one system, one agent is enough. Splitting it across agents gets more wrong (one agent is best for all 5 models) and takes nearly twice the model calls. Work spanning several systems is not tested yet."
    },
    "mistakes": [
     {
-     "zh": "**派錯系統、篩錯系統**：專案管理系統的「常用標籤」派給信箱、私人行程派給 Google 日曆（Gemma 4 31B、Claude Haiku 5.5、Gemma 4 12B）；Qwen3.8 27B 先篩系統時把需要的系統篩掉，6 題沒拿到該用的工具。",
-     "en": "**Wrong system, or the needed system filtered out**: the project system's \"starred label\" sent to the mail agent, a private appointment to Google Calendar (Gemma 4 31B, Claude Haiku 5.5, Gemma 4 12B); when filtering, Qwen3.8 27B dropped the system it needed on 6 questions."
+     "zh": "**交錯人**：專案管理系統的「常用標籤」交給信箱的專員、行程交給 Google 日曆的專員（Gemma 4 31B、Gemma 4 26B、Claude Haiku 5.5）；Qwen3.8 27B 先篩系統時把需要的系統篩掉，6 題沒拿到該用的工具。",
+     "en": "**Handed to the wrong specialist**: the project system's \"starred label\" given to the mail specialist, a meeting to the Google Calendar one (Gemma 4 31B, Gemma 4 26B, Claude Haiku 5.5); when filtering, Qwen3.8 27B dropped the system it needed on 6 questions."
     },
     {
-     "zh": "**總管轉述時改掉意思**：「我在追蹤哪些卡」→「負責或追蹤的卡」，系統 agent 用錯工具；「關聯拿掉」→「告知目前的關聯狀態」，只查不刪（Gemma 4 12B）；Gemma 4 31B 把「下週一」換算錯一天。",
-     "en": "**The lead changes the meaning when passing it on**: \"cards I watch\" became \"cards you own or watch\" and the system agent used the wrong tool; \"remove the link\" became \"report the current links\", so nothing was removed (Gemma 4 12B); Gemma 4 31B got \"next Monday\" a day off."
+     "zh": "**轉述走樣**：使用者問「我在追蹤哪些卡」，總管轉述成「負責或追蹤的卡」，專員就查錯了；「關聯拿掉」被轉述成「告知目前的關聯狀態」，只查不刪（Gemma 4 12B）；Gemma 4 31B 把「下週一」換算錯一天。",
+     "en": "**Lost in the retelling**: \"which cards am I watching\" was passed on as \"cards you own or watch\" and the specialist looked up the wrong thing; \"remove the link\" became \"report the current links\", so nothing was removed (Gemma 4 12B); Gemma 4 31B got \"next Monday\" a day off."
     },
     {
-     "zh": "**加了謹慎指示就只查不做**：總管寫「請先確認卡片存在」，系統 agent 查完就停，工時沒記上（Claude Haiku 5.5）；Qwen3.8 27B 只拿到一個系統的工具時，7 題查完就反問「確定要刪／要結束嗎」，一個 agent 時直接做完。",
-     "en": "**Extra caution, so it only looks**: the lead wrote \"first check the card exists\" and the system agent stopped after checking, logging no time (Claude Haiku 5.5); given one system's tools, Qwen3.8 27B stopped to ask \"are you sure?\" on 7 questions it simply did as one agent."
+     "zh": "**多交代一句就不做了**：總管多寫一句「請先確認卡片存在」，專員查完就停，工時沒記上（Claude Haiku 5.5）；Qwen3.8 27B 只拿到一個系統的工具時，7 題查完就反問「確定要刪／要結束嗎」，一個 agent 時直接做完。",
+     "en": "**One extra instruction, and nothing gets done**: the lead added \"first check the card exists\" and the specialist stopped after checking, logging no time (Claude Haiku 5.5); given one system's tools, Qwen3.8 27B stopped to ask \"are you sure?\" on 7 questions it simply did as one agent."
     },
     {
-     "zh": "**同一件事派兩次**：「#36 加一個 GPU 標籤」派了兩次，重複寫入，用了 23 次工具（一個 agent 只要 2 次）。",
-     "en": "**The same job handed out twice**: \"add a GPU label to #36\" was delegated twice and written twice, 23 tool calls against 2 for one agent."
+     "zh": "**同一件事交代兩次**：「#36 加一個 GPU 標籤」交代了兩次，標籤寫了兩次、用了 23 次工具，一個 agent 只要 2 次（Claude Haiku 5.5）。",
+     "en": "**The same job handed out twice**: \"add a GPU label to #36\" was handed out twice and written twice, 23 tool calls against 2 for one agent (Claude Haiku 5.5)."
     }
    ],
    "sorted": false
