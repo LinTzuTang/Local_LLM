@@ -7595,8 +7595,8 @@
    "date": "2026-12-01",
    "status": "done",
    "pending": {
-    "zh": "第一輪結束；不再加模型。接著測跨好幾個系統的工作（40 題，出題中，題目確認後上 GPU 主機）。",
-    "en": "First round finished; no more models. Next: 40 tasks spanning several systems (being written; on the GPU machine once the questions are approved)."
+    "zh": "第一輪結束；不再加模型。接著用公開的 WideSearch 中文題（要查一大批資料、適合拆給子 agent 同時查）測哪個模型適合多 agent，12-01 晚上先試跑 10 題。",
+    "en": "First round finished; no more models. Next: the public WideSearch Chinese questions (gathering many facts, easy to split across sub-agents), to see which models suit multi-agent work; a 10-question trial runs on 12-01 night."
    },
    "columns": {
     "zh": [
