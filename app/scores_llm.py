@@ -285,7 +285,7 @@ SUMMARY = [
 _OTHER_SETTING = ("關思考", "原廠取樣", "溫度", "只跑", "turned off", "vendor sampling")
 # Rows that are tests (thinking), abliterated builds, or a re-cut of tools_zh (zh_en_gap).
 # moe: its rows are groups, not the names used elsewhere
-_SKIP_TESTS = {"thinking", "abliterated", "zh_en_gap", "moe"}
+_SKIP_TESTS = {"thinking", "abliterated", "zh_en_gap", "moe", "multi_agent"}  # multi_agent: 3 rows per model
 
 
 def model_key(name: str) -> str | None:
