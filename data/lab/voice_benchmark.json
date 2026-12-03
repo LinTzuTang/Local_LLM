@@ -3,12 +3,16 @@
  "date": "2026-12-03",
  "systems": [
   {
-   "name": "地端串接語音對話（串流辨識 → Gemma 4 12B → 語音合成）",
-   "name_en": "Local cascaded voice chat (streaming ASR → Gemma 4 12B → TTS)",
+   "name": "地端串接（Voxtral 4-bit → Gemma 4 12B → Qwen3-TTS 台灣腔）",
+   "name_en": "Local cascade (Voxtral 4-bit → Gemma 4 12B → Qwen3-TTS Taiwanese clone)",
    "kind": "cascade",
    "where": "local",
    "tools": true,
    "start_s": 1.0,
+   "start_note": [
+    "開口時間只算 LLM：評測時台詞直接當文字送給 Gemma，沒經過辨識與語音合成（判斷正確等其他欄也是）；在平台上走完整條路，實測說完到回話 1.5–2.8 秒（11-05）",
+    "The start time counts the LLM only: the lines went to Gemma as text, without recognition or speech synthesis (so did the other columns); through the whole path on the platform, end of speech to the reply measured 1.5-2.8 s (11-05)"
+   ],
    "answer_s": 4.5,
    "decisions": "46/46",
    "traditional": 1.0,

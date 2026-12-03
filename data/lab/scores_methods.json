@@ -164,8 +164,8 @@
      "en": "OpenAI GPT-Live 1.1's API is not open yet; not tested."
     },
     "headline": {
-     "zh": "地端串接（串流辨識 → Gemma 4 12B → 語音）46/46 判斷全對、不編造，說完 1.0 秒開口，和雲端同級，而且最耐噪音。雲端 ElevenLabs Agent（內建 LLM）44/46、中文全對，是雲端最穩的一套。",
-     "en": "The local cascade (streaming recognition → Gemma 4 12B → speech) got all 46 decisions right without making things up, replies 1.0 s after you stop, on a par with the cloud, and copes best with noise. In the cloud, ElevenLabs Agent (built-in LLM) is the steadiest: 44/46, every Mandarin line right."
+     "zh": "地端串接（Voxtral 4-bit → Gemma 4 12B → Qwen3-TTS 台灣腔）46/46 判斷全對、不編造，判斷和雲端同級，而且最耐噪音；但在平台上走完整條路，說完 1.5–2.8 秒才回話，比雲端慢。雲端 ElevenLabs Agent（內建 LLM）44/46、中文全對、0.93 秒開口，是雲端最穩的一套。",
+     "en": "The local cascade (Voxtral 4-bit → Gemma 4 12B → Qwen3-TTS Taiwanese clone) got all 46 decisions right without making things up, on a par with the cloud, and copes best with noise; through the whole path on the platform it replies 1.5-2.8 s after you stop, slower than the cloud. In the cloud, ElevenLabs Agent (built-in LLM) is the steadiest: 44/46, every Mandarin line right, talking in 0.93 s."
     }
    },
    {

@@ -60,6 +60,11 @@ def system_rank(s: dict) -> tuple:
     return (0, -right, grounded, start) if right is not None else (1, 0, grounded, start)
 
 
+def starred(s: dict) -> str:
+    """「＊」 after a start time measured another way (start_note says how; under the table)."""
+    return "＊" if s.get("start_note") else ""
+
+
 def systems_frame(data: dict) -> pd.DataFrame:
     return pd.DataFrame(
         [
@@ -68,7 +73,7 @@ def systems_frame(data: dict) -> pd.DataFrame:
                 tr("對話方式", "Way"): tr(*KINDS[s["kind"]]),
                 tr("跑在哪", "Where"): ui.where_names()[s["where"] != "local"],
                 tr("有接工具（查資料）", "Tools wired (lookups)"): "✅" if s["tools"] else "—",
-                tr("說完到開口", "Starts talking"): _sec(s["start_s"]),
+                tr("說完到開口", "Starts talking"): _sec(s["start_s"]) + starred(s),
                 tr("說出查到的答案", "Says the answer"): _sec(s["answer_s"]),
                 tr("判斷正確", "Decisions right"): s["decisions"] or "—",
                 tr("繁體", "Traditional"): _pct(s["traditional"]),
@@ -84,7 +89,7 @@ def systems_frame(data: dict) -> pd.DataFrame:
 def systems_chart(data: dict) -> alt.Chart:
     """Bars coloured by where the system runs (local blue, cloud orange); the way of talking
     leads the label (①②③)."""
-    rows = [{"system": f"{tr(*KINDS[s['kind']])[:1]} {tr(s['name'], s['name_en'])}",
+    rows = [{"system": f"{tr(*KINDS[s['kind']])[:1]} {tr(s['name'], s['name_en'])}{starred(s)}",
              "kind": tr(*KINDS[s["kind"]]), "where": ui.where_names()[s["where"] != "local"],
              "start": s["start_s"]} for s in data["systems"] if s["start_s"] is not None]  # fmt: skip
     df = pd.DataFrame(rows)
@@ -92,7 +97,7 @@ def systems_chart(data: dict) -> alt.Chart:
         alt.Chart(df)
         .mark_bar()
         .encode(
-            y=alt.Y("system:N", sort="x", title=None, axis=alt.Axis(labelLimit=320)),
+            y=alt.Y("system:N", sort="x", title=None, axis=alt.Axis(labelLimit=460)),
             x=alt.X(
                 "start:Q",
                 title=tr("說完到開口（秒，越短越好）", "Starts talking (s, lower is better)"),
@@ -281,6 +286,9 @@ def section() -> None:
             frame = systems_frame(data)
             st.dataframe(ui.where_rows(frame, tr("跑在哪", "Where")), hide_index=True,
                          width="stretch")  # fmt: skip
+            for s in data["systems"]:
+                if s.get("start_note"):
+                    st.caption(f"＊{tr(s['name'], s['name_en'])}：{tr(*s['start_note'])}")
             st.caption(
                 ui.best_first_note(
                     "判斷正確、不亂編、開口快慢；能查資料的排前面，不能查的接在後面",
