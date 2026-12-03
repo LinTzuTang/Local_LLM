@@ -1,6 +1,6 @@
 """Medical image questions (local_llm/med_vqa.py and the Medical images tab): answers are scored the
-way a reader would, each model gets its own endpoint and sampling, and the tab draws in both languages
-even when the medical models cannot be reached."""
+way a reader would, each model gets its own endpoint and sampling, and the tab draws in both
+languages even when the medical models cannot be reached."""
 
 import base64
 from pathlib import Path
@@ -35,7 +35,9 @@ def test_correct_by_kind():
     assert not med_vqa.correct("choice", "C", "Answer: A")
     assert med_vqa.correct("closed", "不是", "否，影像在胸部")
     assert not med_vqa.correct("closed", "yes", "It is hard to say.")
-    assert med_vqa.correct("open", "anterior mediastinum", "The mass is in the anterior mediastinum.")
+    assert med_vqa.correct(
+        "open", "anterior mediastinum", "The mass is in the anterior mediastinum."
+    )
     assert not med_vqa.correct("open", "anterior mediastinum", "The left lung.")
     assert med_vqa.correct("open", "X-Ray", "x-ray")
 
@@ -47,9 +49,15 @@ def test_prompts():
 
 
 def test_medical_models_go_to_the_router_with_their_own_sampling():
-    url, body = med_vqa.request("lingsante-3.1-air-vl", "Q", [PNG, JPG], ollama="http://o:11434", med="http://m:1")
+    url, body = med_vqa.request(
+        "lingsante-3.1-air-vl", "Q", [PNG, JPG], ollama="http://o:11434", med="http://m:1"
+    )
     assert url == "http://m:1/v1/chat/completions"
-    assert body["model"] == "lingsante-3.1-air-vl" and body["temperature"] == 0.6 and body["top_k"] == 20
+    assert (
+        body["model"] == "lingsante-3.1-air-vl"
+        and body["temperature"] == 0.6
+        and body["top_k"] == 20
+    )
     parts = body["messages"][0]["content"]
     assert parts[0]["image_url"]["url"].startswith("data:image/png;base64,")
     assert parts[1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
@@ -76,13 +84,29 @@ def test_ask_reads_both_reply_shapes(monkeypatch):
             return self.data
 
     replies = {
-        "http://m:1/v1/chat/completions": {"choices": [{"message": {"content": "Answer: B", "reasoning_content": "hm"},
-                                                        "finish_reason": "length"}], "usage": {"completion_tokens": 9}},
-        "http://o:11434/api/chat": {"message": {"content": "Yes", "thinking": "t"}, "done_reason": "stop", "eval_count": 3},
-    }  # fmt: skip
+        "http://m:1/v1/chat/completions": {
+            "choices": [
+                {
+                    "message": {"content": "Answer: B", "reasoning_content": "hm"},
+                    "finish_reason": "length",
+                }
+            ],
+            "usage": {"completion_tokens": 9},
+        },
+        "http://o:11434/api/chat": {
+            "message": {"content": "Yes", "thinking": "t"},
+            "done_reason": "stop",
+            "eval_count": 3,
+        },
+    }
     monkeypatch.setattr(med_vqa.httpx, "post", lambda url, **kw: Reply(replies[url]))
     a = med_vqa.ask("medgemma-27b", "Q", [JPG], ollama="http://o:11434", med="http://m:1")
-    assert (a["answer"], a["thinking"], a["out_tokens"], a["truncated"]) == ("Answer: B", "hm", 9, True)
+    assert (a["answer"], a["thinking"], a["out_tokens"], a["truncated"]) == (
+        "Answer: B",
+        "hm",
+        9,
+        True,
+    )
     b = med_vqa.ask("qwen3.8:27b", "Q", [JPG], ollama="http://o:11434", med="http://m:1")
     assert (b["answer"], b["thinking"], b["out_tokens"], b["truncated"]) == ("Yes", "t", 3, False)
 
@@ -109,8 +133,19 @@ def question_set(folder: Path) -> None:
 
     (folder / "images").mkdir(parents=True)
     (folder / "images" / "a.png").write_bytes(PNG)
-    qs = [{"id": f"{ds}-{i}", "dataset": ds, "type": "closed", "question": "Is it normal?", "answer": "yes",
-           "lang": "en", "images": ["images/a.png"]} for ds in ("vqa-rad", "path-vqa", "omnimedvqa") for i in range(4)]  # fmt: skip
+    qs = [
+        {
+            "id": f"{ds}-{i}",
+            "dataset": ds,
+            "type": "closed",
+            "question": "Is it normal?",
+            "answer": "yes",
+            "lang": "en",
+            "images": ["images/a.png"],
+        }
+        for ds in ("vqa-rad", "path-vqa", "omnimedvqa")
+        for i in range(4)
+    ]
     (folder / "questions.json").write_text(json.dumps(qs))
     more = [dict(qs[0], id=f"vqa-rad-x{i}") for i in range(2)]
     (folder / "questions_50.json").write_text(json.dumps(qs + more))
@@ -120,21 +155,44 @@ def test_questions_per_dataset_and_summary(tmp_path):
     question_set(tmp_path)
     assert med_vqa.sizes(tmp_path) == [1, 2, 5, 10, 50]
     two = med_vqa.load_questions(2, folder=tmp_path)
-    assert [q["id"] for q in two] == ["vqa-rad-0", "vqa-rad-1", "path-vqa-0", "path-vqa-1", "omnimedvqa-0", "omnimedvqa-1"]
-    assert [q["id"] for q in med_vqa.load_questions(10, ["path-vqa"], tmp_path)] == [f"path-vqa-{i}" for i in range(4)]
+    assert [q["id"] for q in two] == [
+        "vqa-rad-0",
+        "vqa-rad-1",
+        "path-vqa-0",
+        "path-vqa-1",
+        "omnimedvqa-0",
+        "omnimedvqa-1",
+    ]
+    assert [q["id"] for q in med_vqa.load_questions(10, ["path-vqa"], tmp_path)] == [
+        f"path-vqa-{i}" for i in range(4)
+    ]
     assert len(med_vqa.load_questions(50, ["vqa-rad"], tmp_path)) == 6  # questions_50.json
-    assert med_vqa.sizes(tmp_path / "none") == [] and med_vqa.load_questions(2, folder=tmp_path / "none") == []
-    rows = [{"model": "m", "dataset": "vqa-rad", "correct": True, "seconds": 3},
-            {"model": "m", "dataset": "vqa-rad", "correct": False, "seconds": 1, "truncated": True},
-            {"model": "m", "dataset": "path-vqa", "error": "boom", "correct": False},
-            {"model": "g", "dataset": "path-vqa", "correct": True, "seconds": 2}]  # fmt: skip
+    assert (
+        med_vqa.sizes(tmp_path / "none") == []
+        and med_vqa.load_questions(2, folder=tmp_path / "none") == []
+    )
+    rows = [
+        {"model": "m", "dataset": "vqa-rad", "correct": True, "seconds": 3},
+        {"model": "m", "dataset": "vqa-rad", "correct": False, "seconds": 1, "truncated": True},
+        {"model": "m", "dataset": "path-vqa", "error": "boom", "correct": False},
+        {"model": "g", "dataset": "path-vqa", "correct": True, "seconds": 2},
+    ]
     m, g = med_vqa.summarize(rows)
-    assert (m["model"], m["n"], m["correct"], m["errors"], m["truncated"], m["median_s"]) == ("m", 3, 1, 1, 1, 3)
-    assert m["by_dataset"] == {"vqa-rad": [1, 2], "path-vqa": [0, 1]} and g["by_dataset"] == {"path-vqa": [1, 1]}
+    assert (m["model"], m["n"], m["correct"], m["errors"], m["truncated"], m["median_s"]) == (
+        "m",
+        3,
+        1,
+        1,
+        1,
+        3,
+    )
+    assert m["by_dataset"] == {"vqa-rad": [1, 2], "path-vqa": [0, 1]} and g["by_dataset"] == {
+        "path-vqa": [1, 1]
+    }
 
 
 def test_dataset_run_asks_every_model_every_question(tmp_path, monkeypatch):
-    """Model by model; each answer scored, saved as it comes; an error is wrong and the run goes on."""
+    """Model by model; each answer scored and saved as it comes; an error is wrong, then on."""
     import json
     import sys
 
@@ -151,8 +209,13 @@ def test_dataset_run_asks_every_model_every_question(tmp_path, monkeypatch):
         asked.append((model, text, images))
         if model == "gemma4:31b" and len(asked) == 5:
             raise RuntimeError("down")
-        return {"answer": "Yes." if model == "lingshu-32b" else "No.", "thinking": "t", "seconds": 1.0,
-                "out_tokens": 2, "truncated": False}  # fmt: skip
+        return {
+            "answer": "Yes." if model == "lingshu-32b" else "No.",
+            "thinking": "t",
+            "seconds": 1.0,
+            "out_tokens": 2,
+            "truncated": False,
+        }
 
     monkeypatch.setattr(med_vqa, "ask", fake_ask)
     job = jobs.Job("med_bench", "t", "views/media.py", state={"rows": []})
@@ -171,7 +234,8 @@ def test_dataset_run_mode_draws(tmp_path, monkeypatch):
     question_set(tmp_path)
     (tmp_path / "platform_runs").mkdir()
     (tmp_path / "platform_runs" / "20261203-170000_2per.jsonl").write_text(
-        '{"model": "gemma4:31b", "id": "x", "dataset": "vqa-rad", "type": "closed", "question": "Q", '
+        '{"model": "gemma4:31b", "id": "x", "dataset": "vqa-rad", "type": "closed", '
+        '"question": "Q", '
         '"reference": "yes", "answer": "Yes", "correct": true, "seconds": 1.0}\n'
     )
     script = f"""
@@ -189,6 +253,8 @@ med_compare.view()
         assert not at.exception, (lang, at.exception[0].value if at.exception else "")
         if folder == tmp_path:
             assert at.selectbox(key="med_bench_per").value == 2
-            assert any("Q" in str(d.value.to_dict()) for d in at.dataframe), "the earlier run's table"
+            assert any("Q" in str(d.value.to_dict()) for d in at.dataframe), (
+                "the earlier run's table"
+            )
         else:
             assert at.info, "no question set: says where it is"
