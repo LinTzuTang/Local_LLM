@@ -20,6 +20,26 @@ def test_letter_takes_the_last_answer_line():
     assert med_vqa.letter("答案：D") == "D"
     assert med_vqa.letter("B") == "B"
     assert med_vqa.letter("I cannot tell from this image.") is None
+    # 12-04: MedGemma 1.5 4B answers in LaTeX and was scored wrong
+    assert med_vqa.letter("Final Answer: The final answer is $\\boxed{C}$") == "C"
+
+
+def test_a_model_that_cannot_load_says_so():
+    """12-03: the platform run showed only '500 Internal Server Error' when the GPU was full."""
+    import httpx
+    import pytest
+
+    full = httpx.Response(
+        500, json={"error": {"code": 500, "message": "model name=lingshu-32b failed to load"}}
+    )
+    with pytest.raises(med_vqa.ServerError) as e:
+        med_vqa.raise_for(full)
+    assert "failed to load" in str(e.value) and med_vqa.load_failed(str(e.value))
+    with pytest.raises(med_vqa.ServerError, match="model not found"):
+        med_vqa.raise_for(httpx.Response(404, json={"error": "model not found"}))  # Ollama's shape
+    with pytest.raises(med_vqa.ServerError, match="Bad Gateway"):
+        med_vqa.raise_for(httpx.Response(502, text="Bad Gateway"))
+    med_vqa.raise_for(httpx.Response(200, json={}))
 
 
 def test_yes_no_in_english_and_chinese():
@@ -74,11 +94,10 @@ def test_general_models_go_to_ollama_with_thinking():
 
 def test_ask_reads_both_reply_shapes(monkeypatch):
     class Reply:
+        status_code = 200
+
         def __init__(self, data):
             self.data = data
-
-        def raise_for_status(self):
-            pass
 
         def json(self):
             return self.data

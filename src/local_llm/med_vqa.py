@@ -166,7 +166,7 @@ def ask(
     url, body = request(model, text, images, ollama, med)
     start = time.perf_counter()
     r = httpx.post(url, json=body, timeout=timeout)
-    r.raise_for_status()
+    raise_for(r)
     res = r.json()
     seconds = round(time.perf_counter() - start, 1)
     if is_medical(model):
@@ -189,6 +189,28 @@ def ask(
     }
 
 
+class ServerError(RuntimeError):
+    """The model server's own error message, e.g. 'model name=lingshu-32b failed to load'."""
+
+
+def raise_for(r: httpx.Response) -> None:
+    """Raise with what the server said (llama-server {"error": {"message"}}, Ollama {"error"}),
+    not only its status code: a plain '500' hid that the GPU had no room to load the model."""
+    if r.status_code < 400:
+        return
+    try:
+        err = r.json().get("error")
+        said = err.get("message") if isinstance(err, dict) else err
+    except (ValueError, AttributeError):
+        said = None
+    raise ServerError(f"HTTP {r.status_code}: {said or r.text[:200]}")
+
+
+def load_failed(error: str) -> bool:
+    """The router could not load the model, almost always because the GPU is full."""
+    return "failed to load" in error
+
+
 # -- scoring -------------------------------------------------------------------------------------
 
 YES = {"yes", "是", "是的", "有", "對"}
@@ -202,7 +224,11 @@ def norm(s: str) -> str:
 
 
 def letter(answer: str) -> str | None:
-    """The chosen option: the last 'Answer: X', else a lone letter at the end."""
+    """The chosen option: the last \\boxed{X} (MedGemma 1.5's habit), else the last 'Answer: X',
+    else a lone letter at the end."""
+    found = re.findall(r"\\boxed\{\s*\(?([A-J])\)?\s*\}", answer)
+    if found:
+        return found[-1].upper()
     found = re.findall(r"(?:answer|答案)\s*(?:is)?\s*[:：]?\s*\(?([A-J])\b", answer, flags=re.I)
     if found:
         return found[-1].upper()

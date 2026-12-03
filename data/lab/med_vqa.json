@@ -1,7 +1,7 @@
 {
  "date": "2026-12-03",
  "machine": "GCP RTX PRO 6000",
- "per_dataset": 10,
+ "per_dataset": 50,
  "datasets": {
   "vqa-rad": {
    "name": [
@@ -66,253 +66,253 @@
  },
  "rows": [
   {
-   "model": "lingshu-32b",
-   "label": "Lingshu 32B",
-   "n": 60,
-   "correct": 41,
-   "errors": 0,
-   "truncated": 0,
-   "median_s": 0.4,
-   "by_dataset": {
-    "vqa-rad": [
-     8,
-     10
-    ],
-    "path-vqa": [
-     7,
-     10
-    ],
-    "slake-zh": [
-     9,
-     10
-    ],
-    "medxpertqa": [
-     3,
-     10
-    ],
-    "pmc-vqa": [
-     5,
-     10
-    ],
-    "omnimedvqa": [
-     9,
-     10
-    ]
-   }
-  },
-  {
    "model": "hulu-med-flash-27b",
    "label": "Hulu-Med Flash 27B",
-   "n": 60,
-   "correct": 40,
-   "errors": 0,
-   "truncated": 2,
-   "median_s": 7.7,
+   "n": 300,
+   "correct": 205,
+   "errors": 2,
+   "truncated": 6,
+   "median_s": 4.8,
    "by_dataset": {
     "vqa-rad": [
-     9,
-     10
+     40,
+     50
     ],
     "path-vqa": [
-     7,
-     10
+     35,
+     50
     ],
     "slake-zh": [
-     8,
-     10
+     36,
+     50
     ],
     "medxpertqa": [
-     4,
-     10
+     27,
+     50
     ],
     "pmc-vqa": [
-     4,
-     10
+     25,
+     50
     ],
     "omnimedvqa": [
-     8,
-     10
+     42,
+     50
     ]
    }
   },
   {
    "model": "lingsante-3.1-air-vl",
    "label": "LingSante 3.1 Air VL",
-   "n": 60,
-   "correct": 40,
-   "errors": 0,
-   "truncated": 1,
-   "median_s": 52.2,
+   "n": 300,
+   "correct": 202,
+   "errors": 2,
+   "truncated": 11,
+   "median_s": 21.8,
    "by_dataset": {
     "vqa-rad": [
-     7,
-     10
+     35,
+     50
     ],
     "path-vqa": [
-     6,
-     10
+     28,
+     50
     ],
     "slake-zh": [
-     7,
-     10
+     37,
+     50
     ],
     "medxpertqa": [
-     6,
-     10
+     31,
+     50
     ],
     "pmc-vqa": [
-     5,
-     10
+     30,
+     50
     ],
     "omnimedvqa": [
-     9,
-     10
+     41,
+     50
+    ]
+   }
+  },
+  {
+   "model": "lingshu-32b",
+   "label": "Lingshu 32B",
+   "n": 300,
+   "correct": 182,
+   "errors": 2,
+   "truncated": 0,
+   "median_s": 0.5,
+   "by_dataset": {
+    "vqa-rad": [
+     31,
+     50
+    ],
+    "path-vqa": [
+     32,
+     50
+    ],
+    "slake-zh": [
+     40,
+     50
+    ],
+    "medxpertqa": [
+     16,
+     50
+    ],
+    "pmc-vqa": [
+     28,
+     50
+    ],
+    "omnimedvqa": [
+     35,
+     50
     ]
    }
   },
   {
    "model": "qwen3.8:27b",
    "label": "Qwen3.8 27B",
-   "n": 60,
-   "correct": 34,
-   "errors": 0,
-   "truncated": 2,
-   "median_s": 4.0,
+   "n": 300,
+   "correct": 176,
+   "errors": 2,
+   "truncated": 6,
+   "median_s": 3.2,
    "by_dataset": {
     "vqa-rad": [
-     6,
-     10
+     32,
+     50
     ],
     "path-vqa": [
-     4,
-     10
+     17,
+     50
     ],
     "slake-zh": [
-     6,
-     10
+     34,
+     50
     ],
     "medxpertqa": [
-     3,
-     10
+     22,
+     50
     ],
     "pmc-vqa": [
-     6,
-     10
+     33,
+     50
     ],
     "omnimedvqa": [
-     9,
-     10
-    ]
-   }
-  },
-  {
-   "model": "medgemma-1.5-4b",
-   "label": "MedGemma 1.5 4B",
-   "n": 60,
-   "correct": 27,
-   "errors": 0,
-   "truncated": 1,
-   "median_s": 0.2,
-   "by_dataset": {
-    "vqa-rad": [
-     4,
-     10
-    ],
-    "path-vqa": [
-     1,
-     10
-    ],
-    "slake-zh": [
-     3,
-     10
-    ],
-    "medxpertqa": [
-     4,
-     10
-    ],
-    "pmc-vqa": [
-     6,
-     10
-    ],
-    "omnimedvqa": [
-     9,
-     10
-    ]
-   }
-  },
-  {
-   "model": "medgemma-27b",
-   "label": "MedGemma 27B",
-   "n": 60,
-   "correct": 26,
-   "errors": 0,
-   "truncated": 0,
-   "median_s": 0.9,
-   "by_dataset": {
-    "vqa-rad": [
-     6,
-     10
-    ],
-    "path-vqa": [
-     2,
-     10
-    ],
-    "slake-zh": [
-     5,
-     10
-    ],
-    "medxpertqa": [
-     2,
-     10
-    ],
-    "pmc-vqa": [
-     6,
-     10
-    ],
-    "omnimedvqa": [
-     5,
-     10
+     38,
+     50
     ]
    }
   },
   {
    "model": "gemma4:31b",
    "label": "Gemma 4 31B",
-   "n": 60,
-   "correct": 25,
-   "errors": 0,
+   "n": 300,
+   "correct": 158,
+   "errors": 2,
    "truncated": 0,
-   "median_s": 7.6,
+   "median_s": 5.2,
    "by_dataset": {
     "vqa-rad": [
-     4,
-     10
+     27,
+     50
     ],
     "path-vqa": [
-     3,
-     10
+     10,
+     50
     ],
     "slake-zh": [
-     7,
-     10
+     32,
+     50
     ],
     "medxpertqa": [
-     2,
-     10
+     22,
+     50
     ],
     "pmc-vqa": [
-     4,
-     10
+     29,
+     50
     ],
     "omnimedvqa": [
-     5,
-     10
+     38,
+     50
+    ]
+   }
+  },
+  {
+   "model": "medgemma-1.5-4b",
+   "label": "MedGemma 1.5 4B",
+   "n": 300,
+   "correct": 137,
+   "errors": 2,
+   "truncated": 3,
+   "median_s": 0.3,
+   "by_dataset": {
+    "vqa-rad": [
+     25,
+     50
+    ],
+    "path-vqa": [
+     13,
+     50
+    ],
+    "slake-zh": [
+     19,
+     50
+    ],
+    "medxpertqa": [
+     13,
+     50
+    ],
+    "pmc-vqa": [
+     29,
+     50
+    ],
+    "omnimedvqa": [
+     38,
+     50
+    ]
+   }
+  },
+  {
+   "model": "medgemma-27b",
+   "label": "MedGemma 27B",
+   "n": 300,
+   "correct": 133,
+   "errors": 2,
+   "truncated": 0,
+   "median_s": 1.2,
+   "by_dataset": {
+    "vqa-rad": [
+     30,
+     50
+    ],
+    "path-vqa": [
+     12,
+     50
+    ],
+    "slake-zh": [
+     28,
+     50
+    ],
+    "medxpertqa": [
+     10,
+     50
+    ],
+    "pmc-vqa": [
+     21,
+     50
+    ],
+    "omnimedvqa": [
+     32,
+     50
     ]
    }
   }
  ],
  "notes": [
-  "選擇題看最後一行的選項字母；是非題看回答開頭是不是「是／否」；簡答題要標準答案的字出現在回答裡才算對（較嚴，同義的說法會被算錯）。醫療模型在 GPU 主機用 llama.cpp 跑 4-bit（Q4_K_M），LingSante 的專家層放 CPU 記憶體；取樣照各模型卡（LingSante 溫度 0.6，其他醫療模型 greedy）。一般模型用 Ollama 4-bit、開思考。每題最多輸出 8,192 token。腳本：scripts/llm_eval/run_med_vqa.py、med_build.py（抽題，固定亂數種子）。",
-  "Multiple choice reads the letter on the last line; yes/no reads the start of the answer; a short answer counts only when the reference words appear in it (strict: synonyms count as wrong). Medical models run on the GPU machine in llama.cpp at 4-bit (Q4_K_M), LingSante with its experts in CPU memory; sampling as on each model card (LingSante temperature 0.6, the other medical models greedy). General models run in Ollama at 4-bit with thinking on. At most 8,192 output tokens per question. Scripts: scripts/llm_eval/run_med_vqa.py, med_build.py (sampling with a fixed seed)."
+  "選擇題看最後一行的選項字母；是非題看回答開頭是不是「是／否」；簡答題要標準答案的字出現在回答裡才算對（較嚴，同義的說法會被算錯）。醫療模型在 GPU 主機用 llama.cpp 跑 4-bit（Q4_K_M），LingSante 的專家層放 CPU 記憶體；取樣照各模型卡（LingSante 溫度 0.6，其他醫療模型 greedy）。一般模型用 Ollama 4-bit、開思考。每題最多輸出 8,192 token，想太久被截斷的算錯。OmniMedVQA 有 2 題是 TIFF 圖，llama.cpp 和 Ollama 都讀不了，每個模型都算錯（「錯誤」欄）。腳本：scripts/llm_eval/run_med_vqa.py、med_build.py（抽題，固定亂數種子）。",
+  "Multiple choice reads the letter on the last line; yes/no reads the start of the answer; a short answer counts only when the reference words appear in it (strict: synonyms count as wrong). Medical models run on the GPU machine in llama.cpp at 4-bit (Q4_K_M), LingSante with its experts in CPU memory; sampling as on each model card (LingSante temperature 0.6, the other medical models greedy). General models run in Ollama at 4-bit with thinking on. At most 8,192 output tokens per question; an answer cut off by that counts as wrong. Two OmniMedVQA questions have TIFF images that neither llama.cpp nor Ollama can read, so every model gets them wrong (the Errors column). Scripts: scripts/llm_eval/run_med_vqa.py, med_build.py (sampling with a fixed seed)."
  ]
 }
