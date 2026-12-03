@@ -126,6 +126,8 @@ def card(row: dict) -> None:
         st.caption(" · ".join(facts(row)))
     if row["status"] == "error":
         st.error(row["error"])
+        if med_vqa.load_failed(row["error"]):
+            gpu_full_hint()
     elif row.get("answer") is not None:
         st.markdown(row["answer"] or tr("（空白）", "(empty)"))
         if row.get("thinking"):
@@ -386,10 +388,26 @@ def detail_row(r: dict) -> dict:
     }
 
 
+def gpu_full_hint() -> None:
+    st.caption(
+        tr(
+            "模型載不進去：GPU 主機的顯示卡記憶體多半被其他模型或測試佔滿了"
+            "（首頁「GPU 顯存與載入的模型」看得到）。等空出來再跑，或先選一般模型。",
+            "The model could not be loaded: the GPU machine's memory is most likely taken by other "
+            "models or tests (see the home page's GPU panel). Try again when it frees up, or use a "
+            "general model.",
+        )
+    )
+
+
 def bench_table(rows: list[dict]) -> None:
     """Right / asked per model and dataset, as the smoke-test table; then every answer."""
     table = [summary_row(r) for r in med_vqa.summarize(rows)]
     st.dataframe(pd.DataFrame(table), hide_index=True, width="stretch")
+    failed = [r for r in rows if med_vqa.load_failed(r.get("error") or "")]
+    if failed:
+        st.warning(tr(f"{len(failed)} 題出錯：", f"{len(failed)} errors: ") + failed[0]["error"])
+        gpu_full_hint()
     with st.expander(tr(f"每一題（{len(rows)} 筆）", f"Every question ({len(rows)})")):
         detail = [detail_row(r) for r in rows]
         st.dataframe(pd.DataFrame(detail), hide_index=True, width="stretch")
