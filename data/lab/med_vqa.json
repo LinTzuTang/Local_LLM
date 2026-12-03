@@ -1,0 +1,318 @@
+{
+ "date": "2026-12-03",
+ "machine": "GCP RTX PRO 6000",
+ "per_dataset": 10,
+ "datasets": {
+  "vqa-rad": {
+   "name": [
+    "VQA-RAD",
+    "VQA-RAD"
+   ],
+   "what": [
+    "放射影像（X 光、CT、MRI）問答，是非題與簡答題各半",
+    "Radiology (X-ray, CT, MRI), half yes/no, half short answer"
+   ]
+  },
+  "path-vqa": {
+   "name": [
+    "PathVQA",
+    "PathVQA"
+   ],
+   "what": [
+    "病理切片與教科書病理圖，是非題與簡答題各半",
+    "Pathology slides and textbook figures, half yes/no, half short answer"
+   ]
+  },
+  "slake-zh": {
+   "name": [
+    "SLAKE 中文",
+    "SLAKE Chinese"
+   ],
+   "what": [
+    "放射影像的中文題（原為簡體，用 OpenCC 轉成台灣繁體），是非題與簡答題各半",
+    "Radiology in Chinese (converted to Taiwan Traditional with OpenCC), half yes/no, half short answer"
+   ]
+  },
+  "medxpertqa": {
+   "name": [
+    "MedXpertQA",
+    "MedXpertQA"
+   ],
+   "what": [
+    "專科醫師等級的困難題，病例敘述＋一到多張圖，5 選 1",
+    "Specialist-level cases with one or more images, 5 options"
+   ]
+  },
+  "pmc-vqa": {
+   "name": [
+    "PMC-VQA",
+    "PMC-VQA"
+   ],
+   "what": [
+    "醫學論文裡的圖，4 選 1",
+    "Figures from medical papers, 4 options"
+   ]
+  },
+  "omnimedvqa": {
+   "name": [
+    "OmniMedVQA",
+    "OmniMedVQA"
+   ],
+   "what": [
+    "盡量每種影像抽 1 題，共 9 種（眼底、超音波、皮膚鏡、顯微鏡、OCT、CT、MRI、X 光），2 或 4 選 1",
+    "Spread over 9 modalities (fundus, ultrasound, dermoscopy, microscopy, OCT, CT, MRI, X-ray), 2 or 4 options"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "model": "lingshu-32b",
+   "label": "Lingshu 32B",
+   "n": 60,
+   "correct": 41,
+   "errors": 0,
+   "truncated": 0,
+   "median_s": 0.4,
+   "by_dataset": {
+    "vqa-rad": [
+     8,
+     10
+    ],
+    "path-vqa": [
+     7,
+     10
+    ],
+    "slake-zh": [
+     9,
+     10
+    ],
+    "medxpertqa": [
+     3,
+     10
+    ],
+    "pmc-vqa": [
+     5,
+     10
+    ],
+    "omnimedvqa": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "model": "hulu-med-flash-27b",
+   "label": "Hulu-Med Flash 27B",
+   "n": 60,
+   "correct": 40,
+   "errors": 0,
+   "truncated": 2,
+   "median_s": 7.7,
+   "by_dataset": {
+    "vqa-rad": [
+     9,
+     10
+    ],
+    "path-vqa": [
+     7,
+     10
+    ],
+    "slake-zh": [
+     8,
+     10
+    ],
+    "medxpertqa": [
+     4,
+     10
+    ],
+    "pmc-vqa": [
+     4,
+     10
+    ],
+    "omnimedvqa": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "model": "lingsante-3.1-air-vl",
+   "label": "LingSante 3.1 Air VL",
+   "n": 60,
+   "correct": 40,
+   "errors": 0,
+   "truncated": 1,
+   "median_s": 52.2,
+   "by_dataset": {
+    "vqa-rad": [
+     7,
+     10
+    ],
+    "path-vqa": [
+     6,
+     10
+    ],
+    "slake-zh": [
+     7,
+     10
+    ],
+    "medxpertqa": [
+     6,
+     10
+    ],
+    "pmc-vqa": [
+     5,
+     10
+    ],
+    "omnimedvqa": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "model": "qwen3.8:27b",
+   "label": "Qwen3.8 27B",
+   "n": 60,
+   "correct": 34,
+   "errors": 0,
+   "truncated": 2,
+   "median_s": 4.0,
+   "by_dataset": {
+    "vqa-rad": [
+     6,
+     10
+    ],
+    "path-vqa": [
+     4,
+     10
+    ],
+    "slake-zh": [
+     6,
+     10
+    ],
+    "medxpertqa": [
+     3,
+     10
+    ],
+    "pmc-vqa": [
+     6,
+     10
+    ],
+    "omnimedvqa": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "model": "medgemma-1.5-4b",
+   "label": "MedGemma 1.5 4B",
+   "n": 60,
+   "correct": 27,
+   "errors": 0,
+   "truncated": 1,
+   "median_s": 0.2,
+   "by_dataset": {
+    "vqa-rad": [
+     4,
+     10
+    ],
+    "path-vqa": [
+     1,
+     10
+    ],
+    "slake-zh": [
+     3,
+     10
+    ],
+    "medxpertqa": [
+     4,
+     10
+    ],
+    "pmc-vqa": [
+     6,
+     10
+    ],
+    "omnimedvqa": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "model": "medgemma-27b",
+   "label": "MedGemma 27B",
+   "n": 60,
+   "correct": 26,
+   "errors": 0,
+   "truncated": 0,
+   "median_s": 0.9,
+   "by_dataset": {
+    "vqa-rad": [
+     6,
+     10
+    ],
+    "path-vqa": [
+     2,
+     10
+    ],
+    "slake-zh": [
+     5,
+     10
+    ],
+    "medxpertqa": [
+     2,
+     10
+    ],
+    "pmc-vqa": [
+     6,
+     10
+    ],
+    "omnimedvqa": [
+     5,
+     10
+    ]
+   }
+  },
+  {
+   "model": "gemma4:31b",
+   "label": "Gemma 4 31B",
+   "n": 60,
+   "correct": 25,
+   "errors": 0,
+   "truncated": 0,
+   "median_s": 7.6,
+   "by_dataset": {
+    "vqa-rad": [
+     4,
+     10
+    ],
+    "path-vqa": [
+     3,
+     10
+    ],
+    "slake-zh": [
+     7,
+     10
+    ],
+    "medxpertqa": [
+     2,
+     10
+    ],
+    "pmc-vqa": [
+     4,
+     10
+    ],
+    "omnimedvqa": [
+     5,
+     10
+    ]
+   }
+  }
+ ],
+ "notes": [
+  "選擇題看最後一行的選項字母；是非題看回答開頭是不是「是／否」；簡答題要標準答案的字出現在回答裡才算對（較嚴，同義的說法會被算錯）。醫療模型在 GPU 主機用 llama.cpp 跑 4-bit（Q4_K_M），LingSante 的專家層放 CPU 記憶體；取樣照各模型卡（LingSante 溫度 0.6，其他醫療模型 greedy）。一般模型用 Ollama 4-bit、開思考。每題最多輸出 8,192 token。腳本：scripts/llm_eval/run_med_vqa.py、med_build.py（抽題，固定亂數種子）。",
+  "Multiple choice reads the letter on the last line; yes/no reads the start of the answer; a short answer counts only when the reference words appear in it (strict: synonyms count as wrong). Medical models run on the GPU machine in llama.cpp at 4-bit (Q4_K_M), LingSante with its experts in CPU memory; sampling as on each model card (LingSante temperature 0.6, the other medical models greedy). General models run in Ollama at 4-bit with thinking on. At most 8,192 output tokens per question. Scripts: scripts/llm_eval/run_med_vqa.py, med_build.py (sampling with a fixed seed)."
+ ]
+}
