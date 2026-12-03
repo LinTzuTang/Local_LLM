@@ -1,5 +1,5 @@
-"""Other models: compare OCR models (ocr_compare.py) and try the model gateway's document parsing
-and reranker. Language models are on views/llm.py, speech models on views/speech.py.
+"""Other models: compare OCR models (ocr_compare.py), medical image models (med_compare.py), and try
+the model gateway's document parsing and reranker. Language models are on views/llm.py, speech models on views/speech.py.
 
 Every result shows the HTTP call that produced it (the platform's theme: make API calls
 visible). Long calls run as background jobs, so switching pages does not stop them.
@@ -9,6 +9,7 @@ import json
 
 import access
 import jobs
+import med_compare
 import ocr_compare
 import pandas as pd
 import streamlit as st
@@ -35,8 +36,8 @@ ui.page_header(
     "document_scanner",
     tr("其他模型比較", "Other models"),
     tr(
-        "語言與語音以外的模型：圖片與掃描文件轉文字（OCR 比較）、PDF／Word 解析成 Markdown、檢索結果重新排序（Rerank）。文件解析與 reranker 由本機的**模型閘道**提供，OCR 模型在 Ollama；資料不會離開這台電腦，每個結果下方都列出實際呼叫的 API。語言模型請到「語言模型比較」，語音模型請到「語音模型比較」。",
-        "Models other than language and speech ones: images and scans to text (Compare OCR), PDF/Word to Markdown, reranking retrieval results. Document parsing and the reranker come from the local **model gateway**, the OCR models run in Ollama; nothing leaves this machine and every result shows the API call behind it. Language models are on Language models, speech models on Compare speech models.",
+        "語言與語音以外的模型：圖片與掃描文件轉文字（OCR 比較）、醫療影像問答（醫療看圖比較）、PDF／Word 解析成 Markdown、檢索結果重新排序（Rerank）。文件解析與 reranker 由本機的**模型閘道**提供，OCR 模型在 Ollama，醫療模型在 GPU 主機的 llama-server；資料不會離開公司的機器，每個結果下方都列出實際呼叫的 API。語言模型請到「語言模型比較」，語音模型請到「語音模型比較」。",
+        "Models other than language and speech ones: images and scans to text (Compare OCR), questions about medical images (Medical images), PDF/Word to Markdown, reranking retrieval results. Document parsing and the reranker come from the local **model gateway**, the OCR models run in Ollama, the medical models on the GPU machine's llama-server; nothing leaves the company's machines and every result shows the API call behind it. Language models are on Language models, speech models on Compare speech models.",
     ),
     eyebrow=tr("模型", "Models"),
 )
@@ -186,9 +187,10 @@ def api_call(method: str, path: str, request: dict, curl: str, response: dict) -
 # -- page -----------------------------------------------------------------------------------
 
 status_panel()
-tab_ocr, tab_doc, tab_rerank = st.tabs(
+tab_ocr, tab_med, tab_doc, tab_rerank = st.tabs(
     [
         ":material/document_scanner: " + tr("OCR 比較", "Compare OCR"),
+        ":material/radiology: " + tr("醫療看圖比較", "Medical images"),
         ":material/description: " + tr("文件解析", "Document parsing"),
         ":material/sort: " + tr("重新排序（Rerank）", "Rerank"),
     ]
@@ -250,6 +252,9 @@ Late deliveries are charged 0.3% of the late amount per day from day 8 to day 14
 
 with tab_ocr:
     ocr_compare.view()
+
+with tab_med:
+    med_compare.view()
 
 with tab_rerank:
     st.caption(
