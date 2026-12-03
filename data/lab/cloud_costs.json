@@ -1,380 +1,32 @@
 {
  "checked": "2026-12-03",
  "footer": {
-  "zh": "單價是官方價目（點連結看來源）；每次使用的費用，是用我們實測時的平均用量乘上單價。實際帳單以各家為準。",
-  "en": "Prices are official list prices (click a link for the source); cost per use is our measured average usage times the price. Actual bills may differ."
+  "zh": "單價是官方價目（點連結看來源）；情境估算用我們實測的平均用量乘上單價，實際帳單以各家為準。",
+  "en": "Prices are official list prices (click a link for the source); scenarios use our measured average usage times the price. Actual bills may differ."
  },
  "sections": [
   {
    "title": {
-    "zh": "每次使用大概多少錢",
-    "en": "What one use costs"
+    "zh": "雲端模型",
+    "en": "Cloud models"
    },
    "aside": {
-    "zh": "依我們實測的用量",
-    "en": "from our measured usage"
+    "zh": "美元／每百萬 token",
+    "en": "USD per 1M tokens"
    },
    "columns": {
     "zh": [
-     "用途",
-     "雲端模型／服務",
-     "依據",
-     "每次（美元）",
-     "每 1,000 次（美元）",
-     "單位"
-    ],
-    "en": [
-     "Use",
-     "Cloud model / service",
-     "Basis",
-     "Per use (USD)",
-     "Per 1,000 (USD)",
-     "Unit"
-    ]
-   },
-   "rows": [
-    {
-     "zh": [
-      "公司工具題（挑工具、呼叫）",
-      "Claude Sonnet 5.5",
-      "每題 2.8 次呼叫",
-      "0.025",
-      "25",
-      "每題"
-     ],
-     "en": [
-      "Company-tool tasks (pick and call tools)",
-      "Claude Sonnet 5.5",
-      "2.8 calls a task",
-      "0.025",
-      "25",
-      "per task"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "公司工具題（挑工具、呼叫）",
-      "Claude Haiku 5.5",
-      "每題 2.8 次呼叫",
-      "0.0015",
-      "1.5",
-      "每題"
-     ],
-     "en": [
-      "Company-tool tasks (pick and call tools)",
-      "Claude Haiku 5.5",
-      "2.8 calls a task",
-      "0.0015",
-      "1.5",
-      "per task"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "公司工具題（挑工具、呼叫）",
-      "GPT-5.5",
-      "每題 2.7 次呼叫",
-      "0.043",
-      "43",
-      "每題"
-     ],
-     "en": [
-      "Company-tool tasks (pick and call tools)",
-      "GPT-5.5",
-      "2.7 calls a task",
-      "0.043",
-      "43",
-      "per task"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "上網查資料再回答（每次呼叫）",
-      "Claude Opus 5.5",
-      "不含搜尋費",
-      "0.024",
-      "24",
-      "每次呼叫"
-     ],
-     "en": [
-      "Answer after web search (per model call)",
-      "Claude Opus 5.5",
-      "search not included",
-      "0.024",
-      "24",
-      "per call"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "上網查資料再回答（每次呼叫）",
-      "Claude Sonnet 5.5",
-      "不含搜尋費",
-      "0.010",
-      "10",
-      "每次呼叫"
-     ],
-     "en": [
-      "Answer after web search (per model call)",
-      "Claude Sonnet 5.5",
-      "search not included",
-      "0.010",
-      "10",
-      "per call"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "上網查資料再回答（每次呼叫）",
-      "Claude Haiku 5.5",
-      "不含搜尋費",
-      "0.0006",
-      "0.6",
-      "每次呼叫"
-     ],
-     "en": [
-      "Answer after web search (per model call)",
-      "Claude Haiku 5.5",
-      "search not included",
-      "0.0006",
-      "0.6",
-      "per call"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "上網查資料再回答（每次呼叫）",
-      "GPT-5.5",
-      "不含搜尋費",
-      "0.021",
-      "21",
-      "每次呼叫"
-     ],
-     "en": [
-      "Answer after web search (per model call)",
-      "GPT-5.5",
-      "search not included",
-      "0.021",
-      "21",
-      "per call"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "上網查資料再回答（每次呼叫）",
-      "Gemini 3.8 Flash",
-      "不含搜尋費",
-      "0.0059",
-      "5.9",
-      "每次呼叫"
-     ],
-     "en": [
-      "Answer after web search (per model call)",
-      "Gemini 3.8 Flash",
-      "search not included",
-      "0.0059",
-      "5.9",
-      "per call"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "寫程式（LiveCodeBench 一題）",
-      "Claude Sonnet 5.5",
-      "含思考",
-      "0.015",
-      "15",
-      "每題"
-     ],
-     "en": [
-      "Coding (one LiveCodeBench problem)",
-      "Claude Sonnet 5.5",
-      "thinking included",
-      "0.015",
-      "15",
-      "per problem"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "寫程式（LiveCodeBench 一題）",
-      "Claude Haiku 5.5",
-      "含思考",
-      "0.0018",
-      "1.8",
-      "每題"
-     ],
-     "en": [
-      "Coding (one LiveCodeBench problem)",
-      "Claude Haiku 5.5",
-      "thinking included",
-      "0.0018",
-      "1.8",
-      "per problem"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "網路搜尋一次（Gemini＋Google 搜尋）",
-      "Gemini 3.8 Flash",
-      "每次約 4.8 個 Google 查詢",
-      "0.074",
-      "74",
-      "每次搜尋"
-     ],
-     "en": [
-      "One web search (Gemini + Google Search)",
-      "Gemini 3.8 Flash",
-      "about 4.8 Google queries each",
-      "0.074",
-      "74",
-      "per search"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "查資料填表，一個 agent（WideSearch 一題，搜尋費）",
-      "Gemini 3.8 Flash",
-      "每題約 7 次搜尋（Gemma 4 31B 實測）",
-      "0.516",
-      "516",
-      "每題"
-     ],
-     "en": [
-      "Look up and fill a table, one agent (WideSearch, search cost)",
-      "Gemini 3.8 Flash",
-      "about 7 searches a question (Gemma 4 31B)",
-      "0.516",
-      "516",
-      "per question"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "查資料填表，總管分派（WideSearch 一題，搜尋費）",
-      "Gemini 3.8 Flash",
-      "每題約 22 次搜尋（Gemma 4 31B 實測）",
-      "1.623",
-      "1,623",
-      "每題"
-     ],
-     "en": [
-      "Look up and fill a table, lead with sub-agents (search cost)",
-      "Gemini 3.8 Flash",
-      "about 22 searches a question (Gemma 4 31B)",
-      "1.623",
-      "1,623",
-      "per question"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "語音轉文字（即時）",
-      "Azure Speech",
-      "官方單價",
-      "0.017",
-      "17",
-      "每分鐘音訊"
-     ],
-     "en": [
-      "Speech to text (real time)",
-      "Azure Speech",
-      "list price",
-      "0.017",
-      "17",
-      "per audio minute"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "文字轉語音",
-      "Azure Speech",
-      "約 300 字的回答",
-      "0.0045",
-      "4.5",
-      "每次回答"
-     ],
-     "en": [
-      "Text to speech",
-      "Azure Speech",
-      "a ~300-character reply",
-      "0.0045",
-      "4.5",
-      "per reply"
-     ],
-     "where": "cloud"
-    },
-    {
-     "zh": [
-      "語音助理通話",
-      "ElevenLabs Agent",
-      "Pro 月費 99 美元含 1,238 分鐘，超過每分鐘 0.08",
-      "0.080",
-      "80",
-      "每分鐘（月費攤提）"
-     ],
-     "en": [
-      "Voice-assistant call",
-      "ElevenLabs Agent",
-      "Pro $99 a month includes 1,238 min; then $0.08/min",
-      "0.080",
-      "80",
-      "per minute (plan spread)"
-     ],
-     "where": "cloud"
-    }
-   ],
-   "widths": [
-    28,
-    16,
-    22,
-    11,
-    11,
-    12
-   ],
-   "note": {
-    "zh": "Claude 開了提示快取（重複的前段只算約一成價錢）；公司工具題 GPT-5.5 只跑了 A、C 兩組。上網查資料的費用分兩塊：模型本身，加上每次搜尋約 0.07 美元。",
-    "en": "Claude used prompt caching (a repeated prefix costs about a tenth); GPT-5.5 ran company tools sets A and C only. Web research costs the model plus about $0.07 per search."
-   }
-  },
-  {
-   "title": {
-    "zh": "官方單價",
-    "en": "List prices"
-   },
-   "aside": {
-    "zh": "美元",
-    "en": "USD"
-   },
-   "columns": {
-    "zh": [
-     "模型／服務",
+     "模型",
      "輸入",
      "快取讀取",
      "輸出",
-     "單位",
      "來源"
     ],
     "en": [
-     "Model / service",
+     "Model",
      "Input",
      "Cache read",
      "Output",
-     "Unit",
      "Source"
     ]
    },
@@ -385,7 +37,6 @@
       "4",
       "0.2",
       "20",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
@@ -393,7 +44,6 @@
       "4",
       "0.2",
       "20",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -404,7 +54,6 @@
       "2",
       "0.1",
       "10",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
@@ -412,7 +61,6 @@
       "2",
       "0.1",
       "10",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -423,15 +71,13 @@
       "0.1",
       "0.01",
       "0.5",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
-      "Claude Haiku 5.5",
+      "Claude Haiku 5.5 (prompts up to 100K)",
       "0.1",
       "0.01",
       "0.5",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -442,7 +88,6 @@
       "5",
       "0.5",
       "30",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
@@ -450,7 +95,6 @@
       "5",
       "0.5",
       "30",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://developers.openai.com/api/docs/pricing"
@@ -461,7 +105,6 @@
       "2.5",
       "0.25",
       "15",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
@@ -469,7 +112,6 @@
       "2.5",
       "0.25",
       "15",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://developers.openai.com/api/docs/pricing"
@@ -480,15 +122,13 @@
       "0.75",
       "0.075",
       "3.75",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
-      "Gemini 3.8 Flash",
+      "Gemini 3.8 Flash (thinking billed as output)",
       "0.75",
       "0.075",
       "3.75",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://ai.google.dev/gemini-api/docs/pricing"
@@ -499,7 +139,6 @@
       "2",
       "0.2",
       "12",
-      "每百萬 token",
       "官方價目"
      ],
      "en": [
@@ -507,118 +146,44 @@
       "2",
       "0.2",
       "12",
-      "per 1M tokens",
       "list price"
      ],
      "url": "https://ai.google.dev/gemini-api/docs/pricing"
-    },
-    {
-     "zh": [
-      "Google 搜尋（Gemini 附的）",
-      "14",
-      "—",
-      "—",
-      "每 1,000 個查詢；每月前 5,000 免費",
-      "官方價目"
-     ],
-     "en": [
-      "Google Search (with Gemini)",
-      "14",
-      "—",
-      "—",
-      "per 1,000 queries; first 5,000 a month free",
-      "list price"
-     ],
-     "url": "https://ai.google.dev/gemini-api/docs/pricing"
-    },
-    {
-     "zh": [
-      "Azure 語音轉文字（即時）",
-      "1",
-      "—",
-      "—",
-      "每小時音訊",
-      "官方價目"
-     ],
-     "en": [
-      "Azure speech to text (real time)",
-      "1",
-      "—",
-      "—",
-      "per audio hour",
-      "list price"
-     ],
-     "url": "https://azure.microsoft.com/en-us/pricing/details/speech/"
-    },
-    {
-     "zh": [
-      "Azure 文字轉語音",
-      "15",
-      "—",
-      "—",
-      "每百萬字元",
-      "官方價目"
-     ],
-     "en": [
-      "Azure text to speech",
-      "15",
-      "—",
-      "—",
-      "per 1M characters",
-      "list price"
-     ],
-     "url": "https://azure.microsoft.com/en-us/pricing/details/speech/"
-    },
-    {
-     "zh": [
-      "ElevenLabs Pro",
-      "99",
-      "—",
-      "—",
-      "每月（60 萬點、1,238 分鐘 Agent 通話）",
-      "官方價目"
-     ],
-     "en": [
-      "ElevenLabs Pro",
-      "99",
-      "—",
-      "—",
-      "a month (600k credits, 1,238 agent minutes)",
-      "list price"
-     ],
-     "url": "https://elevenlabs.io/pricing/agents"
     }
    ],
    "widths": [
-    30,
-    10,
-    10,
-    10,
-    26,
-    14
-   ]
+    40,
+    14,
+    14,
+    14,
+    18
+   ],
+   "note": {
+    "zh": "快取讀取：重複送出的同一段前文（系統提示、工具說明、前面的對話），只收這個價錢。",
+    "en": "Cache read: a repeated prefix (system prompt, tool definitions, earlier turns) is billed at this price."
+   }
   },
   {
    "title": {
-    "zh": "地端對照：GPU 主機",
-    "en": "Local for comparison: the GPU machine"
+    "zh": "搜尋服務",
+    "en": "Search services"
    },
    "aside": {
-    "zh": "不論用多少，開機就計費",
-    "en": "billed while it is on, however much it is used"
+    "zh": "上網查資料的 agent 會用到",
+    "en": "used by agents that search the web"
    },
    "columns": {
     "zh": [
-     "機器",
-     "每小時（美元）",
-     "平日 10–19 排程（每週 45 小時）",
+     "服務",
+     "價格",
+     "免費額度",
      "說明",
      "來源"
     ],
     "en": [
-     "Machine",
-     "Per hour (USD)",
-     "Weekday 10-19 schedule (45 h a week)",
+     "Service",
+     "Price",
+     "Free allowance",
      "Note",
      "Source"
     ]
@@ -626,33 +191,524 @@
    "rows": [
     {
      "zh": [
-      "GCP RTX PRO 6000（g4-standard-48，Spot）",
-      "1.74",
-      "每週約 78",
-      "平台和地端模型都在這台；Spot 可能被收回",
+      "Gemini＋Google 搜尋（目前用的）",
+      "每 1,000 個 Google 查詢 14 美元",
+      "每月前 5,000 個查詢",
+      "Gemini 每次會打約 4.8 個查詢，另加 Gemini 的 token",
+      "官方價目"
+     ],
+     "en": [
+      "Gemini + Google Search (in use)",
+      "14 USD per 1,000 Google queries",
+      "5,000 queries a month",
+      "Gemini runs about 4.8 queries a search, plus Gemini's tokens",
+      "list price"
+     ],
+     "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+     "zh": [
+      "Brave Search API",
+      "每 1,000 次 5 美元",
+      "每月 5 美元額度",
+      "直接回傳搜尋結果，一次就是一次",
+      "官方價目"
+     ],
+     "en": [
+      "Brave Search API",
+      "5 USD per 1,000",
+      "5 USD of credit a month",
+      "returns results directly; one search is one request",
+      "list price"
+     ],
+     "url": "https://api-dashboard.search.brave.com/documentation/pricing"
+    },
+    {
+     "zh": [
+      "Tavily",
+      "每次 0.008 美元（基本搜尋）",
+      "每月 1,000 次",
+      "給 AI agent 用的搜尋，進階搜尋算 2 次",
+      "官方文件"
+     ],
+     "en": [
+      "Tavily",
+      "0.008 USD a search (basic)",
+      "1,000 a month",
+      "search made for AI agents; advanced counts as 2",
+      "official docs"
+     ],
+     "url": "https://docs.tavily.com/documentation/api-credits.md"
+    }
+   ],
+   "widths": [
+    22,
+    20,
+    16,
+    30,
+    12
+   ],
+   "note": {
+    "zh": "搜尋費常比模型本身貴：目前每次搜尋約 0.07 美元，比 Haiku 回答一次貴上百倍。",
+    "en": "Search often costs more than the model: about 0.07 USD a search today, over a hundred times a Haiku reply."
+   }
+  },
+  {
+   "title": {
+    "zh": "語音服務、訂閱與機器",
+    "en": "Speech services, plans and machines"
+   },
+   "aside": {
+    "zh": "美元",
+    "en": "USD"
+   },
+   "columns": {
+    "zh": [
+     "服務",
+     "價格",
+     "免費額度",
+     "說明",
+     "來源"
+    ],
+    "en": [
+     "Service",
+     "Price",
+     "Free allowance",
+     "Note",
+     "Source"
+    ]
+   },
+   "rows": [
+    {
+     "zh": [
+      "ElevenLabs Pro",
+      "每月 99 美元",
+      "60 萬點、1,238 分鐘 Agent 通話；超過每分鐘 0.08 美元",
+      "語音合成、辨識、語音助理",
+      "官方價目"
+     ],
+     "en": [
+      "ElevenLabs Pro",
+      "99 USD a month",
+      "600k credits, 1,238 agent call minutes; then 0.08 USD a minute",
+      "speech synthesis, recognition, voice agents",
+      "list price"
+     ],
+     "url": "https://elevenlabs.io/pricing/agents"
+    },
+    {
+     "zh": [
+      "Azure 語音轉文字（即時）",
+      "每小時音訊 1 美元",
+      "每月 5 小時（免費方案）",
+      "依用量",
+      "官方價目"
+     ],
+     "en": [
+      "Azure speech to text (real time)",
+      "1 USD an audio hour",
+      "5 hours a month (free tier)",
+      "pay as you go",
+      "list price"
+     ],
+     "url": "https://azure.microsoft.com/en-us/pricing/details/speech/"
+    },
+    {
+     "zh": [
+      "Azure 文字轉語音",
+      "每百萬字 15 美元",
+      "每月 50 萬字（免費方案）",
+      "依用量",
+      "官方價目"
+     ],
+     "en": [
+      "Azure text to speech",
+      "15 USD per 1M characters",
+      "0.5M characters a month (free tier)",
+      "pay as you go",
+      "list price"
+     ],
+     "url": "https://azure.microsoft.com/en-us/pricing/details/speech/"
+    },
+    {
+     "zh": [
+      "GPU 主機（GCP RTX PRO 6000，Spot）",
+      "每小時 1.74 美元",
+      "—",
+      "地端模型和平台都在這台；平日 10–19 排程每月約 339 美元",
       "GPU 價目"
      ],
      "en": [
-      "GCP RTX PRO 6000 (g4-standard-48, Spot)",
-      "1.74",
-      "about 78 a week",
-      "The platform and local models run here; Spot can be reclaimed",
+      "GPU machine (GCP RTX PRO 6000, Spot)",
+      "1.74 USD an hour",
+      "—",
+      "local models and the platform run here; the weekday 10-19 schedule is about 339 USD a month",
       "GPU pricing"
      ],
      "url": "https://cloud.google.com/products/compute/gpus-pricing"
     }
    ],
    "widths": [
-    30,
-    12,
     22,
-    26,
-    10
+    16,
+    22,
+    28,
+    12
    ],
    "note": {
-    "zh": "價目頁沒標區域，us-west1 的實際單價待確認；1 TB 磁碟另計。",
-    "en": "The pricing page shows no region; the us-west1 price is unconfirmed; the 1 TB disk is extra."
+    "zh": "GPU 價目頁沒標區域，us-west1 的實際單價待確認；1 TB 磁碟另計。",
+    "en": "The GPU pricing page shows no region; the us-west1 price is unconfirmed; the 1 TB disk is extra."
    }
+  }
+ ],
+ "scenarios_title": {
+  "zh": "情境估算",
+  "en": "Scenarios"
+ },
+ "scenarios_aside": {
+  "zh": "同一件事用不同模型，每月大概多少錢",
+  "en": "the same job with different models, roughly per month"
+ },
+ "scenarios": [
+  {
+   "title": {
+    "zh": "公司內部助理：查系統、幫忙做事",
+    "en": "In-house assistant: look things up and act in company systems"
+   },
+   "intro": {
+    "zh": "100 位同事，每人每天 10 件事，每月 22 個工作天（每月 22,000 件）。",
+    "en": "100 colleagues, 10 tasks each a day, 22 workdays a month (22,000 tasks)."
+   },
+   "columns": {
+    "zh": [
+     "做法",
+     "模型",
+     "每月（美元）"
+    ],
+    "en": [
+     "Set-up",
+     "Model",
+     "A month (USD)"
+    ]
+   },
+   "how": {
+    "zh": "每件事的費用取自公司工具 109 題的實測：每題平均約 2.8 次模型呼叫，用當時記下的輸入、快取、輸出 token 乘上官方單價（Haiku 每件 0.0015、Sonnet 0.025、GPT-5.5 0.043 美元），再乘上每月件數。地端是 GPU 主機平日 10–19 開機的費用（每小時 1.74 美元 × 每週 45 小時），不管用多少都一樣；能不能同時服務 100 人，要看 GPU 主機的容量測試。真正的對話通常比測試題長，實際費用可能更高。",
+    "en": "The cost per task comes from our 109 company-tool questions: about 2.8 model calls each, the logged input, cache and output tokens times list prices (Haiku 0.0015, Sonnet 0.025, GPT-5.5 0.043 USD a task), times the tasks a month. Local is the GPU machine on weekdays 10-19 (1.74 USD an hour, 45 hours a week), the same however much it is used; whether it serves 100 people at once is the capacity test's question. Real conversations are usually longer than test questions."
+   },
+   "widths": [
+    34,
+    40,
+    26
+   ],
+   "rows": [
+    {
+     "zh": [
+      "雲端",
+      "Claude Haiku 5.5",
+      "32"
+     ],
+     "en": [
+      "Cloud",
+      "Claude Haiku 5.5",
+      "32"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "雲端",
+      "Claude Sonnet 5.5",
+      "558"
+     ],
+     "en": [
+      "Cloud",
+      "Claude Sonnet 5.5",
+      "558"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "雲端",
+      "GPT-5.5",
+      "949"
+     ],
+     "en": [
+      "Cloud",
+      "GPT-5.5",
+      "949"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "地端",
+      "Gemma 4 31B（GPU 主機）",
+      "約 339（固定）"
+     ],
+     "en": [
+      "Local",
+      "Gemma 4 31B (GPU machine)",
+      "about 339 (fixed)"
+     ],
+     "where": "local"
+    }
+   ]
+  },
+  {
+   "title": {
+    "zh": "研究助理：上網查一批資料、整理成表格",
+    "en": "Research assistant: look up many facts and fill a table"
+   },
+   "intro": {
+    "zh": "每天 20 份，每月 440 份；一個 agent 自己查。搜尋服務的差別最大。",
+    "en": "20 a day, 440 a month; one agent searching on its own. The search service makes the biggest difference."
+   },
+   "columns": {
+    "zh": [
+     "搜尋服務",
+     "模型",
+     "每月（美元）"
+    ],
+    "en": [
+     "Search service",
+     "Model",
+     "A month (USD)"
+    ]
+   },
+   "how": {
+    "zh": "取自 WideSearch 中文題的實測：Haiku 每份模型費約 0.043 美元、搜尋 7.5 次；Gemma 4 31B 搜尋約 7 次（地端模型不另計費）。目前的搜尋是請 Gemini 代查 Google，每次平均打 4.8 個 Google 查詢（每 1,000 個 14 美元）加 Gemini 的 token，約每次 0.074 美元；Brave 每次 0.005 美元、Tavily 每次 0.008 美元（官方價目，各有少量免費額度，這裡沒扣）。讓總管分派給子 agent 分頭查時，搜尋次數約多 3 倍（Gemma 4 31B 每份 22 次），搜尋費也跟著多 3 倍。評分模型的費用不算在內。",
+    "en": "From our WideSearch runs: Haiku costs about 0.043 USD a table in model fees and searches 7.5 times; Gemma 4 31B searches about 7 times (no fee for a local model). Today's search asks Gemini to search Google: 4.8 Google queries a search on average (14 USD per 1,000) plus Gemini's tokens, about 0.074 USD a search; Brave is 0.005 and Tavily 0.008 USD a search (list prices; their small free allowances are not taken off). With a lead handing work to sub-agents, searches roughly triple (22 a table for Gemma 4 31B), and so does the search bill. The grader's cost is not included."
+   },
+   "widths": [
+    34,
+    40,
+    26
+   ],
+   "rows": [
+    {
+     "zh": [
+      "Gemini＋Google 搜尋（目前）",
+      "Claude Haiku 5.5",
+      "263"
+     ],
+     "en": [
+      "Gemini + Google Search (now)",
+      "Claude Haiku 5.5",
+      "263"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "Brave Search API",
+      "Claude Haiku 5.5",
+      "36"
+     ],
+     "en": [
+      "Brave Search API",
+      "Claude Haiku 5.5",
+      "36"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "Tavily",
+      "Claude Haiku 5.5",
+      "45"
+     ],
+     "en": [
+      "Tavily",
+      "Claude Haiku 5.5",
+      "45"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "Gemini＋Google 搜尋（目前）",
+      "Gemma 4 31B（地端）",
+      "227"
+     ],
+     "en": [
+      "Gemini + Google Search (now)",
+      "Gemma 4 31B (local)",
+      "227"
+     ],
+     "where": "local"
+    },
+    {
+     "zh": [
+      "Brave Search API",
+      "Gemma 4 31B（地端）",
+      "15"
+     ],
+     "en": [
+      "Brave Search API",
+      "Gemma 4 31B (local)",
+      "15"
+     ],
+     "where": "local"
+    },
+    {
+     "zh": [
+      "Tavily",
+      "Gemma 4 31B（地端）",
+      "25"
+     ],
+     "en": [
+      "Tavily",
+      "Gemma 4 31B (local)",
+      "25"
+     ],
+     "where": "local"
+    }
+   ]
+  },
+  {
+   "title": {
+    "zh": "寫程式小幫手",
+    "en": "Coding helper"
+   },
+   "intro": {
+    "zh": "每天 50 題，每月 1,100 題。",
+    "en": "50 problems a day, 1,100 a month."
+   },
+   "columns": {
+    "zh": [
+     "做法",
+     "模型",
+     "每月（美元）"
+    ],
+    "en": [
+     "Set-up",
+     "Model",
+     "A month (USD)"
+    ]
+   },
+   "how": {
+    "zh": "取自 LiveCodeBench 60 題的實測（含模型思考的 token）：Haiku 每題 0.0018、Sonnet 0.015 美元。實際寫程式常要讀整個專案，輸入會多很多，費用可能是這裡的好幾倍。",
+    "en": "From 60 LiveCodeBench problems (thinking tokens included): Haiku 0.0018, Sonnet 0.015 USD a problem. Real coding often reads a whole project, so input and cost can be several times higher."
+   },
+   "widths": [
+    34,
+    40,
+    26
+   ],
+   "rows": [
+    {
+     "zh": [
+      "雲端",
+      "Claude Haiku 5.5",
+      "2.0"
+     ],
+     "en": [
+      "Cloud",
+      "Claude Haiku 5.5",
+      "2.0"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "雲端",
+      "Claude Sonnet 5.5",
+      "16"
+     ],
+     "en": [
+      "Cloud",
+      "Claude Sonnet 5.5",
+      "16"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "地端",
+      "Qwen3.8 27B（GPU 主機）",
+      "包含在 GPU 主機的固定費用"
+     ],
+     "en": [
+      "Local",
+      "Qwen3.8 27B (GPU machine)",
+      "inside the GPU machine's fixed cost"
+     ],
+     "where": "local"
+    }
+   ]
+  },
+  {
+   "title": {
+    "zh": "語音助理／電話客服",
+    "en": "Voice assistant / phone line"
+   },
+   "intro": {
+    "zh": "每天 100 通、每通 3 分鐘，每月 6,600 分鐘。",
+    "en": "100 calls a day, 3 minutes each: 6,600 minutes a month."
+   },
+   "columns": {
+    "zh": [
+     "做法",
+     "語言模型",
+     "每月（美元）"
+    ],
+    "en": [
+     "Set-up",
+     "Language model",
+     "A month (USD)"
+    ]
+   },
+   "how": {
+    "zh": "ElevenLabs Pro 月費 99 美元含 1,238 分鐘 Agent 通話，超過每分鐘 0.08 美元。Azure 是語音轉文字每小時 1 美元，加上文字轉語音每百萬字 15 美元；假設助理講話佔一半時間、每秒約 4 個字（假設值），語言模型另計（例如 Haiku，每次回答不到 0.002 美元）。地端組合用平台上的即時語音助理，費用就是 GPU 主機的固定費用。",
+    "en": "ElevenLabs Pro is 99 USD a month with 1,238 agent call minutes, then 0.08 USD a minute. Azure is 1 USD an audio hour for speech to text plus 15 USD per 1M characters for text to speech, assuming the assistant speaks half the time at about 4 characters a second (an assumption); the language model is extra (Haiku, for one, is under 0.002 USD a reply). The local set is the platform's live voice assistant, inside the GPU machine's fixed cost."
+   },
+   "widths": [
+    34,
+    40,
+    26
+   ],
+   "rows": [
+    {
+     "zh": [
+      "ElevenLabs Agent（Pro 方案）",
+      "內建語言模型",
+      "528"
+     ],
+     "en": [
+      "ElevenLabs Agent (Pro plan)",
+      "built-in LLM",
+      "528"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "Azure 語音轉文字＋文字轉語音",
+      "另接語言模型（不含）",
+      "122"
+     ],
+     "en": [
+      "Azure speech to text + text to speech",
+      "plus a language model (not included)",
+      "122"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "地端（平台的即時語音助理）",
+      "地端模型",
+      "包含在 GPU 主機的固定費用"
+     ],
+     "en": [
+      "Local (the platform's live voice assistant)",
+      "local models",
+      "inside the GPU machine's fixed cost"
+     ],
+     "where": "local"
+    }
+   ]
   }
  ]
 }
