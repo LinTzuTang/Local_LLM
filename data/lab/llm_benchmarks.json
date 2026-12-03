@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "uses": {
   "columns": {
    "zh": [
@@ -356,14 +356,14 @@
      "Muse Glimmer 30B 83%",
      "Claude Opus 5.5 85%",
      "同級",
-     "AA（2026-11-26）"
+     "AA（2026-12-03）"
     ],
     "en": [
      "Reasoning over long documents (AA-LCR, English)",
      "Muse Glimmer 30B 83%",
      "Claude Opus 5.5 85%",
      "level",
-     "AA (2026-11-26)"
+     "AA (2026-12-03)"
     ]
    },
    {
@@ -372,14 +372,14 @@
      "Qwen3.8 27B 80%",
      "Gemini 3.8 Flash 88%",
      "接近",
-     "AA（2026-11-26）"
+     "AA（2026-12-03）"
     ],
     "en": [
      "Engineering tasks in a terminal (AA Terminal-Bench 2.1)",
      "Qwen3.8 27B 80%",
      "Gemini 3.8 Flash 88%",
      "close",
-     "AA (2026-11-26)"
+     "AA (2026-12-03)"
     ]
    },
    {
@@ -388,14 +388,14 @@
      "Qwen3.8 27B 1427",
      "Claude Opus 5.5 1866",
      "差很遠",
-     "AA（2026-11-26）"
+     "AA（2026-12-03）"
     ],
     "en": [
      "Knowledge work with deliverables (AA GDPval, Elo)",
      "Qwen3.8 27B 1427",
      "Claude Opus 5.5 1866",
      "far behind",
-     "AA (2026-11-26)"
+     "AA (2026-12-03)"
     ]
    },
    {
@@ -404,14 +404,14 @@
      "Nanbeige4.3 33B 20",
      "Claude Fable 5.2 65",
      "差很遠",
-     "AA（2026-11-26）"
+     "AA（2026-12-03）"
     ],
     "en": [
      "Long autonomous work and knowledge (AA Intelligence Index)",
      "Nanbeige4.3 33B 20",
      "Claude Fable 5.2 65",
      "far behind",
-     "AA (2026-11-26)"
+     "AA (2026-12-03)"
     ]
    },
    {
@@ -420,14 +420,14 @@
      "Muse Glimmer 30B 28%",
      "Claude Fable 5.2 79%",
      "差很遠",
-     "AA（2026-11-26）"
+     "AA（2026-12-03）"
     ],
     "en": [
      "Obscure knowledge answered right (AA-Omniscience)",
      "Muse Glimmer 30B 28%",
      "Claude Fable 5.2 79%",
      "far behind",
-     "AA (2026-11-26)"
+     "AA (2026-12-03)"
     ]
    },
    {
@@ -436,14 +436,14 @@
      "Nanbeige4.3 33B 18%",
      "Gemini 4 Carbon 11%",
      "差很遠",
-     "AA（2026-11-26）"
+     "AA（2026-12-03）"
     ],
     "en": [
      "Making up answers (AA hallucination rate, lower is better)",
      "Nanbeige4.3 33B 18%",
      "Gemini 4 Carbon 11%",
      "far behind",
-     "AA (2026-11-26)"
+     "AA (2026-12-03)"
     ]
    }
   ]
@@ -7252,16 +7252,16 @@
     "en": "Company systems keep adding tools and tasks often span several systems; local models also have smaller contexts. Splitting the work across agents may be more accurate, but every hand-off can lose information and costs more. Most outside studies find splitting is not reliably better (table below); we need to check on our own tasks."
    },
    "method": {
-    "zh": "同一個模型、同樣的公司工具 109 題（只用專案管理一個系統），工具混入其他公司系統共 149 個，比三種做法：\n\n- **一個 agent**：一個人拿著全部 149 個工具，自己挑、自己做。\n- **先篩系統**：先判斷這件事要用哪幾個系統，只把那些系統的工具交給一個人做。\n- **總管分派**：總管自己不動手，把工作交給各系統的專員（只有自己系統的工具），專員做完回報總管。\n\n先篩系統和總管分派都會先判斷要用哪些系統，差別是誰動手：先篩系統像是「自己做，但先把用不到的工具收起來」，動手的人看得到使用者的原話、中間不交接；總管分派像是「當主管，用講的交代給各部門的同事去做」，專員只看到總管轉述的指示，每派一件工作就多交接一次。\n\n程式評分；多數模型跑 3 次。跨好幾個系統的工作還沒測，完整測法見最下面。",
-    "en": "Same model, the same 109 company-tool questions (project management only), with other company systems' tools mixed in for 149 in all. Three set-ups:\n\n- **One agent**: one worker holds all 149 tools, picks and does the job.\n- **Filter systems first**: first decide which systems the job needs, then give one worker only their tools.\n- **Lead hands out the work**: the lead does nothing itself and passes the job to each system's specialist (with only that system's tools), who reports back.\n\nBoth filtering and the lead first decide which systems are needed; the difference is who does the work. Filtering is \"do it yourself, but put away the tools you will not use\": the worker sees the user's own words and nothing is handed over. The lead is \"a manager telling colleagues in each department what to do\": a specialist sees only the lead's retelling, and every piece of work handed out is one more hand-off.\n\nGraded by code; most models ran three times. Work spanning several systems is not tested yet; the full plan is at the bottom."
+    "zh": "同一個模型、同樣的公司工具 109 題（只用專案管理一個系統），工具混入其他公司系統共 149 個，比三種做法：\n\n- **一個 agent**：一個人拿著全部 149 個工具，自己挑、自己做。\n- **先篩系統**：先判斷這件事要用哪幾個系統，只把那些系統的工具交給一個人做。\n- **總管分派**：總管自己不動手，把工作交給各系統的專員（只有自己系統的工具），專員做完回報總管。\n\n先篩系統和總管分派都會先判斷要用哪些系統，差別是誰動手：先篩系統像是「自己做，但先把用不到的工具收起來」，動手的人看得到使用者的原話、中間不交接；總管分派像是「當主管，用講的交代給各部門的同事去做」，專員只看到總管轉述的指示，每派一件工作就多交接一次。\n\n程式評分；多數模型跑 3 次。\n\n**第二部分：WideSearch 中文 100 題**（字節跳動公開的題庫）：每題要上網查一批資料、填成一張表。比一個 agent 自己查到底，和總管把工作拆給子 agent 分頭查、再整理成一張表。搜尋用 Gemini＋Google 搜尋，評分用 Azure gpt-5.4 逐格比對標準答案。",
+    "en": "Same model, the same 109 company-tool questions (project management only), with other company systems' tools mixed in for 149 in all. Three set-ups:\n\n- **One agent**: one worker holds all 149 tools, picks and does the job.\n- **Filter systems first**: first decide which systems the job needs, then give one worker only their tools.\n- **Lead hands out the work**: the lead does nothing itself and passes the job to each system's specialist (with only that system's tools), who reports back.\n\nBoth filtering and the lead first decide which systems are needed; the difference is who does the work. Filtering is \"do it yourself, but put away the tools you will not use\": the worker sees the user's own words and nothing is handed over. The lead is \"a manager telling colleagues in each department what to do\": a specialist sees only the lead's retelling, and every piece of work handed out is one more hand-off.\n\nGraded by code; most models ran three times.\n\n**Part two: WideSearch, 100 Chinese questions** (a public set from ByteDance): each asks to look up a batch of facts on the web and fill one table. One agent searching on its own is compared with a lead splitting the work across sub-agents and merging their findings into one table. Search uses Gemini with Google Search; Azure gpt-5.4 grades each cell against the answer."
    },
    "example": {
     "zh": "「#36 昨天下午花了 1.5 小時寫報告」→ 一個 agent 直接查卡、記工時；總管分派時，總管轉述成「請先確認 #36 卡片存在，再記工時」，專員查完就停，工時沒記上（Claude Haiku 5.5）。\n\n「我現在有在追蹤哪幾張卡？」→ 總管轉述成「負責或追蹤的卡」，專員就查錯了（Gemma 4 12B）。",
     "en": "\"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B)."
    },
    "limits": {
-    "zh": "這一輪的題目只用一個系統，本來就不太需要拆；拆開可能有幫助的跨系統工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。",
-    "en": "These questions use one system, so there is little to split; cross-system work, where splitting may help, is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck."
+    "zh": "公司工具題只用一個系統，本來就不太需要拆；跨好幾個系統的工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。WideSearch 只跑 1 次；評分模型和論文不同（論文用 GPT-4.1），分數不和論文直接比。",
+    "en": "The company-tool questions use one system, so there is little to split; cross-system work is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck. WideSearch ran once, graded by a different model from the paper's (GPT-4.1), so scores do not compare with the paper."
    },
    "external": {
     "title": {
@@ -7592,130 +7592,288 @@
      }
     ]
    },
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "status": "done",
    "pending": {
-    "zh": "第一輪結束；不再加模型。接著用公開的 WideSearch 中文題（要查一大批資料、適合拆給子 agent 同時查）測哪個模型適合多 agent，12-01 晚上先試跑 10 題。",
-    "en": "First round finished; no more models. Next: the public WideSearch Chinese questions (gathering many facts, easy to split across sub-agents), to see which models suit multi-agent work; a 10-question trial runs on 12-01 night."
+    "zh": "WideSearch 中文 100 題：Gemma 4 31B 兩種做法完成；Qwen3.8 27B 12-03 起在跑，跑完補上。",
+    "en": "WideSearch, 100 Chinese questions: Gemma 4 31B done in both set-ups; Qwen3.8 27B running since 12-03, added when done."
    },
-   "columns": {
-    "zh": [
-     "模型",
-     "一個 agent",
-     "先篩系統",
-     "總管分派",
-     "每題呼叫模型次數（一個 agent → 總管分派）",
-     "跑了幾次"
-    ],
-    "en": [
-     "Model",
-     "One agent",
-     "Filter systems first",
-     "Lead hands out the work",
-     "Model calls per question (one agent → lead)",
-     "Runs"
-    ]
-   },
-   "rows": [
+   "tables": [
     {
-     "where": "local",
-     "zh": [
-      "Gemma 4 31B",
-      "106–107",
-      "102–103",
-      "100–101",
-      "2.8 → 5.0",
-      "3 次・GPU"
-     ],
-     "en": [
-      "Gemma 4 31B",
-      "106–107",
-      "102–103",
-      "100–101",
-      "2.8 → 5.0",
-      "3 runs, GPU"
+     "title": {
+      "zh": "公司工具 109 題（只用一個系統），答對幾題",
+      "en": "Company tools, 109 questions (one system): correct answers"
+     },
+     "note": {
+      "zh": "跑 3 次的寫最低–最高。",
+      "en": "Three runs shown as lowest-highest."
+     },
+     "columns": {
+      "zh": [
+       "模型",
+       "一個 agent",
+       "先篩系統",
+       "總管分派",
+       "每題呼叫模型次數（一個 agent → 總管分派）",
+       "跑了幾次"
+      ],
+      "en": [
+       "Model",
+       "One agent",
+       "Filter systems first",
+       "Lead hands out the work",
+       "Model calls per question (one agent → lead)",
+       "Runs"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B",
+        "106–107",
+        "102–103",
+        "100–101",
+        "2.8 → 5.0",
+        "3 次・GPU"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "106–107",
+        "102–103",
+        "100–101",
+        "2.8 → 5.0",
+        "3 runs, GPU"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B",
+        "106–107",
+        "96–102",
+        "94–97",
+        "2.8 → 6.0",
+        "3 次・GPU"
+       ],
+       "en": [
+        "Qwen3.8 27B",
+        "106–107",
+        "96–102",
+        "94–97",
+        "2.8 → 6.0",
+        "3 runs, GPU"
+       ]
+      },
+      {
+       "where": "cloud",
+       "zh": [
+        "Claude Haiku 5.5（雲端）",
+        "105–107",
+        "104–105",
+        "93–97",
+        "2.8 → 5.4",
+        "3 次・雲端"
+       ],
+       "en": [
+        "Claude Haiku 5.5 (cloud)",
+        "105–107",
+        "104–105",
+        "93–97",
+        "2.8 → 5.4",
+        "3・雲端"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 26B",
+        "102–106",
+        "98–100",
+        "91–94",
+        "2.9 → 5.3",
+        "3 次・GPU"
+       ],
+       "en": [
+        "Gemma 4 26B",
+        "102–106",
+        "98–100",
+        "91–94",
+        "2.9 → 5.3",
+        "3 runs, GPU"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 12B",
+        "83",
+        "82",
+        "80",
+        "3.3 → 5.3",
+        "1 次・Mac"
+       ],
+       "en": [
+        "Gemma 4 12B",
+        "83",
+        "82",
+        "80",
+        "3.3 → 5.3",
+        "1 run, Mac"
+       ]
+      }
      ]
     },
     {
-     "where": "local",
-     "zh": [
-      "Gemma 4 26B",
-      "102–106",
-      "98–100",
-      "91–94",
-      "2.9 → 5.3",
-      "3 次・GPU"
-     ],
-     "en": [
-      "Gemma 4 26B",
-      "102–106",
-      "98–100",
-      "91–94",
-      "2.9 → 5.3",
-      "3 runs, GPU"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Qwen3.8 27B",
-      "106–107",
-      "96–102",
-      "94–97",
-      "2.8 → 6.0",
-      "3 次・GPU"
-     ],
-     "en": [
-      "Qwen3.8 27B",
-      "106–107",
-      "96–102",
-      "94–97",
-      "2.8 → 6.0",
-      "3 runs, GPU"
-     ]
-    },
-    {
-     "where": "local",
-     "zh": [
-      "Gemma 4 12B",
-      "83",
-      "82",
-      "80",
-      "3.3 → 5.3",
-      "1 次・Mac"
-     ],
-     "en": [
-      "Gemma 4 12B",
-      "83",
-      "82",
-      "80",
-      "3.3 → 5.3",
-      "1 run, Mac"
-     ]
-    },
-    {
-     "where": "cloud",
-     "zh": [
-      "Claude Haiku 5.5（雲端）",
-      "105–107",
-      "104–105",
-      "93–97",
-      "2.8 → 5.4",
-      "3 次・雲端"
-     ],
-     "en": [
-      "Claude Haiku 5.5 (cloud)",
-      "105–107",
-      "104–105",
-      "93–97",
-      "2.8 → 5.4",
-      "3 次・雲端"
+     "title": {
+      "zh": "WideSearch 中文 100 題（上網查一批資料填成表格）",
+      "en": "WideSearch, 100 Chinese questions (look up many facts and fill a table)"
+     },
+     "note": {
+      "zh": "只跑 1 次；交白卷是對話太長碰到長度上限（65,536 token）。模型計算時間是每次呼叫的秒數加總，子 agent 同時跑，實際等的時間比較短。",
+      "en": "One run; blank answers hit the 65,536-token context limit. Model time adds up every call's seconds; sub-agents run at once, so the wait is shorter."
+     },
+     "columns": {
+      "zh": [
+       "模型",
+       "做法",
+       "整張表全對",
+       "每列都對的比例（逐列 F1）",
+       "每格填對的比例（逐格 F1）",
+       "0 分的題",
+       "交白卷",
+       "模型呼叫",
+       "模型計算時間合計",
+       "搜尋／讀網頁"
+      ],
+      "en": [
+       "Model",
+       "Set-up",
+       "Whole table right",
+       "Rows right (row F1)",
+       "Cells right (cell F1)",
+       "Questions scoring 0",
+       "Blank answers",
+       "Model calls",
+       "Model time in all",
+       "Searches / pages read"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B",
+        "一個 agent",
+        "3",
+        "0.27",
+        "0.50",
+        "9",
+        "3",
+        "562 次",
+        "2.5 小時",
+        "708／78 次"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "One agent",
+        "3",
+        "0.27",
+        "0.50",
+        "9",
+        "3",
+        "562",
+        "2.5 h",
+        "708 / 78"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B",
+        "總管分派",
+        "6",
+        "0.41",
+        "0.62",
+        "5",
+        "3",
+        "1,818 次",
+        "11.8 小時",
+        "2,197／372 次"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "Lead hands out the work",
+        "6",
+        "0.41",
+        "0.62",
+        "5",
+        "3",
+        "1,818",
+        "11.8 h",
+        "2,197 / 372"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B",
+        "一個 agent",
+        "跑中",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "en": [
+        "Qwen3.8 27B",
+        "One agent",
+        "Running",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B",
+        "總管分派",
+        "排隊",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "en": [
+        "Qwen3.8 27B",
+        "Lead hands out the work",
+        "Queued",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
      ]
     }
    ],
    "headline": {
-    "zh": "只用一個系統的工作，交給一個 agent 做就好。拆給多個 agent 反而答錯比較多（5 個模型都是一個 agent 最好），呼叫模型的次數也多將近一倍。跨好幾個系統的工作還沒測。",
-    "en": "For work in one system, one agent is enough. Splitting it across agents gets more wrong (one agent is best for all 5 models) and takes nearly twice the model calls. Work spanning several systems is not tested yet."
+    "zh": "看工作能不能拆開。只用一個系統的工作，一個 agent 最好（5 個模型都是），拆開反而答錯比較多。要上網查一大批資料填表的工作，總管分派給子 agent 分頭查比較好：Gemma 4 31B 每格填對 0.50 → 0.62（100 題裡 56 題變好、11 題變差），但模型呼叫多 3.2 倍。",
+    "en": "It depends on whether the work splits. For work in one system, one agent is best (all 5 models); splitting gets more wrong. For looking up many facts to fill a table, a lead sending sub-agents to search in parallel does better: Gemma 4 31B's cells right went from 0.50 to 0.62 (56 of 100 questions better, 11 worse), at 3.2 times the model calls."
    },
    "mistakes": [
     {
