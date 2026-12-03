@@ -246,7 +246,7 @@
     ]
    }
   ],
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "note": {
    "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
    "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
@@ -5261,8 +5261,8 @@
     "en": "Agent use: every request starts with the same 10k-token tool description. vLLM reads it once and shares it, first token 0.8 s at 32 users; Ollama reads it again for each user, 3.5 s at 2 users. Ollama serves Qwen3.6 and Qwen3.8 one request at a time and the rest queue (their Ollama numbers in table ① are how many can queue and still meet the bar); for many users these two need vLLM.\n\nDoing the whole task, Gemma 4 31B and Qwen3.8 27B drop from 32 users to 16: a task takes about 3 calls and the conversation grows.\n\nIn staff: users online ÷ the share of staff using it at once at peak; at 20%, Gemma 4 31B is about 160 staff, Qwen3.8 27B about 320, Qwen3.6 about 960."
    },
    "limits": {
-    "zh": "① 只量 agent 第一輪，偏樂觀；vLLM 是 FP8、Ollama 是 4-bit，精度不同。② ③ 只測 vLLM、開思考；模擬的人每 20～60 秒就問一題，比多數員工頻繁，所以偏保守。待補：尖峰時同時使用的比例是假設的，平台 11-25 起記錄請求，累積幾天後換成真實比例。",
-    "en": "① measures the agent's first turn only, so it is optimistic; vLLM is FP8 and Ollama 4-bit. ② and ③ are vLLM with thinking on only; the simulated people ask every 20-60 s, more often than most staff, so these are on the safe side. Still to come: the peak share is an assumption; the platform logs requests from 11-25 and will replace it after a few days."
+    "zh": "① 只量 agent 第一輪，偏樂觀；vLLM 是 FP8、Ollama 是 4-bit，精度不同。② ③ 只測 vLLM、開思考；模擬的人每 20～60 秒就問一題，比多數員工頻繁，所以偏保守。尖峰時同時使用的比例是假設的；目前平台只有一個人在用，沒有真實用量可換算。",
+    "en": "① measures the agent's first turn only, so it is optimistic; vLLM is FP8 and Ollama 4-bit. ② and ③ are vLLM with thinking on only; the simulated people ask every 20-60 s, more often than most staff, so these are on the safe side. The peak share is an assumption: the platform has a single user so far, so there is no real usage to replace it with."
    },
    "platform": {
     "zh": "平台上不能現場跑（要獨佔整張顯示卡）。",
