@@ -1,6 +1,6 @@
 {
  "_about": "Which model for which situation, from the measured results (docs/SPEECH_EVALUATION.md, data/lab/*_benchmark.json). Models within about one percentage point (ASR) or a few points (other scores) are recommended together. Shown on Compare speech models -> Pick a model.",
- "date": "2026-11-05",
+ "date": "2026-12-03",
  "rows": [
   {
    "task": [
@@ -148,12 +148,12 @@
     "① Cascade: Voxtral → Gemma 4 12B → Qwen3-TTS clone (46/46 decisions, 100% Traditional, grounded)"
    ],
    "cloud": [
-    "gpt-realtime（0.7 秒開口）、Gemini 2.5 原生語音（1.3 秒說出答案、22/23）",
-    "gpt-realtime (talks in 0.7 s), Gemini 2.5 native audio (says the answer in 1.3 s, 22/23)"
+    "ElevenLabs Agent 內建 LLM（44/46、中文全對、0.93 秒開口，噪音下最穩）；要最快開口：gpt-realtime（0.7 秒）、Gemini 2.5 原生語音（1.3 秒說出答案、22/23）",
+    "ElevenLabs Agent with its built-in LLM (44/46, every Chinese line right, talks in 0.93 s, steadiest in noise); fastest to talk: gpt-realtime (0.7 s), Gemini 2.5 native audio (says the answer in 1.3 s, 22/23)"
    ],
    "note": [
-    "7 段對話、23 句",
-    "7 conversations, 23 lines"
+    "7 段對話、23 句；ElevenLabs 12-03 補測",
+    "7 conversations, 23 lines; ElevenLabs added 12-03"
    ]
   },
   {
@@ -170,8 +170,8 @@
     "Qwen3-Omni 30B-A3B (② turn-based, 1.3 s, 100% Traditional, grounded; 20 GB)"
    ],
    "cloud": [
-    "gpt-realtime、Gemini 2.5 原生語音（自然度 4.30／4.33）",
-    "gpt-realtime, Gemini 2.5 native audio (natural 4.30 / 4.33)"
+    "ElevenLabs Agent 內建 LLM（自然度 4.54，所有系統最高）；gpt-realtime、Gemini 2.5 原生語音（4.30／4.33）",
+    "ElevenLabs Agent with its built-in LLM (natural 4.54, the highest of all); gpt-realtime, Gemini 2.5 native audio (4.30 / 4.33)"
    ],
    "note": [
     "不需要查即時資料",

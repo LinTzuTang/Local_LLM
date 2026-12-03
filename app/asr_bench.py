@@ -37,7 +37,7 @@ def _pct(x: float | None) -> str:
 
 def frame(data: dict) -> pd.DataFrame:
     rows = []
-    for r in data["rows"]:
+    for r in ui.best_first(data["rows"], lambda r: r["national_day"]):
         row = {tr("模型", "Model"): r["model"],
                tr("位置", "Where"): ui.where_names()[r["where"] == "cloud"]}  # fmt: skip
         for key, names in COLUMNS.items():
@@ -93,7 +93,8 @@ def benchmark_view() -> None:
     st.dataframe(ui.where_rows(frame(data), tr("位置", "Where")), hide_index=True,
                  width="stretch")  # fmt: skip
     st.caption(
-        tr(
+        ui.best_first_note("國慶演說錯字率", "the National Day speech error rate")
+        + tr(
             "國慶演說 4 分 29 秒、合成會議 88 秒、真實會議 AliMeeting 4 人 5 分鐘、台灣口音英語是副總統帛琉致詞、"
             "有聲書是 LibriSpeech 20 句、台語是教育部辭典 20 句。處理秒數＝國慶演說（雲端含上傳）。"
             "—＝沒測；真實會議「無效」：gpt-4o-transcribe-diarize 把中文轉成英文。",

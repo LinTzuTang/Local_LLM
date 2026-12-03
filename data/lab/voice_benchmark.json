@@ -1,6 +1,6 @@
 {
  "_about": "Voice conversation evaluation (2026-10-21/22): 7 test scripts, 23 user lines spoken by macOS voices at speaking pace (scripts/speech_eval/run_front_llm.py, run_qwen3_omni.py, run_open_voice.py, run_minicpmo.py, run_step_audio2.py / run_kimi_audio.py / run_glm4_voice.py / run_fun_audio_chat.py / run_llama_omni2.py on an NVIDIA RTX PRO 6000, run_gpt_realtime.py, run_gpt_live.py, run_gemini_live.py). start_s: end of the user's speech to the assistant's first sound (median); answer_s: to the spoken lookup result; decisions: ask back / look up / answer right (systems with tools only); traditional: share of Chinese replies in Traditional characters; grounded: replies without made-up facts (AI judge, Azure gpt-5.4); natural: 1-5 (AI judge). null = not measured or not applicable.",
- "date": "2026-10-30",
+ "date": "2026-12-03",
  "systems": [
   {
    "name": "地端串接語音對話（串流辨識 → Gemma 4 12B → 語音合成）",

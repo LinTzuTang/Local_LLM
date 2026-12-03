@@ -22,6 +22,7 @@ import pandas as pd
 import speech_common as sc
 import speech_diarize_bench as dbench
 import streamlit as st
+import ui
 from common import kept, save_run
 from i18n import tr
 
@@ -327,9 +328,15 @@ def benchmark_view() -> None:
         data = json.loads(BENCH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return
+    first = next((k for k in data["items"] if k.endswith("5min")), next(iter(data["items"])))
     st.caption(tr("DER，越低越好；括號裡是講者人數。",
-                  "DER, lower is better; the number of speakers in brackets."))  # fmt: skip
-    df = pd.DataFrame(data["rows"])
+                  "DER, lower is better; the number of speakers in brackets. ")
+               + ui.best_first_note(data["items"][first] + " 的 DER",
+                                    f"DER on {data['items'][first]}"))  # fmt: skip
+    # best first on the 4-person real meeting every system ran; the pivot keeps this row order
+    der = {(r["label"], r["mode"]): r["der"] for r in data["rows"] if r["item"] == first}
+    rows = ui.best_first(data["rows"], lambda r: der.get((r["label"], r["mode"])))
+    df = pd.DataFrame(rows)
     modes = {"known": tr("告訴人數", "count given"), "estimated": tr("自己判斷", "estimated")}
     df["mode"] = df["mode"].map(modes)
     df["cell"] = df.apply(lambda r: f"{r['der']:.1%}（{r['speakers']} 人）", axis=1)

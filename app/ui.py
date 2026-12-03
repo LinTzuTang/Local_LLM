@@ -101,6 +101,25 @@ def where_rows(df, column: str, keep: tuple = ()):
     return styled.format(trim_number, subset=cols) if cols else styled
 
 
+def best_first(rows, score, *, higher: bool = False) -> list:
+    """`rows` best first by `score(row)`: a number or a tuple of numbers, lower is better unless
+    `higher`. Rows with no score (None) go last in their own order (the sort is stable)."""
+
+    def key(row):
+        s = score(row)
+        if s is None:
+            return (1, ())
+        s = s if isinstance(s, tuple) else (s,)
+        return (0, tuple(-v if higher else v for v in s))
+
+    return sorted(rows, key=key)
+
+
+def best_first_note(basis_zh: str, basis_en: str) -> str:
+    """The caption line saying how a table is ordered (as the language-model tables say it)."""
+    return tr(f"由最好排到最差（依{basis_zh}）。", f"Best first (by {basis_en}). ")
+
+
 _NAME = re.compile(r"[a-z0-9_]+")
 _SHORTCODE = re.compile(r":material/([a-z0-9_]+):")
 

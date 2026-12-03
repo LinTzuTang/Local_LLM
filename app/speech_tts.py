@@ -659,9 +659,20 @@ def load_benchmark() -> dict | None:
         return None
 
 
+LIVE_RANK = {"green": 0, "orange": 1, "red": 2}
+
+
+def live_then_clear(r: dict) -> tuple:
+    """Best first for an assistant's voice: usable live first (green, orange, red), then the
+    clearest (meeting round-trip error rate; a voice without one last in its group)."""
+    colour, _ = live_verdict(r.get("stream_first_s") or r.get("first_s"), r.get("rtf"))
+    cer = r.get("cer_offline")
+    return LIVE_RANK.get(colour, 3), float("inf") if cer is None else cer
+
+
 def benchmark_frame(data: dict) -> pd.DataFrame:
     rows = []
-    for r in data["rows"]:
+    for r in ui.best_first(data["rows"], live_then_clear):
         # a voice that streams starts after its first piece, not the whole sentence
         colour, verdict = live_verdict(r.get("stream_first_s") or r.get("first_s"), r.get("rtf"))
         cloud = "雲端" in r["source"][0]
@@ -793,7 +804,9 @@ def benchmark_view() -> None:
     if data.get("notes"):
         st.markdown(tr(*data["notes"]))
     st.caption(
-        tr(
+        ui.best_first_note("能不能即時對話，再看會議稿錯字率",
+                           "live use first, then the meeting error rate")
+        + tr(
             "方法：每個聲音先念一句短句載入模型（「載入」），再逐句合成；「首句」是第一句的合成時間，"
             "也就是助理開口前要等多久；能串流的聲音（Qwen3-TTS、Azure）邊合成邊播，"
             "實際只要等「邊合成邊播首段」。會議稿 CER：Qwen3-ASR-1.7B 聽合成結果；測試腳本串流 "

@@ -75,6 +75,39 @@ def test_tables_fit_the_page():
         assert w[3] == max(w) and w[3] > 50, (kind, w)
 
 
+def test_speech_tables_best_first():
+    """Speech results read best first, as the language-model tables do, and each test says by
+    what: lower error first, higher translation score first, the voice assistant by decisions
+    right with the systems that look things up ahead of those that cannot."""
+    import sys
+
+    sys.path.insert(0, str(APP))
+    import asr_bench
+    import ui
+    import voice_bench
+
+    assert ui.best_first([3, None, 1, 2], lambda x: x) == [1, 2, 3, None]
+    assert ui.best_first([1, 3, 2], lambda x: x, higher=True) == [3, 2, 1]
+    day = lambda r: r["national_day"]  # noqa: E731
+    rates = [day(r) for r in ui.best_first(asr_bench.load()["rows"], day)]
+    known = [r for r in rates if r is not None]
+    assert known == sorted(known) and rates[: len(known)] == known
+    systems = ui.best_first(voice_bench.load()["systems"], voice_bench.system_rank)
+    right = [voice_bench.ratio(s["decisions"]) for s in systems]
+    looked_up = [r for r in right if r is not None]
+    assert right[: len(looked_up)] == looked_up == sorted(looked_up, reverse=True)
+
+    at = AppTest.from_string(SCRIPT, default_timeout=180)
+    at.run()
+    at.segmented_control[0].set_value("speech").run()
+    for option in at.selectbox[0].options:
+        if "GPU" in option:  # GPU memory: a size list, not a ranking
+            continue
+        at.selectbox[0].set_value(option).run()
+        captions = " ".join(c.value for c in at.caption)
+        assert "由最好排到最差（依" in captions, option
+
+
 def test_compare_models():
     """Language models, "compare models": a summary row per headline test and a column per chosen
     model; a model's own name is the key across tests, whatever setting or machine it ran on."""

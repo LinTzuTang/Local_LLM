@@ -43,6 +43,23 @@ def _sec(x: float | None) -> str:
     return "—" if x is None else f"{x:.2f} 秒" if x < 2 else f"{x:.1f} 秒"
 
 
+def ratio(decisions: str | None) -> float | None:
+    """「44/46」 as 0.957; None when the system was not scored on decisions."""
+    if not decisions or "/" not in decisions:
+        return None
+    right, total = decisions.split("/")
+    return int(right) / int(total)
+
+
+def system_rank(s: dict) -> tuple:
+    """Best first: systems that look things up by decisions right, then grounded, then the start;
+    those without tools after them by grounded, then the start (no grounded score last)."""
+    grounded = -(s["grounded"] if s["grounded"] is not None else -1)
+    start = s["start_s"] if s["start_s"] is not None else float("inf")
+    right = ratio(s["decisions"])
+    return (0, -right, grounded, start) if right is not None else (1, 0, grounded, start)
+
+
 def systems_frame(data: dict) -> pd.DataFrame:
     return pd.DataFrame(
         [
@@ -59,7 +76,7 @@ def systems_frame(data: dict) -> pd.DataFrame:
                 tr("自然度", "Natural"): "—" if s["natural"] is None else f"{s['natural']:.2f}",
                 tr("一句話", "In short"): tr(s["note"], s["note_en"]),
             }
-            for s in data["systems"]
+            for s in ui.best_first(data["systems"], system_rank)
         ]
     )  # fmt: skip
 
@@ -100,7 +117,8 @@ def front_frame(data: dict) -> pd.DataFrame:
                 tr("自然度", "Natural"): "—" if r["natural"] is None else f"{r['natural']:.2f}",
                 tr("大小", "Size"): "—" if r["memory_gb"] is None else f"{r['memory_gb']} GB",
             }
-            for r in data["front_llms"]
+            for r in ui.best_first(data["front_llms"], lambda r: (
+                -(ratio(r["decisions"]) or 0), -(r["grounded"] or 0), r["first_s"] or float("inf")))
         ]
     )
 
@@ -210,15 +228,27 @@ def noise_view(data: dict | None) -> None:
     ])  # fmt: skip
     st.markdown(tr(f"**地端串流辨識（{noise['asr_model']}）聽到多少**", f"**What the local streaming recogniser ({noise['asr_model']}) heard**"))
     st.dataframe(asr, hide_index=True, width="stretch")
+    # each system's conditions stay together; systems best first by their clean result: decisions
+    # right (those not scored on decisions after), then replied, then grounded
+    clean = {tuple(r["system"]): r for r in noise["rows"] if r["condition"] == "clean"}
+
+    def rank(r: dict) -> tuple:
+        c = clean.get(tuple(r["system"]), r)
+        right, replied = ratio(c.get("decisions")), ratio(c.get("replied"))
+        return (right is None, -(right or 0), -(replied or 0), -(c.get("grounded") or 0),
+                list(CONDITIONS).index(r["condition"]))  # fmt: skip
+
     rows = pd.DataFrame([
         {tr("系統", "System"): tr(*r["system"]), tr("跑在哪", "Where"): ui.where_names()[r["where"] == "cloud"],
          tr("條件", "Condition"): tr(*CONDITIONS[r["condition"]]), tr("判斷正確", "Decisions"): r.get("decisions") or "—",
          tr("有回應", "Replied"): r.get("replied") or "—", tr("語言正確", "Language"): _pct(r.get("lang_acc")),
          tr("不亂編", "Grounded"): _pct(r.get("grounded")),
          tr("自然度", "Natural"): f"{r['natural']:.2f}" if r.get("natural") else "—"}
-        for r in noise["rows"]
+        for r in ui.best_first(noise["rows"], rank)
     ])  # fmt: skip
     st.dataframe(ui.where_rows(rows, tr("跑在哪", "Where")), hide_index=True, width="stretch")
+    st.caption(ui.best_first_note("原音的判斷正確，同一系統的四種條件排在一起",
+                                  "decisions right on clean audio; each system's conditions together"))
     if noise.get("notes"):
         st.markdown(tr(*noise["notes"]))
 
@@ -239,11 +269,12 @@ def section() -> None:
                 tr(
                     "7 段測試對話、23 句台詞（語音助理頁上的測試腳本），以說話速度送入；說完到開口、說出答案取中位數。"
                     "判斷正確只算能查資料的系統；不亂編、自然度由 AI 評審（Azure gpt-5.4）逐句評。"
-                    f"（{data.get('date', '')}，在 Mac 上測；雲端各跑 1 次）",
+                    f"（{data.get('date', '')} 更新，在 Mac 上測；雲端各跑 1 次，ElevenLabs Agent 原音跑 2 輪）",
                     "7 test conversations, 23 lines (the voice assistant's test scripts), fed at speaking pace; "
                     "medians of the start and answer times. Decisions count for systems with "
                     "lookups only; grounded and natural come from an AI judge (Azure gpt-5.4). "
-                    f"({data.get('date', '')}, measured on the Mac; each cloud system run once)",
+                    f"(updated {data.get('date', '')}, measured on the Mac; each cloud system run "
+                    "once, ElevenLabs Agent twice on clean audio)",
                 )
             )
             st.altair_chart(systems_chart(data), width="stretch")
@@ -251,7 +282,11 @@ def section() -> None:
             st.dataframe(ui.where_rows(frame, tr("跑在哪", "Where")), hide_index=True,
                          width="stretch")  # fmt: skip
             st.caption(
-                tr(
+                ui.best_first_note(
+                    "判斷正確、不亂編、開口快慢；能查資料的排前面，不能查的接在後面",
+                    "decisions right, grounded, then start; systems with lookups first",
+                )
+                + tr(
                     "② 回合式（Turn-based + Barge-in）與 ③ 全雙工（Full-Duplex）的分法："
                     "Gemini Live、Nova Sonic、gpt-realtime 的連線是雙向同步串流（Bidirectional "
                     "Streaming，可插話），但仍等你講完才回，所以算回合式；全雙工是模型每一刻自己決定要不要說話，"
@@ -289,6 +324,8 @@ def section() -> None:
                 )
             )
             st.dataframe(front_frame(data), hide_index=True, width="stretch")
+            st.caption(ui.best_first_note("判斷正確、不亂編、開始回應快慢",
+                                          "decisions right, grounded, then first token"))
 
 
 def runs_section() -> None:

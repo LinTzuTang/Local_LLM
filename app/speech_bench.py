@@ -84,7 +84,8 @@ def summary_frame(data: dict, labels: dict) -> pd.DataFrame:
     samples = sample_names()
     by_key = {(r["model"], r["sample"]): r for r in data["runs"]}
     rows = []
-    for model, info in data["models"].items():
+    for model, info in ui.best_first(data["models"].items(),
+                                     lambda m: national_day_rate(by_key.get((m[0], LATENCY_SAMPLE)))):  # fmt: skip
         runs = [r for r in data["runs"] if r["model"] == model]
         if not runs:
             continue
@@ -119,6 +120,18 @@ def summary_frame(data: dict, labels: dict) -> pd.DataFrame:
         row[tr("備註", "Notes")] = notes(model, info, runs, samples)
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def national_day_rate(r: dict | None) -> float | None:
+    """The sort key of the streaming tables: the run's error rate, None when there is no valid
+    score (not run, other language, rate-limited)."""
+    return r["error_rate"] if r and r.get("valid", True) else None
+
+
+def mean_rate(rates: dict, conditions: list) -> float | None:
+    """Mean error rate over the noise conditions; None when one is missing (such rows go last)."""
+    values = [rates.get(c) for c in conditions]
+    return None if None in values else statistics.mean(values)
 
 
 def rate_cell(r: dict | None) -> str:
@@ -164,26 +177,28 @@ def chunked_frame(data: dict, labels: dict) -> pd.DataFrame:
     asr_names = sc.names()  # whole-clip ASR models (labels holds the streaming ones)
     runs = data.get("chunked_runs") or []
     by_key = {(r["model"], r["method"], r["sample"]): r for r in runs}
+    pairs = [(model, method) for model in data.get("chunked_models") or []
+             for method in data.get("chunked_methods") or []
+             if any(k[0] == model and k[1] == method for k in by_key)]  # fmt: skip
     rows = []
-    for model in data.get("chunked_models") or []:
-        for method in data.get("chunked_methods") or []:
-            if not any(k[0] == model and k[1] == method for k in by_key):
-                continue
-            row = {
-                tr("模型", "Model"): asr_names.get(model, model),
-                tr("做法", "Method"): method_name(method),
-            }
-            for sample, title in samples.items():
-                row[title] = rate_cell(by_key.get((model, method, sample)))
-            lat = by_key.get((model, method, LATENCY_SAMPLE)) or {}
-            first, final = (
-                tr("第一個字（秒）", "First text (s)"),
-                tr("定稿中位數（秒）", "Final, median (s)"),
-            )
-            for key, col in (("first_partial_s", first), ("final_median_s", final)):
-                value = lat.get(key)
-                row[col] = f"{value:.2f}" if value is not None else "—"
-            rows.append(row)
+    for model, method in ui.best_first(
+        pairs, lambda p: national_day_rate(by_key.get((*p, LATENCY_SAMPLE)))
+    ):
+        row = {
+            tr("模型", "Model"): asr_names.get(model, model),
+            tr("做法", "Method"): method_name(method),
+        }
+        for sample, title in samples.items():
+            row[title] = rate_cell(by_key.get((model, method, sample)))
+        lat = by_key.get((model, method, LATENCY_SAMPLE)) or {}
+        first, final = (
+            tr("第一個字（秒）", "First text (s)"),
+            tr("定稿中位數（秒）", "Final, median (s)"),
+        )
+        for key, col in (("first_partial_s", first), ("final_median_s", final)):
+            value = lat.get(key)
+            row[col] = f"{value:.2f}" if value is not None else "—"
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
@@ -229,8 +244,9 @@ def benchmark_page() -> None:
             f"simulated from the measured compute); cloud models through {data['cloud']}, sent "
             f"at speaking pace in {data['cloud_chunk_ms']} ms pieces (latency measured, network "
             "included). Error rate: CER for Chinese, WER for English, after unifying script and "
-            "number forms.",
+            "number forms. ",
         )
+        + ui.best_first_note("國慶演說錯字率", "the National Day speech error rate")
     )
     frame = summary_frame(data, labels)
     rate_help = tr(
@@ -316,6 +332,7 @@ def benchmark_page() -> None:
                 ),
             },
         )
+        st.caption(ui.best_first_note("國慶演說錯字率", "the National Day speech error rate"))
         st.markdown(chunk_notes())
     if data.get("noise"):
         noise = data["noise"]
@@ -325,7 +342,7 @@ def benchmark_page() -> None:
                  "babble0": ("人聲噪音 0 dB", "Babble 0 dB"), "office5": ("辦公室噪音 5 dB", "Office 5 dB"),
                  "telephone": ("電話音質", "Telephone")}  # fmt: skip
         rows = []
-        for r in noise["rows"]:
+        for r in ui.best_first(noise["rows"], lambda r: mean_rate(r["error_rate"], noise["conditions"])):
             row = {tr("模型", "Model"): r["label"], tr("位置", "Where"): ui.where_names()[r["where"] == "cloud"]}
             for c in noise["conditions"]:
                 v = r["error_rate"].get(c)
@@ -333,6 +350,7 @@ def benchmark_page() -> None:
             rows.append(row)
         st.dataframe(ui.where_rows(pd.DataFrame(rows), tr("位置", "Where")), hide_index=True,
                      use_container_width=True)  # fmt: skip
+        st.caption(ui.best_first_note("各條件錯字率的平均", "the mean error rate over the conditions"))
         if noise.get("notes"):
             st.markdown(tr(*noise["notes"]))
     with st.expander(tr("每段錄音的明細", "Every run"), icon=":material/table_rows:"):

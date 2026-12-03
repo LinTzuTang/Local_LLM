@@ -84,7 +84,7 @@ def bench_view() -> None:
             "trails the speaker.",
         )
     )
-    df = frame(data)
+    df = frame(data).sort_values("chrf", ascending=False, na_position="last", kind="stable")
     st.altair_chart(chart(df), width="stretch")
     df = df[["system", "where", "chrf", "bleu", "lag_avg_s", "first_s", "lag_p90_s", "tail_s",
              "out", "note"]].round(2)  # the scores first, two decimals
@@ -98,7 +98,8 @@ def bench_view() -> None:
         })  # fmt: skip
     st.dataframe(ui.where_rows(shown, tr("位置", "Where")), hide_index=True, width="stretch")
     st.caption(
-        tr(
+        ui.best_first_note("chrF（翻譯準確度）", "chrF (translation accuracy)")
+        + tr(
             "落後怎麼算：假設講者說到全文的幾成，對應譯文也該出到幾成（依實際說話時間、不算停頓）；"
             "每個英文字出現的時間減去講者說到那裡的時間，取平均與 P90。"
             "第一句英文：從開口到第一個英文字；"
