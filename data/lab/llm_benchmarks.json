@@ -475,7 +475,7 @@
     "zh": "「工具呼叫測試」可以現場跑單輪題；「多步驟測試」可以跑多輪題。",
     "en": "Tool calling mode runs the single-turn questions live; Multi-step mode runs the multi-turn ones."
    },
-   "date": "2026-11-26",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -748,6 +748,21 @@
      ]
     },
     {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "59.0%",
+      "43%",
+      "2.37 秒（雲端）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "59.0%",
+      "43%",
+      "2.37 s (cloud)"
+     ]
+    },
+    {
      "where": "local",
      "zh": [
       "Inkling 2 Mini 26B-A5B（GPU 主機，11-25）",
@@ -870,7 +885,7 @@
     "zh": "「工具呼叫測試」可以現場跑這兩組題庫。",
     "en": "Tool calling mode runs both sets live."
    },
-   "date": "2026-11-25",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -1080,6 +1095,21 @@
       "78.2",
       "6.5",
       "42.6 (107 tool calls came out as text)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "77.8",
+      "5.5",
+      "56.9（工具呼叫寫成 JSON 文字；清理後 66.6）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "77.8",
+      "5.5",
+      "56.9 (tool calls written as JSON text; 66.6 after clean-up)"
      ]
     },
     {

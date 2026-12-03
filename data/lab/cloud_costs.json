@@ -211,14 +211,14 @@
       "Gemini＋Google 搜尋（目前用的）",
       "每 1,000 個 Google 查詢 14 美元",
       "每月前 5,000 個查詢",
-      "Gemini 每次會打約 7.3 個查詢，另加 Gemini 的 token",
+      "Gemini 每次會打約 7.0 個查詢，另加 Gemini 的 token",
       "官方價目"
      ],
      "en": [
       "Gemini + Google Search (in use)",
       "14 USD per 1,000 Google queries",
       "5,000 queries a month",
-      "Gemini runs about 7.3 queries a search, plus Gemini's tokens",
+      "Gemini runs about 7.0 queries a search, plus Gemini's tokens",
       "list price"
      ],
      "url": "https://ai.google.dev/gemini-api/docs/pricing"
@@ -266,8 +266,8 @@
     12
    ],
    "note": {
-    "zh": "搜尋費常比模型本身貴：目前每次搜尋約 0.11 美元（實測平均），比 Haiku 回答一次貴上百倍。",
-    "en": "Search often costs more than the model: about 0.11 USD a search today (measured average), over a hundred times a Haiku reply."
+    "zh": "搜尋費常比模型本身貴：目前每次搜尋約 0.10 美元（實測平均），比 Haiku 回答一次貴上百倍。",
+    "en": "Search often costs more than the model: about 0.10 USD a search today (measured average), over a hundred times a Haiku reply."
    }
   },
   {
@@ -507,8 +507,8 @@
     ]
    },
    "how": {
-    "zh": "取自 WideSearch 中文題的實測：Haiku 每份模型費約 0.043 美元、搜尋 8.56 次；Gemma 4 31B 搜尋約 7 次（地端模型不另計費）。目前的搜尋是請 Gemini 代查 Google，每次平均打 7.3 個 Google 查詢（每 1,000 個 14 美元）加 Gemini 的 token，約每次 0.109 美元；Brave 每次 0.005 美元、Tavily 每次 0.008 美元（官方價目，各有少量免費額度，這裡沒扣）。讓總管分派給子 agent 分頭查時，搜尋次數約多 3 倍（Gemma 4 31B 每份 22 次），搜尋費也跟著多 3 倍。評分模型的費用不算在內。",
-    "en": "From our WideSearch runs: Haiku costs about 0.043 USD a table in model fees and searches 8.56 times; Gemma 4 31B searches about 7 times (no fee for a local model). Today's search asks Gemini to search Google: 7.3 Google queries a search on average (14 USD per 1,000) plus Gemini's tokens, about 0.109 USD a search; Brave is 0.005 and Tavily 0.008 USD a search (list prices; their small free allowances are not taken off). With a lead handing work to sub-agents, searches roughly triple (22 a table for Gemma 4 31B), and so does the search bill. The grader's cost is not included."
+    "zh": "取自 WideSearch 中文題的實測：Haiku 每份模型費約 0.043 美元、搜尋 8.56 次；Gemma 4 31B 搜尋約 7 次（地端模型不另計費）。目前的搜尋是請 Gemini 代查 Google，每次平均打 7.0 個 Google 查詢（每 1,000 個 14 美元）加 Gemini 的 token，約每次 0.105 美元；Brave 每次 0.005 美元、Tavily 每次 0.008 美元（官方價目，各有少量免費額度，這裡沒扣）。讓總管分派給子 agent 分頭查時，搜尋次數約多 3 倍（Gemma 4 31B 每份 22 次），搜尋費也跟著多 3 倍。評分模型的費用不算在內。",
+    "en": "From our WideSearch runs: Haiku costs about 0.043 USD a table in model fees and searches 8.56 times; Gemma 4 31B searches about 7 times (no fee for a local model). Today's search asks Gemini to search Google: 7.0 Google queries a search on average (14 USD per 1,000) plus Gemini's tokens, about 0.105 USD a search; Brave is 0.005 and Tavily 0.008 USD a search (list prices; their small free allowances are not taken off). With a lead handing work to sub-agents, searches roughly triple (22 a table for Gemma 4 31B), and so does the search bill. The grader's cost is not included."
    },
    "widths": [
     34,
@@ -520,12 +520,12 @@
      "zh": [
       "Gemini＋Google 搜尋（目前）",
       "Claude Haiku 5.5",
-      "430"
+      "414"
      ],
      "en": [
       "Gemini + Google Search (now)",
       "Claude Haiku 5.5",
-      "430"
+      "414"
      ],
      "where": "cloud"
     },
@@ -559,12 +559,12 @@
      "zh": [
       "Gemini＋Google 搜尋（目前）",
       "Gemma 4 31B（地端）",
-      "336"
+      "323"
      ],
      "en": [
       "Gemini + Google Search (now)",
       "Gemma 4 31B (local)",
-      "336"
+      "323"
      ],
      "where": "local"
     },
