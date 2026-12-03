@@ -61,6 +61,7 @@ pages = {
             ":material/record_voice_over:",
         ),
         page("views/datasets.py", "測試資料集", "Test sets", ":material/dataset:"),
+        costs_page := page("views/costs.py", "雲端費用", "Cloud costs", ":material/payments:"),
     ],
     "Agents": [
         page("views/agent.py", "Agent 工作室", "Agent studio", ":material/smart_toy:"),
@@ -104,6 +105,8 @@ with st.container(
             st.markdown(f"[{tr('修改密碼', 'Change password')}](/auth/password)")
             st.markdown(f"[{tr('登出', 'Sign out')}](/auth/logout)")
     common.cloud_switch()
+    # 12-03 (user): beside the cloud switch, a way to what cloud models cost
+    st.page_link(costs_page, label=tr("費用", "Costs"), icon=":material/payments:")
     jobs.header_popover()
     theme_switch.switch()
     i18n.switch()
