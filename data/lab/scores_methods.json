@@ -141,7 +141,7 @@
    },
    {
     "id": "voice",
-    "date": "2026-11-04",
+    "date": "2026-12-03",
     "status": "done",
     "name": {
      "zh": "語音助理（對話＋查資料）",
@@ -156,16 +156,16 @@
      "en": "7 scripted conversations, 23 lines (weather and shops in Chinese and English, follow-ups, interruptions), heard and answered at real speed by each system; an AI judge checks whether it looked up, asked or answered when it should and whether it made things up, with the time from the end of speech to the reply."
     },
     "limits": {
-     "zh": "很多語音對話模型標「未接工具」是我們沒接上，不代表模型不會查資料。表上「說完到開口」只算語言模型的部分；在平台上實際說完到回話是 1.5–2.8 秒。",
-     "en": "Many speech-to-speech models marked \"no tools\" were not connected by us; it does not mean they cannot look things up. \"End of speech to reply\" counts the language model only; on the platform the full wait is 1.5–2.8 s."
+     "zh": "很多語音對話模型標「未接工具」是我們沒接上，不代表模型不會查資料。表上「說完到開口」只算語言模型的部分；在平台上實際說完到回話是 1.5–2.8 秒。ElevenLabs Agent 的秒數是從聲音算起（含它的辨識與合成）。",
+     "en": "Many speech-to-speech models marked \"no tools\" were not connected by us; it does not mean they cannot look things up. \"End of speech to reply\" counts the language model only; on the platform the full wait is 1.5–2.8 s. ElevenLabs Agent's times are measured from the audio (its recognition and speech included)."
     },
     "todo": {
      "zh": "OpenAI GPT-Live 1.1 API 尚未開放，未測。",
      "en": "OpenAI GPT-Live 1.1's API is not open yet; not tested."
     },
     "headline": {
-     "zh": "地端串接（串流辨識 → Gemma 4 12B → 語音）46/46 判斷全對、不編造，說完 1.0 秒開口，和雲端同級，而且最耐噪音。",
-     "en": "The local cascade (streaming recognition → Gemma 4 12B → speech) got all 46 decisions right without making things up, replies 1.0 s after you stop, on a par with the cloud, and copes best with noise."
+     "zh": "地端串接（串流辨識 → Gemma 4 12B → 語音）46/46 判斷全對、不編造，說完 1.0 秒開口，和雲端同級，而且最耐噪音。雲端 ElevenLabs Agent（內建 LLM）44/46、中文全對，是雲端最穩的一套。",
+     "en": "The local cascade (streaming recognition → Gemma 4 12B → speech) got all 46 decisions right without making things up, replies 1.0 s after you stop, on a par with the cloud, and copes best with noise. In the cloud, ElevenLabs Agent (built-in LLM) is the steadiest: 44/46, every Mandarin line right."
     }
    },
    {

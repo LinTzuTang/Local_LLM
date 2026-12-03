@@ -241,6 +241,36 @@
    "natural": 3.96,
    "note": "常聽錯地名（台中→海口）；平台可選",
    "note_en": "Often mishears place names; selectable in the platform"
+  },
+  {
+   "name": "ElevenLabs Agent（內建 LLM deepseek-v41-flash）",
+   "name_en": "ElevenLabs Agent (built-in LLM deepseek-v41-flash)",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 0.93,
+   "answer_s": 1.65,
+   "decisions": "44/46",
+   "traditional": 1.0,
+   "grounded": 0.978,
+   "natural": 4.54,
+   "note": "雲端辨識→LLM→語音一條龍、自己呼叫工具；中文 32/32；回應秒數含辨識與合成（12-02）",
+   "note_en": "Cloud ASR → LLM → TTS in one service, calls the tools itself; Mandarin 32/32; reply time includes recognition and speech (12-02)"
+  },
+  {
+   "name": "ElevenLabs Agent 接地端 Gemma 4 12B",
+   "name_en": "ElevenLabs Agent with the local Gemma 4 12B",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 2.43,
+   "answer_s": 3.74,
+   "decisions": "41/46",
+   "traditional": 0.966,
+   "grounded": 0.977,
+   "natural": 4.4,
+   "note": "語音走 ElevenLabs、大腦是 Mac 上的 Gemma（經通道）；Gemma 關思考偶爾回空的，要開思考重問並把等待上限調到 15 秒，否則整通掛斷（12-03）",
+   "note_en": "Voice through ElevenLabs, the brain is Gemma on the Mac (via a tunnel); with thinking off Gemma sometimes returns nothing, so it is asked again with thinking on and the wait raised to 15 s, otherwise the call is dropped (12-03)"
   }
  ],
  "front_llms": [
@@ -704,11 +734,123 @@
     "traditional": 1.0,
     "grounded": 1.0,
     "natural": 4.43
+   },
+   {
+    "system": [
+     "ElevenLabs Agent（內建 LLM deepseek-v41-flash）",
+     "ElevenLabs Agent (built-in LLM deepseek-v41-flash)"
+    ],
+    "where": "cloud",
+    "condition": "clean",
+    "decisions": "44/46",
+    "replied": "46/46",
+    "lang_acc": 1.0,
+    "traditional": 1.0,
+    "grounded": 0.978,
+    "natural": 4.54
+   },
+   {
+    "system": [
+     "ElevenLabs Agent（內建 LLM deepseek-v41-flash）",
+     "ElevenLabs Agent (built-in LLM deepseek-v41-flash)"
+    ],
+    "where": "cloud",
+    "condition": "babble10",
+    "decisions": "22/23",
+    "replied": "23/23",
+    "lang_acc": 0.957,
+    "traditional": 1.0,
+    "grounded": 0.957,
+    "natural": 4.52
+   },
+   {
+    "system": [
+     "ElevenLabs Agent（內建 LLM deepseek-v41-flash）",
+     "ElevenLabs Agent (built-in LLM deepseek-v41-flash)"
+    ],
+    "where": "cloud",
+    "condition": "office5",
+    "decisions": "22/23",
+    "replied": "23/23",
+    "lang_acc": 1.0,
+    "traditional": 1.0,
+    "grounded": 0.957,
+    "natural": 4.35
+   },
+   {
+    "system": [
+     "ElevenLabs Agent（內建 LLM deepseek-v41-flash）",
+     "ElevenLabs Agent (built-in LLM deepseek-v41-flash)"
+    ],
+    "where": "cloud",
+    "condition": "telephone",
+    "decisions": "20/23",
+    "replied": "22/23",
+    "lang_acc": 1.0,
+    "traditional": 1.0,
+    "grounded": 0.957,
+    "natural": 4.22
+   },
+   {
+    "system": [
+     "ElevenLabs Agent 接地端 Gemma 4 12B",
+     "ElevenLabs Agent with the local Gemma 4 12B"
+    ],
+    "where": "cloud",
+    "condition": "clean",
+    "decisions": "41/46",
+    "replied": "43/46",
+    "lang_acc": 0.935,
+    "traditional": 0.966,
+    "grounded": 0.977,
+    "natural": 4.4
+   },
+   {
+    "system": [
+     "ElevenLabs Agent 接地端 Gemma 4 12B",
+     "ElevenLabs Agent with the local Gemma 4 12B"
+    ],
+    "where": "cloud",
+    "condition": "babble10",
+    "decisions": "22/23",
+    "replied": "23/23",
+    "lang_acc": 1.0,
+    "traditional": 1.0,
+    "grounded": 0.87,
+    "natural": 4.3
+   },
+   {
+    "system": [
+     "ElevenLabs Agent 接地端 Gemma 4 12B",
+     "ElevenLabs Agent with the local Gemma 4 12B"
+    ],
+    "where": "cloud",
+    "condition": "office5",
+    "decisions": "22/23",
+    "replied": "23/23",
+    "lang_acc": 1.0,
+    "traditional": 1.0,
+    "grounded": 1.0,
+    "natural": 4.52
+   },
+   {
+    "system": [
+     "ElevenLabs Agent 接地端 Gemma 4 12B",
+     "ElevenLabs Agent with the local Gemma 4 12B"
+    ],
+    "where": "cloud",
+    "condition": "telephone",
+    "decisions": "19/23",
+    "replied": "22/23",
+    "lang_acc": 1.0,
+    "traditional": 1.0,
+    "grounded": 0.957,
+    "natural": 4.22
    }
   ],
   "notes": [
-   "**地端串接最耐噪音**：辨識錯字變多（辦公室噪音中文 6.3%，「第一家開到幾點？」聽成「比尼迦开到极点」），前台 LLM 靠前後文仍判斷全對（46/46）；電話音質下「你好，你可以幫我做什麼？」整句沒聽到。**Qwen3-Omni** 每句都有回應、全程繁體，不亂編略降（91–96%）。**雲端受影響較大**：Gemini 2.5 在人聲噪音下 3 句沒回應、判斷 17/23、語言正確只剩 74%；gpt-realtime 在辦公室噪音下不亂編降到 87%、自然度 3.78。",
-   "**The local cascade copes best**: more recognition errors (6.3% Chinese CER in office noise; one question heard as nonsense), yet the front LLM still decides every turn right (46/46) from the context; under telephone audio one greeting was not heard at all. **Qwen3-Omni** answers every line, always in Traditional Chinese, slightly less grounded (91-96%). **The cloud systems suffer more**: Gemini 2.5 leaves 3 lines unanswered in babble noise, 17/23 decisions, 74% right language; gpt-realtime drops to 87% grounded and 3.78 natural in office noise."
+   "**地端串接最耐噪音**：辨識錯字變多（辦公室噪音中文 6.3%，「第一家開到幾點？」聽成「比尼迦开到极点」），前台 LLM 靠前後文仍判斷全對（46/46）；電話音質下「你好，你可以幫我做什麼？」整句沒聽到。**Qwen3-Omni** 每句都有回應、全程繁體，不亂編略降（91–96%）。**雲端受影響較大**：Gemini 2.5 在人聲噪音下 3 句沒回應、判斷 17/23、語言正確只剩 74%；gpt-realtime 在辦公室噪音下不亂編降到 87%、自然度 3.78。 **ElevenLabs Agent（12-02～12-03）**：內建 LLM 人聲、辦公室噪音都 22/23，電話音質掉到 20/23；接 Gemma 4 12B 噪音下 22/23、電話 19/23。",
+   "**The local cascade copes best**: more recognition errors (6.3% Chinese CER in office noise; one question heard as nonsense), yet the front LLM still decides every turn right (46/46) from the context; under telephone audio one greeting was not heard at all. **Qwen3-Omni** answers every line, always in Traditional Chinese, slightly less grounded (91-96%). **The cloud systems suffer more**: Gemini 2.5 leaves 3 lines unanswered in babble noise, 17/23 decisions, 74% right language; gpt-realtime drops to 87% grounded and 3.78 natural in office noise. **ElevenLabs Agent (12-02 to 12-03)**: the built-in LLM gets 22/23 under babble and office noise and drops to 20/23 on telephone audio; with Gemma 4 12B it is 22/23 under noise and 19/23 on telephone audio."
   ]
  }
 }
