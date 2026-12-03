@@ -149,6 +149,23 @@
       "list price"
      ],
      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+     "zh": [
+      "Amazon Ergo 1.0（Bedrock）",
+      "1",
+      "0.03",
+      "3",
+      "官方價目"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (Bedrock)",
+      "1",
+      "0.03",
+      "3",
+      "list price"
+     ],
+     "url": "https://huggingface.co/Amazon-FMR/Ergo"
     }
    ],
    "widths": [
@@ -159,8 +176,8 @@
     18
    ],
    "note": {
-    "zh": "快取讀取：重複送出的同一段前文（系統提示、工具說明、前面的對話），只收這個價錢。",
-    "en": "Cache read: a repeated prefix (system prompt, tool definitions, earlier turns) is billed at this price."
+    "zh": "快取讀取：重複送出的同一段前文（系統提示、工具說明、前面的對話），只收這個價錢。Ergo 的快取由 Bedrock 自動做，寫入快取的價錢沒有公告，情境估算以輸入價計。",
+    "en": "Cache read: a repeated prefix (system prompt, tool definitions, earlier turns) is billed at this price. Bedrock caches Ergo's prompts on its own; no cache-write price is listed, so the scenarios count writes at the input price."
    }
   },
   {
@@ -194,14 +211,14 @@
       "Gemini＋Google 搜尋（目前用的）",
       "每 1,000 個 Google 查詢 14 美元",
       "每月前 5,000 個查詢",
-      "Gemini 每次會打約 7.0 個查詢，另加 Gemini 的 token",
+      "Gemini 每次會打約 7.3 個查詢，另加 Gemini 的 token",
       "官方價目"
      ],
      "en": [
       "Gemini + Google Search (in use)",
       "14 USD per 1,000 Google queries",
       "5,000 queries a month",
-      "Gemini runs about 7.0 queries a search, plus Gemini's tokens",
+      "Gemini runs about 7.3 queries a search, plus Gemini's tokens",
       "list price"
      ],
      "url": "https://ai.google.dev/gemini-api/docs/pricing"
@@ -249,8 +266,8 @@
     12
    ],
    "note": {
-    "zh": "搜尋費常比模型本身貴：目前每次搜尋約 0.10 美元（實測平均），比 Haiku 回答一次貴上百倍。",
-    "en": "Search often costs more than the model: about 0.10 USD a search today (measured average), over a hundred times a Haiku reply."
+    "zh": "搜尋費常比模型本身貴：目前每次搜尋約 0.11 美元（實測平均），比 Haiku 回答一次貴上百倍。",
+    "en": "Search often costs more than the model: about 0.11 USD a search today (measured average), over a hundred times a Haiku reply."
    }
   },
   {
@@ -392,8 +409,8 @@
     ]
    },
    "how": {
-    "zh": "每件事的費用取自公司工具 109 題的實測：每題平均約 2.8 次模型呼叫，用當時記下的輸入、快取、輸出 token 乘上官方單價（Haiku 每件 0.0015、Sonnet 0.025、GPT-5.5 0.043 美元），再乘上每月件數。地端是 GPU 主機平日 10–19 開機的費用（每小時 1.74 美元 × 每週 45 小時），不管用多少都一樣；能不能同時服務 100 人，要看 GPU 主機的容量測試。真正的對話通常比測試題長，實際費用可能更高。",
-    "en": "The cost per task comes from our 109 company-tool questions: about 2.8 model calls each, the logged input, cache and output tokens times list prices (Haiku 0.0015, Sonnet 0.025, GPT-5.5 0.043 USD a task), times the tasks a month. Local is the GPU machine on weekdays 10-19 (1.74 USD an hour, 45 hours a week), the same however much it is used; whether it serves 100 people at once is the capacity test's question. Real conversations are usually longer than test questions."
+    "zh": "每件事的費用取自公司工具 109 題的實測：每題平均約 2.8 次模型呼叫，用當時記下的輸入、快取、輸出 token 乘上官方單價（Haiku 每件 0.0015、Ergo 0.014、Sonnet 0.025、GPT-5.5 0.043 美元），再乘上每月件數。Ergo 的快取寫入沒有公告單價，這裡以輸入價計（假設）；若寫入不另收費，每件只要約五分之一。地端是 GPU 主機平日 10–19 開機的費用（每小時 1.74 美元 × 每週 45 小時），不管用多少都一樣；能不能同時服務 100 人，要看 GPU 主機的容量測試。真正的對話通常比測試題長，實際費用可能更高。",
+    "en": "The cost per task comes from our 109 company-tool questions: about 2.8 model calls each, the logged input, cache and output tokens times list prices (Haiku 0.0015, Ergo 0.014, Sonnet 0.025, GPT-5.5 0.043 USD a task), times the tasks a month. Ergo lists no cache-write price; writes are counted at the input price here (an assumption), and without that charge a task costs about a fifth as much.Local is the GPU machine on weekdays 10-19 (1.74 USD an hour, 45 hours a week), the same however much it is used; whether it serves 100 people at once is the capacity test's question. Real conversations are usually longer than test questions."
    },
    "widths": [
     34,
@@ -411,6 +428,19 @@
       "Cloud",
       "Claude Haiku 5.5",
       "32"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "雲端",
+      "Amazon Ergo 1.0",
+      "308"
+     ],
+     "en": [
+      "Cloud",
+      "Amazon Ergo 1.0",
+      "308"
      ],
      "where": "cloud"
     },
@@ -477,8 +507,8 @@
     ]
    },
    "how": {
-    "zh": "取自 WideSearch 中文題的實測：Haiku 每份模型費約 0.043 美元、搜尋 8.56 次；Gemma 4 31B 搜尋約 7 次（地端模型不另計費）。目前的搜尋是請 Gemini 代查 Google，每次平均打 7.0 個 Google 查詢（每 1,000 個 14 美元）加 Gemini 的 token，約每次 0.105 美元；Brave 每次 0.005 美元、Tavily 每次 0.008 美元（官方價目，各有少量免費額度，這裡沒扣）。讓總管分派給子 agent 分頭查時，搜尋次數約多 3 倍（Gemma 4 31B 每份 22 次），搜尋費也跟著多 3 倍。評分模型的費用不算在內。",
-    "en": "From our WideSearch runs: Haiku costs about 0.043 USD a table in model fees and searches 8.56 times; Gemma 4 31B searches about 7 times (no fee for a local model). Today's search asks Gemini to search Google: 7.0 Google queries a search on average (14 USD per 1,000) plus Gemini's tokens, about 0.105 USD a search; Brave is 0.005 and Tavily 0.008 USD a search (list prices; their small free allowances are not taken off). With a lead handing work to sub-agents, searches roughly triple (22 a table for Gemma 4 31B), and so does the search bill. The grader's cost is not included."
+    "zh": "取自 WideSearch 中文題的實測：Haiku 每份模型費約 0.043 美元、搜尋 8.56 次；Gemma 4 31B 搜尋約 7 次（地端模型不另計費）。目前的搜尋是請 Gemini 代查 Google，每次平均打 7.3 個 Google 查詢（每 1,000 個 14 美元）加 Gemini 的 token，約每次 0.109 美元；Brave 每次 0.005 美元、Tavily 每次 0.008 美元（官方價目，各有少量免費額度，這裡沒扣）。讓總管分派給子 agent 分頭查時，搜尋次數約多 3 倍（Gemma 4 31B 每份 22 次），搜尋費也跟著多 3 倍。評分模型的費用不算在內。",
+    "en": "From our WideSearch runs: Haiku costs about 0.043 USD a table in model fees and searches 8.56 times; Gemma 4 31B searches about 7 times (no fee for a local model). Today's search asks Gemini to search Google: 7.3 Google queries a search on average (14 USD per 1,000) plus Gemini's tokens, about 0.109 USD a search; Brave is 0.005 and Tavily 0.008 USD a search (list prices; their small free allowances are not taken off). With a lead handing work to sub-agents, searches roughly triple (22 a table for Gemma 4 31B), and so does the search bill. The grader's cost is not included."
    },
    "widths": [
     34,
@@ -490,12 +520,12 @@
      "zh": [
       "Gemini＋Google 搜尋（目前）",
       "Claude Haiku 5.5",
-      "415"
+      "430"
      ],
      "en": [
       "Gemini + Google Search (now)",
       "Claude Haiku 5.5",
-      "415"
+      "430"
      ],
      "where": "cloud"
     },
@@ -529,12 +559,12 @@
      "zh": [
       "Gemini＋Google 搜尋（目前）",
       "Gemma 4 31B（地端）",
-      "324"
+      "336"
      ],
      "en": [
       "Gemini + Google Search (now)",
       "Gemma 4 31B (local)",
-      "324"
+      "336"
      ],
      "where": "local"
     },
@@ -588,8 +618,8 @@
     ]
    },
    "how": {
-    "zh": "取自 LiveCodeBench 60 題的實測（含模型思考的 token）：Haiku 每題 0.0018、Sonnet 0.015 美元。實際寫程式常要讀整個專案，輸入會多很多，費用可能是這裡的好幾倍。",
-    "en": "From 60 LiveCodeBench problems (thinking tokens included): Haiku 0.0018, Sonnet 0.015 USD a problem. Real coding often reads a whole project, so input and cost can be several times higher."
+    "zh": "取自 LiveCodeBench 60 題的實測（含模型思考的 token）：Haiku 每題 0.0018、Ergo 0.029、Sonnet 0.015 美元。實際寫程式常要讀整個專案，輸入會多很多，費用可能是這裡的好幾倍。",
+    "en": "From 60 LiveCodeBench problems (thinking tokens included): Haiku 0.0018, Ergo 0.029, Sonnet 0.015 USD a problem. Real coding often reads a whole project, so input and cost can be several times higher."
    },
    "widths": [
     34,
@@ -607,6 +637,19 @@
       "Cloud",
       "Claude Haiku 5.5",
       "2.0"
+     ],
+     "where": "cloud"
+    },
+    {
+     "zh": [
+      "雲端",
+      "Amazon Ergo 1.0",
+      "32"
+     ],
+     "en": [
+      "Cloud",
+      "Amazon Ergo 1.0",
+      "32"
      ],
      "where": "cloud"
     },

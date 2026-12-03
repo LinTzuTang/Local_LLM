@@ -1718,7 +1718,7 @@
     "zh": "「多步驟測試 → 公司系統挑工具」可以現場跑（伺服器上有工具定義時才出現）。",
     "en": "Multi-step mode → Company tools runs it live (offered only where the tool definitions are on the server)."
    },
-   "date": "2026-11-26",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -1832,6 +1832,25 @@
       "95%",
       "92%",
       "1.4 s (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "97%",
+      "96%",
+      "99%",
+      "100%",
+      "2.3 秒（雲端）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "97%",
+      "96%",
+      "99%",
+      "100%",
+      "2.3 s (cloud)"
      ]
     },
     {
@@ -2133,7 +2152,7 @@
     "zh": "「對話測試」可以直接問這些題目；題庫在「測試資料集」。",
     "en": "Ask the questions in Chat mode; the set is listed under Test sets."
    },
-   "date": "2026-11-26",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -2225,6 +2244,29 @@
       "0",
       "15",
       "0/24"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "有",
+      "22",
+      "3",
+      "0",
+      "1",
+      "0",
+      "1/23"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "yes",
+      "22",
+      "3",
+      "0",
+      "1",
+      "0",
+      "1/23"
      ]
     },
     {
@@ -2432,6 +2474,29 @@
       "2",
       "19",
       "4/22"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "無",
+      "16",
+      "8",
+      "1",
+      "1",
+      "0",
+      "2/23"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "no",
+      "16",
+      "8",
+      "1",
+      "1",
+      "0",
+      "2/23"
      ]
     },
     {
@@ -2792,7 +2857,7 @@
     "zh": "「寫程式測試」可以現場挑這 60 題來跑。",
     "en": "Coding mode runs any of these 60 questions live."
    },
-   "date": "2026-11-30",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -2877,6 +2942,23 @@
       "20 / 19 / 12",
       "2",
       "2.4 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "50/60",
+      "20／19／11",
+      "8",
+      "0.4 小時（雲端）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "50/60",
+      "20 / 19 / 11",
+      "8",
+      "0.4 h (cloud)"
      ]
     },
     {
@@ -3167,7 +3249,7 @@
     "zh": "平台上不能現場跑（要 Docker 與六種語言的環境）。",
     "en": "Not runnable on the platform (needs Docker and six language toolchains)."
    },
-   "date": "2026-11-30",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -3221,6 +3303,33 @@
       "11/11",
       "10/10",
       "0.3 h (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "70/75",
+      "44/75",
+      "9/9",
+      "12/13",
+      "13/16",
+      "16/16",
+      "10/11",
+      "10/10",
+      "0.9 小時（雲端）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "70/75",
+      "44/75",
+      "9/9",
+      "12/13",
+      "13/16",
+      "16/16",
+      "10/11",
+      "10/10",
+      "0.9 h (cloud)"
      ]
     },
     {
@@ -3441,8 +3550,8 @@
     }
    ],
    "headline": {
-    "zh": "改既有程式雲端強很多：Claude Sonnet 5.5 74/75、Haiku 5.5 60/75。地端 Qwen3.8 27B 47/75 最高，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
-    "en": "Editing existing code, the cloud is far ahead: Claude Sonnet 5.5 74/75, Haiku 5.5 60/75. Locally Qwen3.8 27B is top at 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
+    "zh": "改既有程式雲端強很多：Claude Sonnet 5.5 74/75、Amazon Ergo 1.0 70/75（12-03）、Haiku 5.5 60/75。地端 Qwen3.8 27B 47/75 最高，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
+    "en": "Editing existing code, the cloud is far ahead: Claude Sonnet 5.5 74/75, Amazon Ergo 1.0 70/75 (12-03), Haiku 5.5 60/75. Locally Qwen3.8 27B is top at 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
    },
    "sorted": true
   },
@@ -3472,7 +3581,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以自己問同樣的題目比較。",
     "en": "Not runnable on the platform; ask the same questions side by side in Language model compare."
    },
-   "date": "2026-11-30",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -3514,6 +3623,27 @@
       "20",
       "10",
       "60"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "14",
+      "13",
+      "20",
+      "20",
+      "10",
+      "57"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "14",
+      "13",
+      "20",
+      "20",
+      "10",
+      "57"
      ]
     },
     {
@@ -3659,7 +3789,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -3708,6 +3838,31 @@
       "4.99",
       "163",
       "2",
+      "3.0 (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "4.63",
+      "4.34",
+      "4.88",
+      "4.48",
+      "4.81",
+      "161",
+      "1",
+      "3.0（雲端）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "4.63",
+      "4.34",
+      "4.88",
+      "4.48",
+      "4.81",
+      "161",
+      "1",
       "3.0 (cloud)"
      ]
     },
@@ -3870,7 +4025,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -3895,6 +4050,29 @@
     ]
    },
    "rows": [
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03；135 題，1 題空白）",
+      "4.61",
+      "4.4",
+      "4.62",
+      "4.84",
+      "4.81",
+      "4.32",
+      "4"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03; 135 questions, 1 empty)",
+      "4.61",
+      "4.4",
+      "4.62",
+      "4.84",
+      "4.81",
+      "4.32",
+      "4"
+     ]
+    },
     {
      "where": "cloud",
      "zh": [
@@ -4035,8 +4213,8 @@
     }
    ],
    "headline": {
-    "zh": "雲端 4.55–4.57，三個地端都是 4.1–4.2、同級；Gemma 4 31B 內容最正確（3.83），Qwen3.8 工作書信最低且 14 份夾簡體字。國科會 TAIDE 12B 3.74：中翻英大多沒翻成英文。",
-    "en": "Cloud 4.55-4.57; the three local models are level at 4.1-4.2. Gemma 4 31B is the most accurate (3.83); Qwen3.8 is weakest on work letters and 14 answers contain Simplified characters. TAIDE's own 12B scores 3.74: it mostly did not translate into English."
+    "zh": "雲端 4.55–4.61（12-03 加測的 Amazon Ergo 1.0 最高，中英互譯 4.81–4.84 最好），三個地端都是 4.1–4.2、同級；Gemma 4 31B 內容最正確（3.83），Qwen3.8 工作書信最低且 14 份夾簡體字。國科會 TAIDE 12B 3.74：中翻英大多沒翻成英文。",
+    "en": "Cloud 4.55-4.61 (Amazon Ergo 1.0, added 12-03, is top and best at translation both ways, 4.81-4.84); the three local models are level at 4.1-4.2. Gemma 4 31B is the most accurate (3.83); Qwen3.8 is weakest on work letters and 14 answers contain Simplified characters. TAIDE's own 12B scores 3.74: it mostly did not translate into English."
    },
    "mistakes": [
     {
@@ -4088,7 +4266,7 @@
     "zh": "平台上不能現場跑這份題庫（評分要另外的測試環境）。",
     "en": "Not runnable on the platform (scoring needs its own test environment)."
    },
-   "date": "2026-11-29",
+   "date": "2026-12-03",
    "status": "done",
    "columns": {
     "zh": [
@@ -4107,6 +4285,23 @@
     ]
    },
    "rows": [
+    {
+     "where": "cloud",
+     "zh": [
+      "Amazon Ergo 1.0（雲端，12-03）",
+      "36（62.1%）",
+      "35（60.3%）",
+      "1／2",
+      "6.3／4.7 秒（雲端）"
+     ],
+     "en": [
+      "Amazon Ergo 1.0 (cloud, 12-03)",
+      "36（62.1%）",
+      "35（60.3%）",
+      "1 / 2",
+      "6.3 / 4.7 s (cloud)"
+     ]
+    },
     {
      "where": "local",
      "zh": [
