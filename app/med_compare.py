@@ -83,6 +83,51 @@ def bench_view() -> None:
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.markdown("\n".join(f"- **{tr(*s['name'])}**：{tr(*s['what'])}" for s in sets.values()))
     st.caption(tr(*data["notes"]))
+    if data.get("lingsante_modes"):
+        lingsante_modes(data["lingsante_modes"])
+
+
+def lingsante_modes(modes: dict) -> None:
+    """12-04: LingSante on the same 60 questions three ways: experts in CPU memory, all on
+    the card, and all on the card with thinking off."""
+    st.markdown(
+        tr(
+            f"**LingSante 換跑法：同樣 60 題（每個資料集 10 題，{modes['date']}）**。"
+            "上表的 LingSante 把專家層放在 CPU 記憶體，所以很慢；"
+            "全部放進 GPU 快約 3 倍，但要佔 77 GB 顯示卡記憶體。"
+            "關掉思考後每題只回幾個字，0.4 秒就答完，答對的題數沒有變少。",
+            "**LingSante run other ways: the same 60 questions "
+            f"(10 per dataset, {modes['date']})**. The table above ran LingSante with its "
+            "experts in CPU memory, which is slow; all on the GPU is about 3 times faster but "
+            "takes 77 GB of card memory. With thinking off it answers in a few words in 0.4 s, "
+            "and gets no fewer right.",
+        )
+    )
+    rows = [
+        {
+            tr("跑法", "How"): tr(*r["mode"]),
+            tr("答對", "Right"): f"{r['correct']}/{r['n']}",
+            tr("中位秒數", "Median s"): r["median_s"],
+            tr("60 題共幾分鐘", "Minutes for 60"): r["total_min"],
+            tr("每題輸出 token（中位數）", "Output tokens (median)"): r["median_tokens"],
+            tr("每秒 token", "Tokens/s"): "—" if r["tokens_per_s"] is None else r["tokens_per_s"],
+            tr("顯示卡記憶體", "Card memory"): r["vram"],
+            tr("被截斷", "Cut off"): r["truncated"],
+        }
+        for r in modes["rows"]
+    ]
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption(
+        tr(
+            "只跑 1 次、60 題，答對差 3～4 題看不出真的有差。"
+            "關思考用模型對話範本的 enable_thinking=false；輸出太短，每秒 token 沒有意義，不列。"
+            "都在 GCP RTX PRO 6000、llama.cpp 4-bit、溫度 0.6。",
+            "One run of 60 questions; 3-4 more right is within noise. Thinking is turned off "
+            "with the chat template's enable_thinking=false; its answers are too short for "
+            "tokens/s to mean anything. All on the GCP RTX PRO 6000, llama.cpp 4-bit, "
+            "temperature 0.6.",
+        )
+    )
 
 
 # -- one image -----------------------------------------------------------------------------------

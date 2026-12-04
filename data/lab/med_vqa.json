@@ -314,5 +314,55 @@
  "notes": [
   "選擇題看最後一行的選項字母；是非題看回答開頭是不是「是／否」；簡答題要標準答案的字出現在回答裡才算對（較嚴，同義的說法會被算錯）。醫療模型在 GPU 主機用 llama.cpp 跑 4-bit（Q4_K_M），LingSante 的專家層放 CPU 記憶體；取樣照各模型卡（LingSante 溫度 0.6，其他醫療模型 greedy）。一般模型用 Ollama 4-bit、開思考。每題最多輸出 8,192 token，想太久被截斷的算錯。OmniMedVQA 有 2 題是 TIFF 圖，llama.cpp 和 Ollama 都讀不了，每個模型都算錯（「錯誤」欄）。腳本：scripts/llm_eval/run_med_vqa.py、med_build.py（抽題，固定亂數種子）。",
   "Multiple choice reads the letter on the last line; yes/no reads the start of the answer; a short answer counts only when the reference words appear in it (strict: synonyms count as wrong). Medical models run on the GPU machine in llama.cpp at 4-bit (Q4_K_M), LingSante with its experts in CPU memory; sampling as on each model card (LingSante temperature 0.6, the other medical models greedy). General models run in Ollama at 4-bit with thinking on. At most 8,192 output tokens per question; an answer cut off by that counts as wrong. Two OmniMedVQA questions have TIFF images that neither llama.cpp nor Ollama can read, so every model gets them wrong (the Errors column). Scripts: scripts/llm_eval/run_med_vqa.py, med_build.py (sampling with a fixed seed)."
- ]
+ ],
+ "lingsante_modes": {
+  "date": "2026-12-04",
+  "rows": [
+   {
+    "mode": [
+     "專家層放 CPU 記憶體，開思考（300 題那次）",
+     "Experts in CPU memory, thinking on (the 300-question run)"
+    ],
+    "n": 60,
+    "correct": 40,
+    "truncated": 1,
+    "errors": 0,
+    "median_s": 52.2,
+    "total_min": 66,
+    "median_tokens": 1220,
+    "tokens_per_s": 50,
+    "vram": "7.3 GB"
+   },
+   {
+    "mode": [
+     "全部放 GPU，開思考",
+     "All on the GPU, thinking on"
+    ],
+    "n": 60,
+    "correct": 39,
+    "truncated": 0,
+    "errors": 0,
+    "median_s": 9.0,
+    "total_min": 12,
+    "median_tokens": 1393,
+    "tokens_per_s": 153,
+    "vram": "76.7 GB"
+   },
+   {
+    "mode": [
+     "全部放 GPU，關思考",
+     "All on the GPU, thinking off"
+    ],
+    "n": 60,
+    "correct": 43,
+    "truncated": 0,
+    "errors": 0,
+    "median_s": 0.4,
+    "total_min": 3,
+    "median_tokens": 7,
+    "tokens_per_s": null,
+    "vram": "76.7 GB"
+   }
+  ]
+ }
 }

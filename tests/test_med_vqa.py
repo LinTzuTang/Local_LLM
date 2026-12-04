@@ -277,3 +277,21 @@ med_compare.view()
             )
         else:
             assert at.info, "no question set: says where it is"
+
+
+def test_smoke_results_show_lingsante_modes(monkeypatch):
+    """12-04: the smoke-test results add LingSante run three ways."""
+    monkeypatch.setenv("LOCAL_LLM_MED_URL", "http://127.0.0.1:9")
+    script = f"""
+import sys
+sys.path.insert(0, {str(APP)!r})
+import med_compare
+med_compare.view()
+"""
+    for lang, col in (("zh", "跑法"), ("en", "How")):
+        at = AppTest.from_string(script, default_timeout=60)
+        at.session_state["lang"] = lang
+        at.run()
+        assert not at.exception, (lang, at.exception[0].value if at.exception else "")
+        tables = [d.value for d in at.dataframe if col in d.value.columns]
+        assert tables and len(tables[0]) == 3, lang
