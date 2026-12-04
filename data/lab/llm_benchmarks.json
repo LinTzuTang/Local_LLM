@@ -246,7 +246,7 @@
     ]
    }
   ],
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "note": {
    "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
    "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
@@ -630,6 +630,21 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-03）",
+      "69.0%",
+      "59%",
+      "5.19 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-03)",
+      "69.0%",
+      "59%",
+      "5.19 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.5 9B",
       "68.9%",
       "58%",
@@ -700,6 +715,21 @@
       "64.4%",
       "47%",
       "1.65 s (cloud)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Coder-Next 80B-A3B（GPU 主機，12-03，不會思考）",
+      "62.7%",
+      "45%",
+      "0.69 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B (GPU machine, 12-03, no thinking)",
+      "62.7%",
+      "45%",
+      "0.69 s (GPU machine)"
      ]
     },
     {
@@ -1040,6 +1070,21 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Coder-Next 80B-A3B（GPU 主機，12-03，不會思考）",
+      "81.8",
+      "7.7",
+      "67.6"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B (GPU machine, 12-03, no thinking)",
+      "81.8",
+      "7.7",
+      "67.6"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.6 35B-A3B（原廠取樣）",
       "81.8",
       "9.8",
@@ -1065,6 +1110,21 @@
       "81.1",
       "7.3",
       "74.4"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-03）",
+      "80.4",
+      "6.5",
+      "69.2（14 題想完沒回答）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-03)",
+      "80.4",
+      "6.5",
+      "69.2 (14 answered nothing after thinking)"
      ]
     },
     {
@@ -1995,6 +2055,25 @@
       "68%",
       "17%",
       "4.0 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-03）",
+      "86%",
+      "86%",
+      "82%",
+      "42%",
+      "5.2 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-03)",
+      "86%",
+      "86%",
+      "82%",
+      "42%",
+      "5.2 s (GPU machine)"
      ]
     },
     {
@@ -3045,6 +3124,23 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-03）",
+      "44/60",
+      "20／15／9",
+      "9",
+      "2.2 小時（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-03)",
+      "44/60",
+      "20 / 15 / 9",
+      "9",
+      "2.2 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Muse Glimmer 30B（Mac，11-26）",
       "43/60",
       "20／17／6",
@@ -3142,6 +3238,23 @@
       "19 / 12 / 7",
       "6",
       "3.2 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Coder-Next 80B-A3B（GPU 主機，12-03，不會思考）",
+      "38/60",
+      "19／13／6",
+      "2",
+      "1.0 小時（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B (GPU machine, 12-03, no thinking)",
+      "38/60",
+      "19 / 13 / 6",
+      "2",
+      "1.0 h (GPU machine)"
      ]
     },
     {
@@ -3392,6 +3505,33 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Coder-Next 80B-A3B（GPU 主機，12-03，不會思考）",
+      "48/75",
+      "29/75",
+      "5/9",
+      "8/13",
+      "7/16",
+      "13/16",
+      "10/11",
+      "5/10",
+      "0.8 小時（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B (GPU machine, 12-03, no thinking)",
+      "48/75",
+      "29/75",
+      "5/9",
+      "8/13",
+      "7/16",
+      "13/16",
+      "10/11",
+      "5/10",
+      "0.8 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.8 27B（coding agent 預設）",
       "47/75",
       "18/75",
@@ -3549,6 +3689,33 @@
       "2/11",
       "5/10",
       "0.4 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-03）",
+      "22/75",
+      "9/75",
+      "0/9",
+      "8/13",
+      "3/16",
+      "3/16",
+      "4/11",
+      "4/10",
+      "4.3 小時（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-03)",
+      "22/75",
+      "9/75",
+      "0/9",
+      "8/13",
+      "3/16",
+      "3/16",
+      "4/11",
+      "4/10",
+      "4.3 h (GPU machine)"
      ]
     },
     {
@@ -4484,6 +4651,40 @@
       "13 / 0",
       "102.3 / 71.3 s (Mac)"
      ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-03）",
+      "30（51.7%）",
+      "28（48.3%）",
+      "0／0",
+      "33.4／50.2 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-03)",
+      "30（51.7%）",
+      "28（48.3%）",
+      "0 / 0",
+      "33.4 / 50.2 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Coder-Next 80B-A3B（GPU 主機，12-03，不會思考）",
+      "27（46.6%）",
+      "28（48.3%）",
+      "0／0",
+      "1.9／1.7 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B (GPU machine, 12-03, no thinking)",
+      "27（46.6%）",
+      "28（48.3%）",
+      "0 / 0",
+      "1.9 / 1.7 s (GPU machine)"
+     ]
     }
    ],
    "headline": {
@@ -5061,6 +5262,29 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Coder-Next 80B-A3B（GPU 主機）",
+      "89.5",
+      "81.8",
+      "7.7",
+      "14",
+      "1",
+      "8",
+      "1"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B (GPU machine)",
+      "89.5",
+      "81.8",
+      "7.7",
+      "14",
+      "1",
+      "8",
+      "1"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.6 35B-A3B（原廠取樣）",
       "91.6",
       "81.8",
@@ -5101,6 +5325,29 @@
       "15",
       "0",
       "6",
+      "2"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機）",
+      "86.9",
+      "80.4",
+      "6.5",
+      "15",
+      "2",
+      "5",
+      "2"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine)",
+      "86.9",
+      "80.4",
+      "6.5",
+      "15",
+      "2",
+      "5",
       "2"
      ]
     },
