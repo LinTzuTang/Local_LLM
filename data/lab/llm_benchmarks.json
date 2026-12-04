@@ -2841,6 +2841,29 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-04，暫定）",
+      "有",
+      "6",
+      "0",
+      "8",
+      "12",
+      "5",
+      "1/15"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-04, provisional)",
+      "yes",
+      "6",
+      "0",
+      "8",
+      "12",
+      "5",
+      "1/15"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.8 27B",
       "無",
       "6",
@@ -2882,6 +2905,29 @@
       "2",
       "15",
       "13/24"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-04，暫定）",
+      "無",
+      "3",
+      "0",
+      "19",
+      "4",
+      "13",
+      "16/22"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-04, provisional)",
+      "no",
+      "3",
+      "0",
+      "19",
+      "4",
+      "13",
+      "16/22"
      ]
     },
     {
@@ -3823,6 +3869,27 @@
      ]
     },
     {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-04，暫定：一定會思考，重跑中）",
+      "15",
+      "13",
+      "20",
+      "20",
+      "10",
+      "58"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-04, provisional: always reasons, being rerun)",
+      "15",
+      "13",
+      "20",
+      "20",
+      "10",
+      "58"
+     ]
+    },
+    {
      "where": "cloud",
      "zh": [
       "Amazon Ergo 1.0（雲端，12-03）",
@@ -4141,6 +4208,31 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-04，暫定：26 題，4 題思考到上限沒回答）",
+      "4.07",
+      "3.24",
+      "4.4",
+      "4.05",
+      "4.6",
+      "123／142",
+      "0",
+      "8.2（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-04, provisional: 26 questions, 4 ran out of tokens while reasoning)",
+      "4.07",
+      "3.24",
+      "4.4",
+      "4.05",
+      "4.6",
+      "123 / 142",
+      "0",
+      "8.2 (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma 4 26B",
       "4.0",
       "3.37",
@@ -4314,6 +4406,29 @@
       "4.55",
       "4.49",
       "1"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-04，暫定：128 題，8 題思考到上限沒回答）",
+      "4.3",
+      "3.84",
+      "4.47",
+      "4.44",
+      "4.62",
+      "3.76",
+      "4"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B (GPU machine, 12-04, provisional: 128 questions, 8 ran out of tokens while reasoning)",
+      "4.3",
+      "3.84",
+      "4.47",
+      "4.44",
+      "4.62",
+      "3.76",
+      "4"
      ]
     },
     {
