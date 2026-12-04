@@ -7485,8 +7485,8 @@
     "en": "**Company tools**: \"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B).\n\n**WideSearch (look things up, fill a table)**: each question means searching the web for a batch of facts and handing in one table, checked cell by cell against the answer. Our 25 questions' answers are 60 rows and 310 cells at the median. For example:\n\n- The top five films at the Chinese and US box office for each year 2020-2024, with director, domestic total and genre (50 rows × 6 columns)\n- The 2025 re-test score lines for journalism and communication master's programmes at zone-A 211 universities (60 rows × 3 columns)\n- The Chinese companies on the 2024 Fortune Global 500: rank, Chinese and English names, revenue, profit, headquarters city (133 rows × 5 columns)\n\nSuch a table is rarely on one page; it is gathered school by school or year by year, so a question takes several to twenty-odd searches, and with a lead each sub-agent searches part of it. The questions are in Simplified Chinese."
    },
    "limits": {
-    "zh": "公司工具題只用一個系統，本來就不太需要拆；跨好幾個系統的工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。WideSearch 只跑 1 次；評分模型和論文不同（論文用 GPT-4.1），分數不和論文直接比。",
-    "en": "The company-tool questions use one system, so there is little to split; cross-system work is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck. WideSearch ran once, graded by a different model from the paper's (GPT-4.1), so scores do not compare with the paper."
+    "zh": "公司工具題只用一個系統，本來就不太需要拆；跨好幾個系統的工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。WideSearch 只跑 1 次；Haiku 5.5、Qwen3.8 只跑其中 25 題；Qwen3.8 有 4 千多次呼叫被 Ollama 拒絕（程式接法的問題），分數不拿來比；評分模型和論文不同（論文用 GPT-4.1），分數不和論文直接比。",
+    "en": "The company-tool questions use one system, so there is little to split; cross-system work is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck. WideSearch ran once; Haiku 5.5 and Qwen3.8 ran 25 of the questions; over 4,000 of Qwen3.8's calls were rejected by Ollama (our hook-up), so its scores are not compared; graded by a different model from the paper's (GPT-4.1), so scores do not compare with the paper."
    },
    "external": {
     "title": {
@@ -7817,11 +7817,11 @@
      }
     ]
    },
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "status": "done",
    "pending": {
-    "zh": "WideSearch 中文 100 題：Gemma 4 31B 兩種做法完成；Qwen3.8 27B 12-03 起在跑，跑完補上。",
-    "en": "WideSearch, 100 Chinese questions: Gemma 4 31B done in both set-ups; Qwen3.8 27B running since 12-03, added when done."
+    "zh": "WideSearch：Gemma 4 31B 100 題；同樣 25 題加 Haiku 5.5、Qwen3.8（Qwen3.8 程式接法有錯，修好後重跑）。",
+    "en": "WideSearch: Gemma 4 31B on 100 questions; Haiku 5.5 and Qwen3.8 on the same 25 (Qwen3.8's hook-up had errors; rerun once fixed)."
    },
    "tables": [
     {
@@ -8038,59 +8038,177 @@
         "11.8 h",
         "2,197 / 372"
        ]
-      },
+      }
+     ]
+    },
+    {
+     "title": {
+      "zh": "WideSearch 同樣 25 題比 3 個模型",
+      "en": "WideSearch, the same 25 questions, three models"
+     },
+     "note": {
+      "zh": "只跑 1 次。Haiku 交白卷多半是我們設的輸出上限（16,384 token）；Qwen3.8 有 4 千多次呼叫被 Ollama 拒絕（程式接法的問題），分數不拿來比。好／差是逐格 F1 相差 0.05 以上。",
+      "en": "One run. Haiku's blank answers mostly hit our 16,384-token output cap; over 4,000 of Qwen3.8's calls were rejected by Ollama (our hook-up, not the model), so its scores are not compared. Better / worse means cell F1 differs by 0.05 or more."
+     },
+     "columns": {
+      "zh": [
+       "模型",
+       "做法",
+       "整張表全對（25 題）",
+       "每列都對的比例（逐列 F1）",
+       "每格填對的比例（逐格 F1）",
+       "0 分的題",
+       "交白卷",
+       "總管分派比一個 agent 好／差"
+      ],
+      "en": [
+       "Model",
+       "Set-up",
+       "Whole table right (of 25)",
+       "Rows right (row F1)",
+       "Cells right (cell F1)",
+       "Questions scoring 0",
+       "Blank answers",
+       "Lead vs one agent: better / worse"
+      ]
+     },
+     "rows": [
       {
        "where": "local",
        "zh": [
-        "Qwen3.8 27B",
+        "Gemma 4 31B",
         "一個 agent",
-        "跑中",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
+        "3",
+        "0.33",
+        "0.51",
+        "2",
+        "1",
         ""
        ],
        "en": [
-        "Qwen3.8 27B",
+        "Gemma 4 31B",
         "One agent",
-        "Running",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
+        "3",
+        "0.33",
+        "0.51",
+        "2",
+        "1",
         ""
        ]
       },
       {
        "where": "local",
        "zh": [
-        "Qwen3.8 27B",
+        "Gemma 4 31B",
         "總管分派",
-        "排隊",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
+        "6",
+        "0.54",
+        "0.68",
+        "0",
+        "0",
+        "14 題好、1 題差"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "Lead hands out the work",
+        "6",
+        "0.54",
+        "0.68",
+        "0",
+        "0",
+        "14 better, 1 worse"
+       ]
+      },
+      {
+       "where": "cloud",
+       "zh": [
+        "Claude Haiku 5.5（雲端）",
+        "一個 agent",
+        "4",
+        "0.42",
+        "0.52",
+        "6",
+        "4",
         ""
        ],
        "en": [
-        "Qwen3.8 27B",
-        "Lead hands out the work",
-        "Queued",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
+        "Claude Haiku 5.5 (cloud)",
+        "One agent",
+        "4",
+        "0.42",
+        "0.52",
+        "6",
+        "4",
         ""
+       ]
+      },
+      {
+       "where": "cloud",
+       "zh": [
+        "Claude Haiku 5.5（雲端）",
+        "總管分派",
+        "4",
+        "0.51",
+        "0.67",
+        "1",
+        "1",
+        "14 題好、2 題差"
+       ],
+       "en": [
+        "Claude Haiku 5.5 (cloud)",
+        "Lead hands out the work",
+        "4",
+        "0.51",
+        "0.67",
+        "1",
+        "1",
+        "14 better, 2 worse"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B（程式接法有錯，不比較）",
+        "一個 agent",
+        "2",
+        "0.43",
+        "0.51",
+        "8",
+        "6",
+        ""
+       ],
+       "en": [
+        "Qwen3.8 27B (hook-up errors, not compared)",
+        "One agent",
+        "2",
+        "0.43",
+        "0.51",
+        "8",
+        "6",
+        ""
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B（程式接法有錯，不比較）",
+        "總管分派",
+        "2",
+        "0.49",
+        "0.57",
+        "8",
+        "6",
+        "6 題好、1 題差"
+       ],
+       "en": [
+        "Qwen3.8 27B (hook-up errors, not compared)",
+        "Lead hands out the work",
+        "2",
+        "0.49",
+        "0.57",
+        "8",
+        "6",
+        "6 better, 1 worse"
        ]
       }
      ]
