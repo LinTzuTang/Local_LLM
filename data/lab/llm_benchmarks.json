@@ -6103,7 +6103,7 @@
     "zh": "平台上不能現場跑（要獨佔整張顯示卡）。",
     "en": "Not runnable on the platform (it needs the whole card)."
    },
-   "date": "2026-11-25",
+   "date": "2026-12-08",
    "status": "done",
    "tables": [
     {
@@ -6636,11 +6636,155 @@
        ]
       }
      ]
+    },
+    {
+     "title": {
+      "zh": "③ 精確測量（12-08）：一張卡最多幾人在線",
+      "en": "③ measured precisely (12-08): the most people online per card"
+     },
+     "note": {
+      "zh": "同樣的模擬使用者與標準，每一級跑 3 次（3 組亂數、每次 10 分鐘），3 次都達標才算過，用二分法找到 ±4 人以內。除了 Qwen4，卡住的都是出字速度。Qwen3-Coder-Next 用了 95% 的顯示卡記憶體（其他 90%），人數略偏高；Qwen4 照官方 vLLM 設定（K/V cache NVFP4、MTP），同一設定的中文回答品質變差，人數僅供參考。",
+      "en": "Same simulated staff and bar; each level runs 3 times (3 seeds, 10 minutes each) and passes only if all 3 pass; bisection to within 4 users. Except for Qwen4, output speed is what gives out. Qwen3-Coder-Next used 95% of the card's memory (others 90%), so its number is a little high; Qwen4 ran its official vLLM settings (NVFP4 K/V cache, MTP), under which its Chinese answers got worse, so its number is indicative only."
+     },
+     "columns": {
+      "zh": [
+       "模型",
+       "最多幾人在線（3 次都達標）",
+       "第一個不達標的人數",
+       "上限時：第一個字（95%）",
+       "上限時：最慢 5% 每秒 token",
+       "11-25 的範圍"
+      ],
+      "en": [
+       "Model",
+       "Most online (all 3 runs pass)",
+       "First number that fails",
+       "At the limit: first token (95%)",
+       "At the limit: slowest 5% tokens/s",
+       "11-25 range"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 26B-A4B",
+        "272",
+        "280",
+        "0.45 秒",
+        "20.1",
+        "沒測"
+       ],
+       "en": [
+        "Gemma 4 26B-A4B",
+        "272",
+        "280",
+        "0.45 s",
+        "20.1",
+        "沒測"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.5 9B",
+        "240",
+        "248",
+        "0.32 秒",
+        "20.6",
+        "沒測"
+       ],
+       "en": [
+        "Qwen3.5 9B",
+        "240",
+        "248",
+        "0.32 s",
+        "20.6",
+        "沒測"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3-Coder-Next 80B-A3B＊",
+        "186",
+        "192",
+        "0.42 秒",
+        "20.4",
+        "沒測"
+       ],
+       "en": [
+        "Qwen3-Coder-Next 80B-A3B＊",
+        "186",
+        "192",
+        "0.42 s",
+        "20.4",
+        "沒測"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen4 35B-A3B＊＊",
+        "184",
+        "192",
+        "2.97 秒",
+        "21.7",
+        "沒測"
+       ],
+       "en": [
+        "Qwen4 35B-A3B＊＊",
+        "184",
+        "192",
+        "2.97 s",
+        "21.7",
+        "沒測"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B",
+        "72",
+        "76",
+        "0.57 秒",
+        "20.2",
+        "64 過、96 不過"
+       ],
+       "en": [
+        "Qwen3.8 27B",
+        "72",
+        "76",
+        "0.57 s",
+        "20.2",
+        "64 過、96 不過"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B",
+        "48",
+        "52",
+        "0.89 秒",
+        "21.3",
+        "32 過、64 不過"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "48",
+        "52",
+        "0.89 s",
+        "21.3",
+        "32 過、64 不過"
+       ]
+      }
+     ]
     }
    ],
    "headline": {
-    "zh": "建議一張卡：Gemma 4 31B 用 vLLM 在線 32 人，約 160 位員工（假設尖峰 20% 同時在用）；Qwen3.6 35B-A3B 128 人（約 640 位）。平台現在的 Ollama agent 只能 1 人，要多人用得換 vLLM。",
-    "en": "Recommended per card: Gemma 4 31B on vLLM, 32 online, about 160 staff (if 20% use it at once at peak); Qwen3.6 35B-A3B 128 (about 640). The platform's current Ollama serves 1 for agent use; many users need vLLM."
+    "zh": "12-08 精確測量（vLLM，模擬真實使用者）一張卡最多在線：Gemma 4 26B 272 人、Qwen3.5 9B 240、Qwen3-Coder-Next 186、Qwen4 35B-A3B 184、Qwen3.8 27B 72、Gemma 4 31B 48。平台現在的 Ollama agent 只能 1 人，要多人用得換 vLLM。",
+    "en": "Measured precisely on 12-08 (vLLM, simulated staff), most online per card: Gemma 4 26B 272, Qwen3.5 9B 240, Qwen3-Coder-Next 186, Qwen4 35B-A3B 184, Qwen3.8 27B 72, Gemma 4 31B 48. The platform's current Ollama serves 1 for agent use; many users need vLLM."
    },
    "sorted": false
   },

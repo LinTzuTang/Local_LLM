@@ -1,5 +1,5 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-08",
  "machine": "GCP RTX PRO 6000",
  "per_dataset": 50,
  "datasets": {
@@ -206,6 +206,41 @@
    }
   },
   {
+   "model": "qwen4:35b-a3b",
+   "label": "Qwen4 35B-A3B",
+   "n": 300,
+   "correct": 170,
+   "errors": 2,
+   "truncated": 1,
+   "median_s": 2.4,
+   "by_dataset": {
+    "vqa-rad": [
+     28,
+     50
+    ],
+    "path-vqa": [
+     13,
+     50
+    ],
+    "slake-zh": [
+     29,
+     50
+    ],
+    "medxpertqa": [
+     33,
+     50
+    ],
+    "pmc-vqa": [
+     29,
+     50
+    ],
+    "omnimedvqa": [
+     38,
+     50
+    ]
+   }
+  },
+  {
    "model": "gemma4:31b",
    "label": "Gemma 4 31B",
    "n": 300,
@@ -244,7 +279,7 @@
    "model": "medgemma-1.5-4b",
    "label": "MedGemma 1.5 4B",
    "n": 300,
-   "correct": 137,
+   "correct": 134,
    "errors": 2,
    "truncated": 3,
    "median_s": 0.3,
@@ -262,7 +297,7 @@
      50
     ],
     "medxpertqa": [
-     13,
+     10,
      50
     ],
     "pmc-vqa": [
