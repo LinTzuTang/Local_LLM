@@ -258,13 +258,63 @@ def noise_view(data: dict | None) -> None:
         st.markdown(tr(*noise["notes"]))
 
 
+TURN_KINDS = {  # kind: (Chinese column, English column); what each should do is in the caption
+    "backchannel": ("附和（該繼續講）", "Backchannel (go on)"),
+    "aside": ("旁人講話（該不理）", "Aside (ignore)"),
+    "pause": ("句中停頓（該等）", "Pause (wait)"),
+    "correct": ("改口（該停下改查）", "Correction (stop, redo)"),
+}
+
+
+def turn_cell(kind: str, c: dict | None) -> str:
+    """「0/6（停 6、回話 5）」: right out of all, then what it did on the lines."""
+    if not c:
+        return "—"
+    head = f"{c['ok']}/{c['n']}"
+    if kind in ("backchannel", "aside"):
+        s, r = c["stopped"], c["replied"]
+        return head + tr(f"（停 {s}、回話 {r}）", f" (stopped {s}, replied {r})")
+    if kind == "pause":
+        cut, wrong = c["cut_in"], c["wrong"]
+        return head + tr(f"（插話 {cut}、查錯 {wrong}）", f" (cut in {cut}, wrong {wrong})")
+    missed = c["n"] - c["stopped"]
+    extra = tr(f"、沒停 {missed}", f", no stop {missed}") if missed else ""
+    return head + tr(f"（查錯 {c['wrong']}{extra}）", f" (wrong {c['wrong']}{extra})")
+
+
+def turn_view(data: dict | None) -> None:
+    """When to stop and when not to (data["turn_taking"], scripts/speech_eval/run_turn_taking.py)."""
+    turn = (data or {}).get("turn_taking")
+    if not turn:
+        st.info(tr("還沒有打斷與輪流的結果。", "No turn-taking results yet."))
+        return
+    st.caption(tr(*turn["about"]))
+
+    def right(r: dict) -> int:
+        return sum((r.get(k) or {}).get("ok", 0) for k in TURN_KINDS)
+
+    stop_col = tr("改口多快停", "Stop time")  # median, from the line's start
+    rows = pd.DataFrame([
+        {tr("系統", "System"): tr(*r["system"]), tr("跑在哪", "Where"): ui.where_names()[r["where"] == "cloud"],
+         **{tr(*TURN_KINDS[k]): turn_cell(k, r.get(k)) for k in TURN_KINDS},
+         stop_col: _sec((r.get("correct") or {}).get("stop_median_s"))}
+        for r in ui.best_first(turn["rows"], right, higher=True)
+    ])  # fmt: skip
+    st.dataframe(ui.where_rows(rows, tr("跑在哪", "Where")), hide_index=True, width="stretch")
+    st.caption(ui.best_first_note("四種情境做對的句數", "lines right in the four situations"))
+    if turn.get("notes"):
+        st.markdown(tr(*turn["notes"]))
+
+
 def section() -> None:
-    """The measured results (Scores page): ways of talking, front LLMs, noise and phone."""
+    """The measured results (Scores page): ways of talking, front LLMs, noise and phone, turn-taking."""
     data = load()
-    a, b, n = st.tabs([tr("各種做法", "Ways of talking"), tr("前台 LLM", "Front LLMs"),
-                       tr("噪音與電話音質", "Noise & phone")])  # fmt: skip
+    a, b, n, t = st.tabs([tr("各種做法", "Ways of talking"), tr("前台 LLM", "Front LLMs"),
+                          tr("噪音與電話音質", "Noise & phone"), tr("打斷與輪流", "Turn-taking")])  # fmt: skip
     with n:
         noise_view(data)
+    with t:
+        turn_view(data)
     with a:
         if not data:
             st.info(tr("找不到評測結果（data/lab/voice_benchmark.json）。",
