@@ -76,6 +76,11 @@ GENERAL = {
         "maker": "Alibaba Qwen",
         "size": "35B MoE, Ollama 4-bit",
     },
+    "qwen4:35b-a3b": {
+        "label": "Qwen4 35B-A3B",
+        "maker": "Alibaba Qwen",
+        "size": "35B MoE, Ollama 4-bit",
+    },
 }
 
 
