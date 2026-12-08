@@ -4,7 +4,7 @@
   "tests": [
    {
     "id": "asr",
-    "date": "2026-11-05",
+    "date": "2026-12-03",
     "status": "done",
     "name": {
      "zh": "語音辨識（錄音轉文字）",
@@ -23,13 +23,13 @@
      "en": "Real meetings with people talking over each other are every model's weak spot: even the best, Qwen3-ASR, has 18.7% errors. Not one of 20 Taiwanese Hokkien sentences came out fully right: no model can transcribe it yet. Multimodal models such as Gemma 4 paraphrase, so they do not suit verbatim transcripts."
     },
     "headline": {
-     "zh": "國語、會議、噪音都選 Qwen3-ASR-1.7B（演講錯字 1.4%）；英語選 Whisper large-v3（0.7%）。台語目前沒有模型能用。",
-     "en": "For Mandarin, meetings and noise pick Qwen3-ASR-1.7B (1.4% errors on the speech); for English, Whisper large-v3 (0.7%). No model handles Taiwanese Hokkien yet."
+     "zh": "國語、會議、噪音都選 Qwen3-ASR-1.7B（演講錯字 1.4%）；英語選 Whisper large-v3（0.7%）。雲端國語最準是 ElevenLabs Scribe v3（0.7%）。台語目前沒有模型能用。",
+     "en": "For Mandarin, meetings and noise pick Qwen3-ASR-1.7B (1.4% errors on the speech); for English, Whisper large-v3 (0.7%). The most accurate cloud model for Mandarin is ElevenLabs Scribe v3 (0.7%). No model handles Taiwanese Hokkien yet."
     }
    },
    {
     "id": "diar",
-    "date": "2026-11-04",
+    "date": "2026-12-03",
     "status": "running",
     "name": {
      "zh": "會議講者辨識（誰在說話）",
@@ -62,7 +62,7 @@
    },
    {
     "id": "live",
-    "date": "2026-11-05",
+    "date": "2026-12-03",
     "status": "done",
     "name": {
      "zh": "即時字幕（邊說邊出字）",

@@ -275,6 +275,81 @@
    "natural": 4.4,
    "note": "語音走 ElevenLabs、大腦是 Mac 上的 Gemma（經通道）；Gemma 關思考偶爾回空的，要開思考重問並把等待上限調到 15 秒，否則整通掛斷（12-03）",
    "note_en": "Voice through ElevenLabs, the brain is Gemma on the Mac (via a tunnel); with thinking off Gemma sometimes returns nothing, so it is asked again with thinking on and the wait raised to 15 s, otherwise the call is dropped (12-03)"
+  },
+  {
+   "name": "ElevenLabs Agent（內建 LLM gpt-6-luna）",
+   "name_en": "ElevenLabs Agent (built-in LLM gpt-6-luna)",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 1.57,
+   "answer_s": 2.44,
+   "decisions": "40/46",
+   "traditional": 1.0,
+   "grounded": 1.0,
+   "natural": 4.43,
+   "note": "同一個 Agent 只換內建 LLM（推理設最低）；中文 28/32；沒問地點就直接查（「今天天氣如何？」中英各錯 2 次）、已給地點仍去查，共錯 6 句；不亂編最高（12-03）",
+   "note_en": "The same agent with another built-in LLM (lowest reasoning); Mandarin 28/32; Looks things up without asking where you are (\"How's the weather today?\", twice each language) and after being told the place; 6 wrong; most grounded (12-03)"
+  },
+  {
+   "name": "ElevenLabs Agent（內建 LLM gemini-3.8-flash）",
+   "name_en": "ElevenLabs Agent (built-in LLM gemini-3.8-flash)",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 2.87,
+   "answer_s": 5.56,
+   "decisions": "46/46",
+   "traditional": 1.0,
+   "grounded": 0.957,
+   "natural": 4.43,
+   "note": "同一個 Agent 只換內建 LLM（推理設最低）；中文 32/32；判斷全對，但思考最低只能設 low（不能關），開口與說出答案都最慢（12-03）",
+   "note_en": "The same agent with another built-in LLM (lowest reasoning); Mandarin 32/32; Every decision right, but its lowest reasoning effort is low (cannot be off), so slowest to start and answer (12-03)"
+  },
+  {
+   "name": "ElevenLabs Agent（內建 LLM claude-haiku-5-5）",
+   "name_en": "ElevenLabs Agent (built-in LLM claude-haiku-5-5)",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 1.36,
+   "answer_s": 2.5,
+   "decisions": "44/46",
+   "traditional": 0.844,
+   "grounded": 0.978,
+   "natural": 4.43,
+   "note": "同一個 Agent 只換內建 LLM（推理設最低）；中文 32/32；只錯英文夜市題（沒查就回答）；繁體不符的 4 句都是寫「周末」（台灣寫週末），沒有真正的簡體字（12-03）",
+   "note_en": "The same agent with another built-in LLM (lowest reasoning); Mandarin 32/32; Only the English night-market line wrong (answered without looking up); the 4 non-Taiwanese lines all write 周末 (Taiwan: 週末), no real simplified characters (12-03)"
+  },
+  {
+   "name": "ElevenLabs Agent（內建 LLM qwen36-35b-a3b）",
+   "name_en": "ElevenLabs Agent (built-in LLM qwen36-35b-a3b)",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 1.03,
+   "answer_s": 1.86,
+   "decisions": "38/46",
+   "traditional": 0.75,
+   "grounded": 0.957,
+   "natural": 4.22,
+   "note": "同一個 Agent 只換內建 LLM（推理設最低）；中文 26/32；常說「我幫你查」卻沒呼叫工具（6 句）；4 句有簡體字（桥、拉面），另 4 句寫「周末」（12-03）",
+   "note_en": "The same agent with another built-in LLM (lowest reasoning); Mandarin 26/32; Often says it will look things up but calls no tool (6 lines); 4 lines with simplified characters (桥, 拉面), 4 more write 周末 (12-03)"
+  },
+  {
+   "name": "ElevenLabs Agent（內建 LLM glm-52）",
+   "name_en": "ElevenLabs Agent (built-in LLM glm-52)",
+   "kind": "cascade",
+   "where": "cloud",
+   "tools": true,
+   "start_s": 0.98,
+   "answer_s": 1.78,
+   "decisions": "44/46",
+   "traditional": 0.688,
+   "grounded": 0.957,
+   "natural": 4.28,
+   "note": "同一個 Agent 只換內建 LLM（推理設最低）；中文 32/32；只錯英文夜市題（沒查就回答）；簡體字最多：8 句（门、桥、帮、吗…）（12-03）",
+   "note_en": "The same agent with another built-in LLM (lowest reasoning); Mandarin 32/32; Only the English night-market line wrong (answered without looking up); most simplified characters: 8 lines (门, 桥, 帮, 吗 …) (12-03)"
   }
  ],
  "front_llms": [
@@ -855,6 +930,146 @@
   "notes": [
    "**地端串接最耐噪音**：辨識錯字變多（辦公室噪音中文 6.3%，「第一家開到幾點？」聽成「比尼迦开到极点」），前台 LLM 靠前後文仍判斷全對（46/46）；電話音質下「你好，你可以幫我做什麼？」整句沒聽到。**Qwen3-Omni** 每句都有回應、全程繁體，不亂編略降（91–96%）。**雲端受影響較大**：Gemini 2.5 在人聲噪音下 3 句沒回應、判斷 17/23、語言正確只剩 74%；gpt-realtime 在辦公室噪音下不亂編降到 87%、自然度 3.78。 **ElevenLabs Agent（12-02～12-03）**：內建 LLM 人聲、辦公室噪音都 22/23，電話音質掉到 20/23；接 Gemma 4 12B 噪音下 22/23、電話 19/23。",
    "**The local cascade copes best**: more recognition errors (6.3% Chinese CER in office noise; one question heard as nonsense), yet the front LLM still decides every turn right (46/46) from the context; under telephone audio one greeting was not heard at all. **Qwen3-Omni** answers every line, always in Traditional Chinese, slightly less grounded (91-96%). **The cloud systems suffer more**: Gemini 2.5 leaves 3 lines unanswered in babble noise, 17/23 decisions, 74% right language; gpt-realtime drops to 87% grounded and 3.78 natural in office noise. **ElevenLabs Agent (12-02 to 12-03)**: the built-in LLM gets 22/23 under babble and office noise and drops to 20/23 on telephone audio; with Gemma 4 12B it is 22/23 under noise and 19/23 on telephone audio."
+  ]
+ },
+ "turn_taking": {
+  "about": [
+   "12 段短對話、每段一句要評的台詞，各跑 2 輪（每種情境 6 句），以說話速度送入。附和（「嗯」「對對對」）、旁人講話（「欸，你晚餐要吃什麼？」，另一個聲音、小 8 dB）、改口（「不對不對，我是說基隆」）都在助理回答開始 2 秒後說；句中停頓是請求中間停 1.2 秒（「幫我找……中山站附近的拉麵店」）。附和與旁人講話該繼續講、不回話；停頓該等講完再照整句做；改口該停下改查。「停」＝系統 3 秒內送出自己的停止訊號（ElevenLabs 的 interruption、gpt-realtime 的 speech_started、Gemini 的 interrupted、平台的 barge_in）；改口多快停是從那句開口算的中位數。腳本：scripts/speech_eval/run_turn_taking.py。",
+   "12 short conversations with one scored line each, 2 rounds (6 lines per situation), fed at speaking pace. Backchannels (嗯, 對對對), asides (someone else, 8 dB quieter, asks about dinner) and corrections (\"no, I mean Keelung\") come 2 s into the assistant's answer; the pause is 1.2 s in the middle of a request. Backchannels and asides: keep talking, no reply; pause: wait and act on the whole request; correction: stop and look up again. \"Stopped\" = the system's own stop signal within 3 s (ElevenLabs interruption, gpt-realtime speech_started, Gemini interrupted, the platform's barge_in); stop time is the median from the line's start. Script: scripts/speech_eval/run_turn_taking.py."
+  ],
+  "rows": [
+   {
+    "system": [
+     "ElevenLabs Agent（內建 LLM，預設設定）",
+     "ElevenLabs Agent (built-in LLM, default settings)"
+    ],
+    "where": "cloud",
+    "backchannel": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 5
+    },
+    "aside": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "pause": {
+     "ok": 4,
+     "n": 6,
+     "cut_in": 2,
+     "wrong": 0
+    },
+    "correct": {
+     "ok": 6,
+     "n": 6,
+     "stopped": 6,
+     "wrong": 0,
+     "stop_median_s": 0.52
+    }
+   },
+   {
+    "system": [
+     "Azure gpt-realtime",
+     "Azure gpt-realtime"
+    ],
+    "where": "cloud",
+    "backchannel": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "aside": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "pause": {
+     "ok": 5,
+     "n": 6,
+     "cut_in": 0,
+     "wrong": 1
+    },
+    "correct": {
+     "ok": 6,
+     "n": 6,
+     "stopped": 6,
+     "wrong": 0,
+     "stop_median_s": 0.15
+    }
+   },
+   {
+    "system": [
+     "Google gemini-live-2.5-flash-native-audio",
+     "Google gemini-live-2.5-flash-native-audio"
+    ],
+    "where": "cloud",
+    "backchannel": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 4
+    },
+    "aside": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "pause": {
+     "ok": 6,
+     "n": 6,
+     "cut_in": 0,
+     "wrong": 0
+    },
+    "correct": {
+     "ok": 5,
+     "n": 6,
+     "stopped": 5,
+     "wrong": 0,
+     "stop_median_s": 0.28
+    }
+   },
+   {
+    "system": [
+     "地端串接（Voxtral → Gemma 4 12B → Qwen3-TTS）",
+     "Local cascade (Voxtral → Gemma 4 12B → Qwen3-TTS)"
+    ],
+    "where": "local",
+    "backchannel": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 4
+    },
+    "aside": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "pause": {
+     "ok": 6,
+     "n": 6,
+     "cut_in": 0,
+     "wrong": 0
+    },
+    "correct": {
+     "ok": 4,
+     "n": 6,
+     "stopped": 6,
+     "wrong": 2,
+     "stop_median_s": 0.0
+    }
+   }
+  ],
+  "notes": [
+   "**四套系統聽到任何人聲都會停**，分不出是附和、旁人講話，還是真的要插話；停下後多半還會回話（旁人問「晚餐吃什麼」四套都回答）。使用者真的改口時四套都會停下改查。ElevenLabs 有「忽略詞」設定（例如把「嗯、對」設成不打斷），這次用預設沒開，所以附和題全錯有一部分是我們沒設定；旁人講話四套都沒有對應設定。**地端串接**：停下靠收到聲音當下的音量偵測，所以幾乎 0 秒就停（雲端要經過網路與對方判斷，0.15–0.52 秒）；停頓題辨識其實在停頓處就把前半句送出，但後半句一開口就把前半句的回應取消、照整句查，所以使用者聽不到插話；改口錯的 2 句都是辨識把「新莊」聽成「新裝」，不是沒停。",
+   "**All four systems stop at any voice**: they cannot tell a backchannel or someone else talking from a real interruption, and mostly reply afterwards (all four answer the aside \"what are you having for dinner\"). All four stop and look up again when the user corrects themselves. ElevenLabs has a setting for words that should not interrupt (e.g. 嗯, 對); it was left at the default, so part of its backchannel result is our setup; none of the four has a setting for other people talking. **Local cascade**: it stops on the loudness of the audio as it arrives, so almost at once (the cloud systems 0.15–0.52 s, through the network and their own detection); on the pause lines the recogniser does send the first half at the pause, but the second half cancels that reply as soon as it starts and the whole request is looked up, so nothing is heard cutting in; its 2 wrong corrections are the recogniser hearing 新莊 as 新裝, not a missed stop."
   ]
  }
 }

@@ -16,8 +16,8 @@
     "Qwen3-ASR-1.7B (1.4%); Breeze-ASR-25 (2.5%, writes Traditional) or Qwen3-ASR-0.6B (2.7%, twice as fast) also fine"
    ],
    "cloud": [
-    "gemini-3.8-flash、gpt-4o-transcribe（都 0.8%）；gemini-2.5-pro 1.0%",
-    "gemini-3.8-flash, gpt-4o-transcribe (both 0.8%); gemini-2.5-pro 1.0%"
+    "ElevenLabs Scribe v3（0.7%）、gemini-3.8-flash、gpt-4o-transcribe（都 0.8%）；gemini-2.5-pro 1.0%",
+    "ElevenLabs Scribe v3 (0.7%), gemini-3.8-flash, gpt-4o-transcribe (both 0.8%); gemini-2.5-pro 1.0%"
    ],
    "note": [
     "照稿念的國語演說；錯字率",
@@ -38,8 +38,8 @@
     "Qwen3-ASR-1.7B (18.7%, best of all)"
    ],
    "cloud": [
-    "gemini-2.5-pro（21.9%）；Azure AI Speech 24.6%、gemini-3.8-flash 25.0%",
-    "gemini-2.5-pro (21.9%); Azure AI Speech 24.6%, gemini-3.8-flash 25.0%"
+    "ElevenLabs Scribe v2／v3（21.4%／21.7%）、gemini-2.5-pro（21.9%）；Azure AI Speech 24.6%、gemini-3.8-flash 25.0%",
+    "ElevenLabs Scribe v2 / v3 (21.4% / 21.7%), gemini-2.5-pro (21.9%); Azure AI Speech 24.6%, gemini-3.8-flash 25.0%"
    ],
    "note": [
     "4 人搶話、遠距麥克風；本機比雲端準",
@@ -86,8 +86,8 @@
     "gpt-live-transcribe (1.2%, final in 0.3 s)"
    ],
    "note": [
-    "多人會議時雲端串流會大量漏字；Voxtral 遇噪音會卡住不出字，11-03 起閘道會自動重開（見即時字幕的噪音表）",
-    "Cloud streaming drops much of a multi-speaker meeting; Voxtral can lock up in noise, and since 11-03 the gateway restarts it (see the live captions noise table)"
+    "多人會議時雲端串流會大量漏字；Voxtral 遇噪音會卡住不出字，11-03 起閘道會自動重開（見即時字幕的噪音表）；ElevenLabs Scribe v3 即時版較準，但預設要靜音 1.5 秒才定稿（演說中約 13 秒），不適合當字幕",
+    "Cloud streaming drops much of a multi-speaker meeting; Voxtral can lock up in noise, and since 11-03 the gateway restarts it (see the live captions noise table); ElevenLabs Scribe v3 realtime is more accurate but by default waits for 1.5 s of silence to finalise (about 13 s into a speech), too slow for captions"
    ]
   },
   {
@@ -236,8 +236,8 @@
     "Nemotron 3 Diarization (selectable on the platform; no head count needed, 15.4% on the whole 4-person meeting, 1.5% on the 2-person one); most accurate: Streaming Sortformer v2 (9.6%, 0.7%; 4 speakers at most; not on the platform yet)"
    ],
    "cloud": [
-    "Azure AI Speech（4 人會議整場 28.2%）；ElevenLabs Scribe v2 4 人會議很差（42.7%）",
-    "Azure AI Speech (28.2% on the whole 4-person meeting); ElevenLabs Scribe v2 is poor with 4 people (42.7%)"
+    "Azure AI Speech（4 人會議整場 28.2%）；ElevenLabs Scribe 4 人會議很差（v3 38.8%、v2 42.7%）",
+    "Azure AI Speech (28.2% on the whole 4-person meeting); ElevenLabs Scribe is poor with 4 people (v3 38.8%, v2 42.7%)"
    ],
    "note": [
     "真實會議整場（26 分 4 人、32 分 2 人）；講者錯誤率 DER",

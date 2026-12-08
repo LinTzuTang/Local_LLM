@@ -1,6 +1,6 @@
 {
- "_about": "Non-streaming ASR, error rates (CER for Chinese, WER for English) from docs/SPEECH_EVALUATION.md section 2.4 (the report's whole-clip table); seconds = the 4.5-minute National Day speech (cloud: upload included; Google STT v1: pieces under a minute, summed). Kimi-Audio 7B ran on an NVIDIA RTX PRO 6000 (scripts/speech_eval/run_kimi_asr.py: recordings cut into pieces of 30 s or less, the official prompts; seconds on that GPU).",
- "date": "2026-10-30",
+ "_about": "Non-streaming ASR, error rates (CER for Chinese, WER for English) from docs/SPEECH_EVALUATION.md section 2.4 (the report's whole-clip table); seconds = the 4.5-minute National Day speech (cloud: upload included; Google STT v1: pieces under a minute, summed). Kimi-Audio 7B ran on an NVIDIA RTX PRO 6000 (scripts/speech_eval/run_kimi_asr.py: recordings cut into pieces of 30 s or less, the official prompts; seconds on that GPU). ElevenLabs Scribe v2/v3 (12-03): scripts/speech_eval/run_scribe_asr.py, the same recordings and scoring as the Gemini rows (run_gemini_asr.py).",
+ "date": "2026-12-03",
  "rows": [
   {
    "model": "Qwen3-ASR-1.7B",
@@ -298,6 +298,32 @@
    "librispeech": 0.046,
    "taigi": null,
    "seconds": 58.2,
+   "memory": null,
+   "invalid_real_meeting": false
+  },
+  {
+   "model": "ElevenLabs Scribe v3",
+   "where": "cloud",
+   "national_day": 0.007,
+   "meeting": 0.008,
+   "real_meeting": 0.217,
+   "accent_en": 0.005,
+   "librispeech": 0.009,
+   "taigi": null,
+   "seconds": 7.1,
+   "memory": null,
+   "invalid_real_meeting": false
+  },
+  {
+   "model": "ElevenLabs Scribe v2",
+   "where": "cloud",
+   "national_day": 0.014,
+   "meeting": 0.008,
+   "real_meeting": 0.214,
+   "accent_en": 0.007,
+   "librispeech": 0.007,
+   "taigi": null,
+   "seconds": 8.0,
    "memory": null,
    "invalid_real_meeting": false
   }

@@ -2149,6 +2149,44 @@
      "office5": 0.307,
      "telephone": 0.301
     }
+   },
+   {
+    "model": "scribe_v3_live@1.5",
+    "label": "ElevenLabs Scribe v3 即時版（預設：靜音 1.5 秒才定稿）",
+    "where": "cloud",
+    "error_rate": {
+     "clean": 0.0117,
+     "babble10": 0.0156,
+     "babble0": 0.1362,
+     "office5": 0.035,
+     "telephone": 0.0467
+    },
+    "final_median_s": {
+     "clean": 12.75,
+     "babble10": 12.624,
+     "babble0": 12.802,
+     "office5": 12.671,
+     "telephone": 12.727
+    }
+   },
+   {
+    "model": "scribe_v3_live@0.7",
+    "label": "ElevenLabs Scribe v3 即時版（靜音 0.7 秒定稿）",
+    "where": "cloud",
+    "error_rate": {
+     "clean": 0.0195,
+     "babble10": 0.0117,
+     "babble0": 0.1518,
+     "office5": 0.0467,
+     "telephone": 0.0078
+    },
+    "final_median_s": {
+     "clean": 1.157,
+     "babble10": 12.794,
+     "babble0": 12.63,
+     "office5": 5.721,
+     "telephone": 2.395
+    }
    }
   ],
   "notes": [
