@@ -143,8 +143,11 @@ def test_turn_taking_cells():
     import voice_bench
 
     cell = voice_bench.turn_cell
-    assert cell("backchannel", {"ok": 0, "n": 6, "stopped": 6, "replied": 5}) == "0/6（停 6、回話 5）"
+    back = {"ok": 0, "n": 6, "stopped": 6, "replied": 5}
+    assert cell("backchannel", back) == "0/6（停 6、回話 5）"
     assert cell("pause", {"ok": 4, "n": 6, "cut_in": 2, "wrong": 0}) == "4/6（插話 2、查錯 0）"
-    assert cell("correct", {"ok": 5, "n": 6, "stopped": 5, "wrong": 0, "stop_median_s": 0.3}) == "5/6（查錯 0、沒停 1）"
-    assert cell("correct", {"ok": 6, "n": 6, "stopped": 6, "wrong": 0, "stop_median_s": 0.5}) == "6/6（查錯 0）"
+    late = {"ok": 5, "n": 6, "stopped": 5, "wrong": 0, "stop_median_s": 0.3}
+    assert cell("correct", late) == "5/6（查錯 0、沒停 1）"
+    full = {"ok": 6, "n": 6, "stopped": 6, "wrong": 0, "stop_median_s": 0.5}
+    assert cell("correct", full) == "6/6（查錯 0）"
     assert cell("aside", None) == "—"
