@@ -80,6 +80,8 @@ testpaths = ["tests"]
 # UI pages hold long Traditional Chinese copy and markdown tables.
 "app/views/*" = ["E501"]
 "app/voice_panel.py" = ["E501"]  # the live voice assistant's page body, shared with the gallery
+"app/elevenlabs_tabs.py" = ["E501"]  # the ElevenLabs page's newer tabs' copy
+"app/elevenlabs_ui.py" = ["E501"]  # the ElevenLabs page's shared pieces' copy
 "app/voice_bench.py" = ["E501"]  # the live voice assistant's evaluation tables
 "app/speech_simul.py" = ["E501"]  # the simultaneous-interpreting page's copy
 "app/asr_bench.py" = ["E501"]  # the whole-clip ASR benchmark's copy

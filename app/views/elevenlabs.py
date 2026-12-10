@@ -1,6 +1,9 @@
-"""ElevenLabs (cloud): its speech features to try here, one tab each (local_llm/elevenlabs.py).
+"""ElevenLabs (cloud): its features to try here, one tab each (local_llm/elevenlabs.py; voice
+clone, image, talking photo, video, stems and video music since 12-10 in elevenlabs_tabs.py and
+local_llm/elevenlabs_create.py).
 
-Everything on this page sends text or audio to ElevenLabs, so it works only with the top bar's
+Everything on this page sends text, audio or pictures to ElevenLabs (images and videos go on to
+Google or OpenAI), so it works only with the top bar's
 cloud switch on. The measured comparison with the local models (2026-11-05,
 scripts/speech_eval/run_elevenlabs.py) is summarised at the top; ElevenLabs voices are also
 selectable in Text to speech and the live voice assistant, and Scribe v2 in the meeting-speaker
@@ -8,85 +11,20 @@ comparison.
 """
 
 import re
-import time
 
+import elevenlabs_tabs as more
 import pandas as pd
 import streamlit as st
 import ui
 from common import cloud_enabled
+from elevenlabs_ui import SAMPLE_AUDIO, SAMPLES, api, audio_source, result, run, voice_pick
 from i18n import tr
 
 from local_llm import elevenlabs as el
-from local_llm import media_tools
 
-SAMPLES = media_tools.SAMPLES_DIR
-SAMPLE_AUDIO = ["meeting_zh.wav", "national_day_2026_zh.wav", "alimeeting_r8009_zh.flac"]
-AUDIO_TYPES = ["wav", "mp3", "m4a", "flac", "ogg", "webm"]
 TTS_SAMPLE = "各位早安，現在開始第四十二週的產銷會議。本週 CNC 產線稼動率百分之八十七，比上週提高三個百分點。"
 TAG_SAMPLE = ("[calm] 聽說她是在一個星期二失蹤的。[building tension] 沒有留下紙條，沒有掙扎，"
               "沒有任何痕跡。[whispers] 但大家都知道。")  # fmt: skip
-
-
-def voice_label(name: str) -> str:
-    _, zh, en = el.VOICES[name]
-    return f"{name}（{tr(zh, en)}）"
-
-
-def voice_pick(key: str, label: str | None = None) -> str:
-    """A Taiwanese-accent library voice, or any voice ID typed in; returns the voice ID."""
-    names = list(el.VOICES) + ["__id__"]
-    pick = st.selectbox(label or tr("聲音（聲音庫的台灣口音聲音）", "Voice (Taiwanese-accent library voices)"),
-                        names, key=key,
-                        format_func=lambda n: tr("自己輸入聲音 ID…", "Type a voice ID…") if n == "__id__"
-                        else voice_label(n))  # fmt: skip
-    if pick == "__id__":
-        return st.text_input(tr("聲音 ID", "Voice ID"), key=key + "_id").strip()
-    return el.VOICES[pick][0]
-
-
-def audio_source(key: str) -> tuple[bytes | None, str]:
-    """A sample recording, an upload or the microphone: (bytes, name)."""
-    kinds = {"sample": tr("範例錄音", "Sample"), "upload": tr("上傳", "Upload"),
-             "mic": tr("麥克風錄音", "Record")}  # fmt: skip
-    kind = st.segmented_control(tr("聲音來源", "Audio"), list(kinds), format_func=kinds.get,
-                                default="sample", key=key + "_kind")  # fmt: skip
-    if kind == "upload":
-        f = st.file_uploader(tr("上傳音檔", "Audio file"), type=AUDIO_TYPES, key=key + "_file")
-        return (f.getvalue(), f.name) if f else (None, "")
-    if kind == "mic":
-        f = st.audio_input(tr("按下開始錄音", "Record"), key=key + "_mic")
-        return (f.getvalue(), "mic.wav") if f else (None, "")
-    name = st.selectbox(tr("範例", "Sample"), SAMPLE_AUDIO, key=key + "_sample")
-    data = (SAMPLES / name).read_bytes()
-    st.audio(data)
-    return data, name
-
-
-def run(key: str, fn, *args, **kwargs):
-    """Call ElevenLabs, keep the result and how long it took in the session, show errors."""
-    started = time.perf_counter()
-    try:
-        out = fn(*args, **kwargs)
-    except Exception as exc:  # shown, not raised: a missing permission is a normal answer here
-        st.session_state[key] = {"error": str(getattr(exc, "body", None) or exc)}
-        return
-    st.session_state[key] = {"out": out, "seconds": round(time.perf_counter() - started, 2)}
-
-
-def result(key: str):
-    """The kept result of `key` (None when there is none or it failed; the error is shown)."""
-    r = st.session_state.get(key)
-    if not r:
-        return None
-    if "error" in r:
-        st.error(r["error"][:600], icon=":material/error:")
-        return None
-    st.caption(tr(f"花了 {r['seconds']} 秒（含上傳與下載）", f"{r['seconds']} s including transfer"))
-    return r["out"]
-
-
-def api(text: str) -> None:
-    st.caption(f":material/api: `{text}`")
 
 
 def summary() -> None:
@@ -224,6 +162,19 @@ def tab_sfx() -> None:
 
 
 def tab_music() -> None:
+    modes = {"compose": tr("作曲", "Compose"), "stems": tr("拆音軌", "Split stems"),
+             "video": tr("影片配樂", "Music for a video")}  # fmt: skip
+    mode = st.segmented_control(tr("做什麼", "Do"), list(modes), format_func=modes.get, default="compose",
+                                key="el_music_mode")  # fmt: skip
+    if mode == "stems":
+        more.music_stems()
+    elif mode == "video":
+        more.music_for_video()
+    elif mode == "compose":
+        compose()
+
+
+def compose() -> None:
     prompt = st.text_area(tr("描述音樂", "Describe the music"),
                           "Calm corporate background music, soft piano and strings, 90 BPM", key="el_music_prompt")  # fmt: skip
     c1, c2 = st.columns(2)
@@ -298,9 +249,11 @@ def tab_dub() -> None:
 
 
 ui.page_header("record_voice_over", tr("ElevenLabs（雲端）", "ElevenLabs (cloud)"),
-               tr("直接試 ElevenLabs 的語音功能：文字轉語音、多人對話、轉文字、換聲、去背景音、音效、音樂、聲音設計、文字對齊、配音。",
-                  "Try ElevenLabs' speech features: text to speech, dialogue, speech to text, voice changer, "
-                  "voice isolator, sound effects, music, voice design, forced alignment, dubbing."),
+               tr("直接試 ElevenLabs 的功能：文字轉語音、多人對話、轉文字、換聲、去背景音、音效、音樂、聲音設計、"
+                  "聲音複製、文字對齊、配音，以及圖片、說話照片、影片。",
+                  "Try ElevenLabs' features: text to speech, dialogue, speech to text, voice changer, voice "
+                  "isolator, sound effects, music, voice design, voice clone, forced alignment, dubbing, and "
+                  "images, talking photos and videos."),
                eyebrow=tr("模型", "Models"))  # fmt: skip
 if not el.available():
     st.error(tr("沒有 ElevenLabs 金鑰：在專案資料夾執行 `npx -y @elevenlabs/cli@latest onboard init`，它會把 "
@@ -318,8 +271,9 @@ try:
     st.caption(tr(f":material/data_usage: 這個月已用 {used:,}／{limit:,} 額度", f":material/data_usage: {used:,} of {limit:,} credits used this month"))
 except Exception:  # the page still works without the usage line
     pass
-st.caption(tr("即時辨識（Scribe v2 Realtime）與語音助理（Agents）還沒接上這頁；即時辨識的實測見上方摘要。",
-              "Realtime transcription and Agents are not on this page yet; see the summary for realtime results."))  # fmt: skip
+st.caption(tr("語音助理（Agents）在「即時語音助理」頁的回合式選單；即時辨識（Scribe Realtime）還沒接上這頁，實測見上方摘要。",
+              "Agents are in the live voice assistant's turn-based engines; realtime transcription is not on "
+              "this page yet, see the summary for its results."))  # fmt: skip
 
 TABS = [(":material/record_voice_over:", "文字轉語音", "Text to speech", tab_tts),
         (":material/forum:", "多人對話", "Dialogue", tab_dialogue),
@@ -329,8 +283,13 @@ TABS = [(":material/record_voice_over:", "文字轉語音", "Text to speech", ta
         (":material/graphic_eq:", "音效", "Sound effects", tab_sfx),
         (":material/music_note:", "音樂", "Music", tab_music),
         (":material/auto_awesome:", "聲音設計", "Voice design", tab_design),
+        (":material/content_copy:", "聲音複製", "Voice clone", more.tab_clone),
         (":material/timeline:", "文字對齊", "Forced alignment", tab_align),
-        (":material/translate:", "配音", "Dubbing", tab_dub)]  # fmt: skip
+        (":material/translate:", "配音", "Dubbing", tab_dub),
+        (":material/image:", "圖片", "Image", more.tab_image),
+        (":material/face:", "說話照片", "Talking photo", more.tab_avatar),
+        (":material/movie:", "影片", "Video", more.tab_video)]  # fmt: skip
+st.caption(more.COST)
 for tab, (_, _, _, fn) in zip(st.tabs([f"{i} {tr(zh, en)}" for i, zh, en, _ in TABS]), TABS, strict=True):
     with tab:
         fn()
