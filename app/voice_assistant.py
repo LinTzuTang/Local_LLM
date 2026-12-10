@@ -563,6 +563,9 @@ def flow_dot(kind: str = "cascade", engine: str | None = None, *, captions: bool
             if cloud
             else tr("單一語音模型\\n聽聲音 → 直接說", "One speech model\\nhears → speaks")
         )
+        if engine == "elevenlabs-agent":  # a cascade on ElevenLabs' side, not one speech model
+            model = tr("ElevenLabs Agent（雲端）\\n辨識 → LLM → 語音",
+                       "ElevenLabs Agent (cloud)\\nASR → LLM → TTS")  # fmt: skip
         vad = (
             tr("伺服器 VAD\\n判斷你講完", "Server VAD\\nend of your turn")
             if cloud

@@ -8,7 +8,7 @@ import time
 
 import numpy as np
 
-from local_llm import voice_cloud
+from local_llm import voice_cloud, voice_elevenlabs
 
 LOUD = base64.b64encode((np.ones(2400) * 8000).astype("<i2").tobytes()).decode()  # 0.1 s
 QUIET = base64.b64encode(np.zeros(2400, dtype="<i2").tobytes()).decode()
@@ -312,3 +312,69 @@ def test_nova_joins_audio_blocks_of_one_reply_and_shows_the_speculative_text():
     assert "toolConfiguration" not in start  # no network: no tools
     agent.close()
     assert {"sessionEnd": {}} in stream.sent
+
+
+class ElevenSocket(FakeSocket):
+    """ElevenLabs' client messages: `type`, or only user_audio_chunk (the microphone)."""
+
+    async def send(self, text):
+        event = json.loads(text)
+        self.sent.append(event)
+        for reply in self.react.pop(event.get("type", "user_audio_chunk"), []):
+            await self.queue.put(reply)
+
+
+def el_audio(event_id):
+    return {"type": "audio", "audio_event": {"audio_base_64": LOUD, "event_id": event_id}}
+
+
+def el_said(text):
+    return {"type": "agent_response", "agent_response_event": {"agent_response": text}}
+
+
+def test_elevenlabs_agent_calls_the_tool_here_and_speaks_the_answer():
+    call = {"tool_name": "get_weather", "tool_call_id": "t1", "parameters": {"location": "台北"}}
+    socket = ElevenSocket(
+        [{"type": "conversation_initiation_metadata", "conversation_initiation_metadata_event": {}},
+         {"sleep": 0.3},
+         {"type": "user_transcript", "user_transcription_event": {"user_transcript": "台北天氣"}},
+         el_said("我查一下。"), el_audio(1),
+         {"type": "client_tool_call", "client_tool_call": call}],
+        react={"client_tool_result": [el_said("台北 24 度。"), el_audio(2)]},
+    )  # fmt: skip
+    agent, events = session(voice_elevenlabs.ElevenLabsAgent, socket, allow_network=True)
+    agent.on_asr({"type": "speech_start", "t_audio": 0.0}, agent.t0)
+    agent.on_asr({"type": "speech_end", "t_audio": 0.2}, agent.t0)
+    wait(lambda: any(e["type"] == "assistant" and e.get("final") and e["kind"] == "answer"
+                     for e in events))  # fmt: skip  (the answer ends GAP_S after its audio)
+    start = socket.sent[0]
+    assert start["type"] == "conversation_initiation_client_data"
+    prompt = start["conversation_config_override"]["agent"]["prompt"]["prompt"]
+    assert prompt == voice_cloud.INSTRUCTIONS
+    reply = next(e for e in socket.sent if e.get("type") == "client_tool_result")
+    assert reply["tool_call_id"] == "t1" and "24" in reply["result"] and not reply["is_error"]
+    kinds = [e["kind"] for e in events if e["type"] == "assistant" and e.get("final")]
+    assert kinds == ["filler", "answer"]
+    assert [e["text"] for e in events if e["type"] == "user_final"] == ["台北天氣"]
+    summary = agent.close()
+    assert summary["kind"] == "turn" and summary["turns"][0]["decision"] == "tool"
+
+
+def test_elevenlabs_agent_drops_cut_off_audio_and_refuses_lookups_offline():
+    call = {"tool_name": "get_weather", "tool_call_id": "t1", "parameters": {"location": "台北"}}
+    socket = ElevenSocket(
+        [{"type": "conversation_initiation_metadata", "conversation_initiation_metadata_event": {}},
+         el_said("台北明天是陰天。"), el_audio(1),
+         {"type": "interruption", "interruption_event": {"event_id": 1}}, el_audio(1),
+         {"type": "client_tool_call", "client_tool_call": call}],
+    )  # fmt: skip
+    agent, events = session(voice_elevenlabs.ElevenLabsAgent, socket)
+    wait(lambda: any(e.get("type") == "client_tool_result" for e in socket.sent))
+    assert any(e["type"] == "barge_in" for e in events)
+    audio = [e for e in events if e["type"] == "audio"]
+    assert len(audio) == 1  # the cut-off reply's late audio dropped
+    reply = next(e for e in socket.sent if e.get("type") == "client_tool_result")
+    assert reply["is_error"] and "沒有開放" in reply["result"]
+    prompt = socket.sent[0]["conversation_config_override"]["agent"]["prompt"]["prompt"]
+    assert prompt == voice_cloud.OFFLINE
+    agent.close()
