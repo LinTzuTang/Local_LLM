@@ -972,6 +972,51 @@
    },
    {
     "system": [
+     "ElevenLabs Agent（開忽略詞＋等久一點）",
+     "ElevenLabs Agent (ignore terms + patient)"
+    ],
+    "where": "cloud",
+    "backchannel": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "aside": {
+     "ok": 0,
+     "n": 6,
+     "stopped": 6,
+     "replied": 6
+    },
+    "pause": {
+     "ok": 5,
+     "n": 6,
+     "cut_in": 1,
+     "wrong": 0
+    },
+    "correct": {
+     "ok": 6,
+     "n": 6,
+     "stopped": 6,
+     "wrong": 0,
+     "stop_median_s": 0.96
+    }
+   },
+   {
+    "system": [
+     "ElevenLabs Agent（忽略詞再加辨識實際寫法，只測附和）",
+     "ElevenLabs Agent (ignore terms as Scribe spells them; backchannels only)"
+    ],
+    "where": "cloud",
+    "backchannel": {
+     "ok": 4,
+     "n": 6,
+     "stopped": 2,
+     "replied": 2
+    }
+   },
+   {
+    "system": [
      "Azure gpt-realtime",
      "Azure gpt-realtime"
     ],
@@ -1068,8 +1113,8 @@
    }
   ],
   "notes": [
-   "**四套系統聽到任何人聲都會停**，分不出是附和、旁人講話，還是真的要插話；停下後多半還會回話（旁人問「晚餐吃什麼」四套都回答）。使用者真的改口時四套都會停下改查。ElevenLabs 有「忽略詞」設定（例如把「嗯、對」設成不打斷），這次用預設沒開，所以附和題全錯有一部分是我們沒設定；旁人講話四套都沒有對應設定。**地端串接**：停下靠收到聲音當下的音量偵測，所以幾乎 0 秒就停（雲端要經過網路與對方判斷，0.15–0.52 秒）；停頓題辨識其實在停頓處就把前半句送出，但後半句一開口就把前半句的回應取消、照整句查，所以使用者聽不到插話；改口錯的 2 句都是辨識把「新莊」聽成「新裝」，不是沒停。",
-   "**All four systems stop at any voice**: they cannot tell a backchannel or someone else talking from a real interruption, and mostly reply afterwards (all four answer the aside \"what are you having for dinner\"). All four stop and look up again when the user corrects themselves. ElevenLabs has a setting for words that should not interrupt (e.g. 嗯, 對); it was left at the default, so part of its backchannel result is our setup; none of the four has a setting for other people talking. **Local cascade**: it stops on the loudness of the audio as it arrives, so almost at once (the cloud systems 0.15–0.52 s, through the network and their own detection); on the pause lines the recogniser does send the first half at the pause, but the second half cancels that reply as soon as it starts and the whole request is looked up, so nothing is heard cutting in; its 2 wrong corrections are the recogniser hearing 新莊 as 新裝, not a missed stop."
+   "**四套系統聽到任何人聲都會停**，分不出是附和、旁人講話，還是真的要插話；停下後多半還會回話（旁人問「晚餐吃什麼」四套都回答）。使用者真的改口時四套都會停下改查。**ElevenLabs 打開設定再測（12-09）**：開「忽略詞」（自己寫的 16 個常見附和詞，含「嗯、對對對、喔好」，再加它內建的中文清單）和「等久一點」（turn_eagerness patient），附和題仍 0/6：辨識把「嗯」寫成「N」、「喔～好」寫成「哦，好」、「對對對」有時寫成簡體，都對不上繁體詞表。把這些實際寫法也加進去後，「嗯」「喔～好」4 句都不停、不回話（4/6），「對對對」仍會停；所以忽略詞有效，但要照它辨識出的字逐一列（等於看過結果才調，是上限）。等久一點讓停頓題 4/6 → 5/6，但改口要較久才停（中位數 0.52 → 0.96 秒）。旁人講話沒有可用設定（「嘈雜環境偵測」這個帳號不能開），四套都一樣。**地端串接**：停下靠收到聲音當下的音量偵測，所以幾乎 0 秒就停（雲端要經過網路與對方判斷，0.15–0.52 秒）；停頓題辨識其實在停頓處就把前半句送出，但後半句一開口就把前半句的回應取消、照整句查，所以使用者聽不到插話；改口錯的 2 句都是辨識把「新莊」聽成「新裝」，不是沒停。",
+   "**All four systems stop at any voice**: they cannot tell a backchannel or someone else talking from a real interruption, and mostly reply afterwards (all four answer the aside \"what are you having for dinner\"). All four stop and look up again when the user corrects themselves. **ElevenLabs with its settings on (12-09)**: ignore terms (16 common backchannels we wrote, incl. 嗯, 對對對, 喔好, plus its own Chinese list) and turn_eagerness patient still gave 0/6 on backchannels: Scribe spelled 嗯 as \"N\", 喔～好 as 哦，好 and 對對對 sometimes in Simplified, so nothing matched. With those spellings added, 嗯 and 喔～好 no longer stopped it or got a reply (4/6), 對對對 still did: the setting works, but only for the exact words its recogniser writes (tuned after seeing the results, so an upper bound). Patient took the pause lines from 4/6 to 5/6 but stops later on corrections (median 0.52 to 0.96 s). Nothing helps with other people talking (noisy-environment detection is not available on this account), on any of the four. **Local cascade**: it stops on the loudness of the audio as it arrives, so almost at once (the cloud systems 0.15–0.52 s, through the network and their own detection); on the pause lines the recogniser does send the first half at the pause, but the second half cancels that reply as soon as it starts and the whole request is looked up, so nothing is heard cutting in; its 2 wrong corrections are the recogniser hearing 新莊 as 新裝, not a missed stop."
   ]
  }
 }
