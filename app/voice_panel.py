@@ -39,6 +39,8 @@ ENGINE_LABELS = {
     "gemini-3.8-live": ("Google gemini-3.8-live（雲端，錄音會上傳）",
                         "Google gemini-3.8-live (cloud, audio is uploaded)"),
     "nova-2-sonic": ("AWS Nova 2 Sonic（雲端，錄音會上傳）", "AWS Nova 2 Sonic (cloud, audio is uploaded)"),
+    "elevenlabs-agent": ("ElevenLabs Agent（雲端串接，錄音會上傳）",
+                         "ElevenLabs Agent (cloud cascade, audio is uploaded)"),
 }  # fmt: skip
 # Where each cloud engine's audio goes, and what to know about it (Chinese, English).
 CLOUD_NOTES = {
@@ -62,6 +64,13 @@ CLOUD_NOTES = {
                      "Chinese is not official: it understands, but answers mostly in Simplified "
                      "and often in Chinese to English; barge-in is always on, but it can take "
                      "seconds to stop."),
+    "elevenlabs-agent": ("ElevenLabs（美國）", "ElevenLabs (US)",
+                         "它在雲端串接 Scribe v3 辨識 → 內建 LLM → v4 Turbo 語音（Anna Su）；評測 46 句判斷對 44 句、中文全對、"
+                         "約 0.9 秒開口；聽到任何人聲（包括「嗯」）都會停。每分鐘約 545 點，一通最長 3 分鐘。",
+                         "It chains Scribe v3 → its built-in LLM → v4 Turbo (Anna Su) in the cloud; "
+                         "44 of 46 right in the evaluation, all Mandarin lines right, starts in "
+                         "about 0.9 s; it stops at any voice (even 嗯). About 545 credits a "
+                         "minute; a call lasts at most 3 minutes."),
 }  # fmt: skip
 
 
@@ -209,8 +218,8 @@ def panel(page: str = va.PAGE) -> None:
                 ),
                 **kept("va_engine"),
             )
-            cloud_hint("語音模型（gpt-realtime、Gemini Live、Nova 等）",
-                       "speech models (gpt-realtime, Gemini Live, Nova …)")  # fmt: skip
+            cloud_hint("語音模型（gpt-realtime、Gemini Live、Nova、ElevenLabs Agent 等）",
+                       "speech models (gpt-realtime, Gemini Live, Nova, ElevenLabs Agent …)")  # fmt: skip
         single = engine != "cascade"
         hear = False  # the cascade's audio LLM hears the recording (set below)
         local_single = single and engine not in voice_cloud.ENGINES

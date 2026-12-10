@@ -31,9 +31,15 @@ they cannot look anything up.
        SPECULATIVE copy before the audio (shown) and a FINAL one after; toolUse is answered with
        a TOOL content block. Chinese is not an official language: it answers, mostly in
        Simplified characters.
+    ElevenLabs Agent (12-09): an agent set up on ElevenLabs (ELEVENLABS_AGENT_ID: Scribe v3,
+       its default LLM, Anna Su on v4 Turbo, our two tools as client tools, interruptions on,
+       a call capped by the agent's max duration). A signed URL from the API key opens one
+       conversation; 24 kHz PCM both ways. It sends one agent_response per reply and no end
+       event, so a reply ends at the next one, a tool call, or GAP_S without its audio.
 
 Credentials: AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY, GOOGLE_APPLICATION_CREDENTIALS,
-AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY (AWS_REGION, default us-east-1) from the environment
+AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY (AWS_REGION, default us-east-1),
+ELEVENLABS_API_KEY and ELEVENLABS_AGENT_ID from the environment
 or the project's .env (never sent to the page).
 """
 
@@ -123,6 +129,14 @@ ENGINES = {
         "provider": "aws",
         "always_barge": True,  # the user can always cut in
     },  # fmt: skip
+    "elevenlabs-agent": {
+        "kind": "turn",
+        "name": "ElevenLabs Agent",
+        "voice": "Anna Su",
+        "cloud": True,
+        "provider": "elevenlabs",
+        "always_barge": True,  # interruptions are a setting of the agent
+    },  # fmt: skip
 }
 
 
@@ -168,6 +182,9 @@ def available(engine: str) -> bool:
             aws_credentials() is not None
             and importlib.util.find_spec("aws_sdk_bedrock_runtime") is not None
         )
+    if provider == "elevenlabs":
+        env = _env()
+        return bool(env.get("ELEVENLABS_API_KEY") and env.get("ELEVENLABS_AGENT_ID"))
     return False
 
 
@@ -1001,6 +1018,10 @@ def make_agent(engine: str, emit: Callable[[dict], None], *, barge_in: bool = Tr
         return GeminiLiveAgent(emit, engine, **kwargs)
     if provider == "aws":
         return NovaSonicAgent(emit, **kwargs)
+    if provider == "elevenlabs":
+        from .voice_elevenlabs import ElevenLabsAgent
+
+        return ElevenLabsAgent(emit, **kwargs)
     cls = RealtimeAgent if engine == "gpt-realtime" else LiveAgent
     return cls(emit, **kwargs)
 
