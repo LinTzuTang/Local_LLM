@@ -204,7 +204,11 @@ def _converse(info, messages, think, temperature, max_tokens, images, timeout, s
         region_name=env.get("AWS_REGION") or "us-east-1",
         aws_access_key_id=env["AWS_ACCESS_KEY_ID"],
         aws_secret_access_key=env["AWS_SECRET_ACCESS_KEY"],
-        config=Config(read_timeout=timeout, retries={"max_attempts": 2}),
+        # sign with the IAM keys: the platform loads .env into the environment, and boto3 would
+        # otherwise send the (expired) Bedrock API key found there instead
+        config=Config(
+            read_timeout=timeout, retries={"max_attempts": 2}, auth_scheme_preference="sigv4"
+        ),
     )
     system, msgs = _split_system(messages)
     convo = []

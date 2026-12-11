@@ -52,3 +52,42 @@ def test_stream_chat_sends_cloud_models_to_the_cloud_and_logs_use(monkeypatch, t
         and rows[0]["output_tokens"] == 2
         and "failed" not in rows[0]
     )
+
+
+def test_bedrock_other_vendors_sign_with_the_iam_keys(monkeypatch):
+    """The platform loads .env into the environment; an expired Bedrock API key must not win."""
+    import boto3
+
+    monkeypatch.setenv("AWS_BEARER_TOKEN_BEDROCK", "expired")
+    monkeypatch.setattr(
+        cloud_llm, "_env", lambda: {"AWS_ACCESS_KEY_ID": "a", "AWS_SECRET_ACCESS_KEY": "b"}
+    )
+    sent = {}
+
+    class Stop(Exception):
+        pass
+
+    def capture(request, **kw):
+        sent["auth"] = request.headers.get("Authorization", b"")
+        raise Stop
+
+    make = boto3.client
+
+    def client(*a, **kw):
+        c = make(*a, **kw)
+        c.meta.events.register("before-send.bedrock-runtime.*", capture)
+        return c
+
+    monkeypatch.setattr(boto3, "client", client)
+    info = cloud_llm.MODELS["cloud/bedrock/google.gemma-3-12b-it"]
+    stats = streaming.Stats()
+    try:
+        list(
+            cloud_llm._converse(
+                info, [{"role": "user", "content": "hi"}], False, 0.7, 64, [], 5, stats
+            )
+        )
+    except Stop:
+        pass
+    auth = sent["auth"].decode() if isinstance(sent["auth"], bytes) else sent["auth"]
+    assert auth.startswith("AWS4-HMAC-SHA256")
