@@ -44,6 +44,17 @@ def test_frames_come_from_the_tables(test_entry, lang):
         and models["english"].notna().all()
         and models["official"].notna().sum() == 3
     )
+    # the leading chart: the two models wherever both were run (the English set with thinking on
+    # and off, the Chinese set with thinking on), and how many points apart they are
+    versus = h.versus_frame(models)
+    assert len(versus) == 6 and versus["model"].nunique() == 2 and versus["group"].nunique() == 3
+    first, other = list(dict.fromkeys(versus["model"]))
+    assert first.startswith("Gemma") and other.startswith("Qwen")
+    for _, pair in versus.groupby("group"):
+        rate = pair.set_index("model")["rate"]
+        gap = pair.set_index("model")["gap"]
+        assert gap[first] == 0 and abs(gap[other] - (rate[first] - rate[other])) < 1e-9
+        assert gap[other] > 20  # Qwen is well below Gemma on every set both were run on
 
 
 @pytest.mark.parametrize("mode", ["light", "dark"])
@@ -69,8 +80,7 @@ def test_charts_build_in_both_themes(test_entry, mode):
             axis_title=True,
         ),
         h.asked_chart(asked, "rate", "rate", mode),
-        h.models_chart(models, "english", mode, official=True),
-        h.models_chart(models, "chinese", mode, official=False),
+        h.versus_chart(h.versus_frame(models), mode),
     ]
     for chart in charts:
         assert chart.to_dict()["layer"]  # a valid Vega-Lite spec with its layers

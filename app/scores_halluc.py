@@ -1,7 +1,8 @@
 """Charts for the hallucination-rate test on the Scores page (scores_llm.test_results draws them
-above the test's tables). One chart per question the test answers: how often the model makes up
-an answer, what its answers turn into, which kind of question is worst, whether the way of asking
-matters, and how it compares with Qwen3.8 27B and Artificial Analysis's own figures.
+above the test's tables). One chart leads: how far apart Gemma 4 31B and Qwen3.8 27B are (the
+user, 12-15: that is the one comparison wanted). The others are folded under it: how often the
+model makes up an answer under each condition, what its answers turn into, which kind of
+question is worst, and whether the way of asking matters.
 
 Every number is read from the test's tables in data/lab/llm_benchmarks.json (exported from the
 status document), found by their Chinese column names; nothing is typed here, and the sentences
@@ -13,9 +14,8 @@ colour-blind readers):
 - the three conditions are steps of one blue, from the most help (thinking on, reminded) to the
   least; the step furthest from the page colour is the condition with the least help;
 - what an answer turned into runs from blue (right) through grey (no answer) to red (wrong);
-- the two ways of asking are two hues, green and blue. Orange is left out: on this platform it
-  means "cloud";
-- against Qwen and AA, Gemma (the subject) is blue and the comparison grey.
+- two things compared side by side (the two models; the two ways of asking) are two hues, blue
+  and green. Orange is left out: on this platform it means "cloud".
 Text stays in the page's text colour; values are printed where they fit and every mark has a
 tooltip. The tables stay on the page under the charts.
 """
@@ -37,7 +37,7 @@ ASKED = {
     "light": ["#1baf7a", "#2a78d6"],
     "dark": ["#199e70", "#3987e5"],
 }  # asked plainly, "just the answer"
-SUBJECT = {"light": "#2a78d6", "dark": "#3987e5"}
+VERSUS = {"light": ["#2a78d6", "#1baf7a"], "dark": ["#3987e5", "#199e70"]}  # Gemma, the other model
 CONTEXT = "#898781"
 PERCENT = alt.Axis(values=[0, 20, 40, 60, 80, 100], labelExpr="datum.value + '%'")
 # Heights are a step per row, not a number of pixels: Streamlit takes a pixel height as the whole
@@ -151,10 +151,42 @@ def models_frame(t: dict, lang: str) -> pd.DataFrame | None:
         {
             "模型": "model_text",
             "AA 英文：幻覺率": "english",
+            "AA 英文：說不知道": "english_none",
             "中文 600 題：幻覺率": "chinese",
+            "中文 600 題：說不知道": "chinese_none",
             "AA 官方：幻覺率": "official",
         },
     )
+
+
+def versus_frame(models: pd.DataFrame) -> pd.DataFrame:
+    """Gemma against the other model: one row per model, question set and thinking setting, only
+    where both models were run. `gap` is how many points the other model is below the first."""
+    sets = {
+        "english": tr("AA 英文 600 題", "AA, English, 600"),
+        "chinese": tr("中文 600 題", "Chinese, 600"),
+    }
+    rows = []
+    for _, r in models.iterrows():
+        m = re.match(r"(.*?)\s*[（(](.*)[）)]\s*$", r["model_text"])
+        name, setting = (m[1], m[2]) if m else (r["model_text"], "")
+        for key, label in sets.items():
+            if pd.notna(r[key]):
+                rows.append(
+                    {
+                        "model": name,
+                        "group": label + tr("｜", " · ") + setting,
+                        "rate": r[key],
+                        "none": r[f"{key}_none"],
+                        "official": r["official"] if key == "english" else None,
+                    }
+                )
+    df = pd.DataFrame(rows)
+    both = df.groupby("group")["model"].transform("nunique") == df["model"].nunique()
+    df = df[both].copy()
+    first = df[df["model"] == df["model"].iloc[0]].set_index("group")["rate"]
+    df["gap"] = [first[g] - v for g, v in zip(df["group"], df["rate"], strict=True)]
+    return df
 
 
 def _first(values) -> list:
@@ -381,78 +413,60 @@ def asked_chart(df: pd.DataFrame, field: str, title: str, mode: str) -> alt.Char
     return (bars + text).properties(height=GROUP_STEP)
 
 
-def models_chart(df: pd.DataFrame, field: str, mode: str, official: bool) -> alt.Chart:
-    """Our hallucination rate per model and setting on one question set: the subject (the family
-    of the first row) blue, the comparison grey; AA's own figure, where there is one, as a tick."""
-    df = df[df[field].notna()].copy()
-    subject = df["model_text"].iloc[0].split()[0]
-    plain = [
-        re.split(r"（| \(", m)[0].strip() for m in df["model_text"]
-    ]  # the name without its setting
-    other = next((p for p in plain if p.split()[0] != subject), tr("對照模型", "Comparison"))
-    names = [plain[0], other]
-    df["family"] = [names[0] if p.split()[0] == subject else names[1] for p in plain]
-    models = list(df["model_text"])
-    wide = _wide(170, 210)
+def versus_chart(df: pd.DataFrame, mode: str) -> alt.Chart:
+    """The two models' hallucination rates side by side for every question set and setting both
+    were run on: two bars a group (blue the first model, green the other), each with its value,
+    and beside the group how many points apart they are."""
+    groups, models = _first(df["group"]), _first(df["model"])
+    wide = _wide(200, 250)
+    ink = _ink(mode)
     y = alt.Y(
-        "model_text:N",
-        sort=models,
+        "group:N",
+        sort=groups,
         title=None,
         axis=alt.Axis(labelLimit=wide, minExtent=wide, maxExtent=wide),
     )
-    x = alt.X(
-        f"{field}:Q",
-        scale=alt.Scale(domain=[0, 112]),
-        axis=PERCENT,
-        title=tr("幻覺率（越低越好）", "Hallucination rate (lower is better)"),
-    )
-    bars = (
-        alt.Chart(df)
-        .mark_bar(cornerRadiusEnd=4, height=18)
-        .encode(
-            y=y,
-            x=x,
-            color=alt.Color(
-                "family:N",
-                sort=names,
-                title=None,
-                legend=alt.Legend(orient="top"),
-                scale=alt.Scale(domain=names, range=[SUBJECT[mode], CONTEXT]),
+    base = alt.Chart(df).encode(
+        y=y,
+        yOffset=alt.YOffset("model:N", sort=models),
+        x=alt.X(
+            "rate:Q",
+            scale=alt.Scale(domain=[0, 135]),
+            axis=PERCENT,
+            title=tr(
+                "幻覺率（不會的題目裡給錯答案的比例，越低越好）",
+                "Hallucination rate (wrong answers among what it cannot answer; lower is better)",
             ),
-            tooltip=[
-                alt.Tooltip("model_text:N", title=tr("模型", "Model")),
-                alt.Tooltip(
-                    f"{field}:Q", title=tr("我們量到的幻覺率 %", "Our hallucination rate %")
-                ),
-                *(
-                    [alt.Tooltip("official:Q", title=tr("AA 官方 %", "AA's own %"))]
-                    if official
-                    else []
-                ),
-            ],
-        )
+        ),
     )
-    text = (
-        alt.Chart(df)
-        .mark_text(align="left", dx=10, color=_ink(mode))
-        .encode(y=y, x=x, text=alt.Text(f"{field}:Q", format=".1f"))
+    bars = base.mark_bar(cornerRadiusEnd=4).encode(
+        color=alt.Color(
+            "model:N",
+            sort=models,
+            title=None,
+            legend=alt.Legend(orient="top"),
+            scale=alt.Scale(domain=models, range=VERSUS[mode]),
+        ),
+        tooltip=[
+            alt.Tooltip("model:N", title=tr("模型", "Model")),
+            alt.Tooltip("group:N", title=tr("題組與設定", "Question set and setting")),
+            alt.Tooltip("rate:Q", title=tr("幻覺率 %", "Hallucination rate %")),
+            alt.Tooltip("none:Q", title=tr("說不知道 %", "Says it does not know %")),
+            alt.Tooltip("official:Q", title=tr("AA 官方的幻覺率 %", "AA's own rate %")),
+        ],
     )
-    layers = [bars, text]
-    if official and df["official"].notna().any():
-        ink = ui.PALETTES[mode]["heading"]
-        layers.append(
-            alt.Chart(df[df["official"].notna()])
-            .mark_tick(color=ink, thickness=3, size=26)
-            .encode(
-                y=y,
-                x="official:Q",
-                tooltip=[
-                    alt.Tooltip("model_text:N", title=tr("模型", "Model")),
-                    alt.Tooltip("official:Q", title=tr("AA 官方 %", "AA's own %")),
-                ],
-            )
-        )
-    return alt.layer(*layers).properties(height=alt.Step(32))
+    text = base.mark_text(align="left", dx=5, color=ink).encode(
+        text=alt.Text("rate:Q", format=".1f")
+    )
+    gaps = df[df["model"] != models[0]].copy()
+    gaps["at"] = 106
+    gaps["note"] = [tr(f"差 {g:.1f} 個百分點", f"{g:.1f} points apart") for g in gaps["gap"]]
+    note = (
+        alt.Chart(gaps)
+        .mark_text(align="left", fontWeight=600, color=ink)
+        .encode(y=y, x="at:Q", text="note:N")
+    )
+    return (bars + text + note).properties(height=alt.Step(24, **{"for": "offset"}))
 
 
 def _span(values) -> str:
@@ -550,41 +564,63 @@ def _asked_section(asked: pd.DataFrame, mode: str) -> None:
         _show(asked_chart(asked, "none", tr("沒給明確答案", "No definite answer"), mode))
 
 
-def _models_section(models: pd.DataFrame, mode: str) -> None:
-    """Gemma against the comparison model and AA's own figures, English and Chinese."""
-    _heading("和 Qwen3.8 27B、AA 官方數字比", "Against Qwen3.8 27B and AA's own figures")
-    _caption(
-        "同樣的設定（有提醒）。藍色是 Gemma 4 31B，灰色是對照的 Qwen3.8 27B；"
-        "左圖的直線是 AA 官方的數字（完整精度、完整題庫）。"
-        "Gemma 和 AA 幾乎一樣，Qwen 比 AA 高約一倍，原因還沒查明。",
-        "The same settings (with the reminder). Blue is Gemma 4 31B, grey the comparison, "
-        "Qwen3.8 27B; the tick in the left chart is AA's own figure (full precision, the "
-        "whole question set). Gemma matches AA; Qwen is about twice AA's, cause not found yet.",
+def _versus_section(df: pd.DataFrame, mode: str) -> None:
+    """The leading chart: how far apart the two models are, and in one sentence why."""
+    models, groups = _first(df["model"]), _first(df["group"])
+    first, other = models[0], models[1]
+    rest = df[df["model"] == other]
+    one = df[df["group"] == groups[0]].set_index("model")  # the first set both were run on
+    _heading(f"{first} 和 {other} 的幻覺率差多少", f"How far apart {first} and {other} are")
+    zh = (
+        f"同樣的題目、同樣的設定（有提醒、要求只回答答案），{other} 的幻覺率比 {first} 低 "
+        f"{_span(rest['gap']).rstrip('%')} 個百分點。差別主要在 {other} 比較肯說不知道"
+        f"（{groups[0]}：{one.loc[other, 'none']:.1f}% 對 {one.loc[first, 'none']:.1f}%）。"
     )
-    left, right = st.columns(2)
-    with left:
-        st.caption("**" + tr("AA 英文 600 題", "AA, English, 600") + "**")
-        _show(models_chart(models, "english", mode, official=True))
-    with right:
-        st.caption("**" + tr("中文 600 題", "Chinese, 600") + "**")
-        _show(models_chart(models, "chinese", mode, official=False))
+    en = (
+        f"The same questions and settings (reminded, asked for just the answer): {other}'s "
+        f"hallucination rate is {_span(rest['gap']).rstrip('%')} points below {first}'s, mostly "
+        f"because it says it does not know more often ({groups[0]}: "
+        f"{one.loc[other, 'none']:.1f}% against {one.loc[first, 'none']:.1f}%)."
+    )
+    if one["official"].notna().all():  # AA's own figures for the same pair
+        zh += (
+            f"AA 官方的數字是 {first} {one.loc[first, 'official']:.1f}%、{other} "
+            f"{one.loc[other, 'official']:.1f}%：{other} 我們量到的比 AA 高，原因還沒查明。"
+        )
+        en += (
+            f" AA's own figures are {one.loc[first, 'official']:.1f}% and "
+            f"{one.loc[other, 'official']:.1f}%: ours for {other} is higher, cause not found yet."
+        )
+    _caption(zh, en)
+    _show(versus_chart(df, mode))
 
 
 def charts(t: dict) -> None:
-    """The test's charts, each under the question it answers and one sentence on how to read it
-    (the figures in the sentences come from the same tables). A table that is missing leaves its
-    charts out."""
+    """The test's charts. First the comparison of the two models; the rest (conditions,
+    categories, the way of asking) folded under it, each under the question it answers with one
+    sentence on how to read it. The figures in the sentences come from the same tables; a table
+    that is missing leaves its charts out."""
     lang, mode = _lang(), ui.theme()
-    cond = conditions_frame(t, lang)
-    has_cond = cond is not None and len(cond) > 0
-    if has_cond:
-        _conditions_section(cond, mode)
-    cats = categories_frame(t, lang)
-    if has_cond and cats is not None and len(cats):
-        _categories_section(cats, _first(cond["cond_text"]), mode)
-    asked = asked_frame(t, lang)
-    if asked is not None and len(asked):
-        _asked_section(asked, mode)
     models = models_frame(t, lang)
     if models is not None and len(models):
-        _models_section(models, mode)
+        versus = versus_frame(models)
+        if len(versus) and versus["model"].nunique() == 2:
+            _versus_section(versus, mode)
+    cond = conditions_frame(t, lang)
+    cats = categories_frame(t, lang)
+    asked = asked_frame(t, lang)
+    has_cond = cond is not None and len(cond) > 0
+    has_asked = asked is not None and len(asked) > 0
+    if not (has_cond or has_asked):
+        return
+    label = tr(
+        "其他圖表：各條件、各類別、問法的影響",
+        "More charts: the conditions, the categories, the way of asking",
+    )
+    with st.expander(label, icon=":material/bar_chart:"):
+        if has_cond:
+            _conditions_section(cond, mode)
+        if has_cond and cats is not None and len(cats):
+            _categories_section(cats, _first(cond["cond_text"]), mode)
+        if has_asked:
+            _asked_section(asked, mode)
