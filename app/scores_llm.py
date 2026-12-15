@@ -14,6 +14,7 @@ from pathlib import Path
 
 import access
 import pandas as pd
+import scores_halluc
 import streamlit as st
 import ui
 from common import kept
@@ -22,6 +23,8 @@ from i18n import current, pick, tr
 from local_llm import aa_scores
 
 CATALOG = Path(__file__).resolve().parents[1] / "data" / "lab" / "llm_benchmarks.json"
+# Tests whose results are drawn as charts above their tables (the tables then fold away).
+CHARTS = {"halluc": scores_halluc.charts}
 
 
 @st.cache_data
@@ -61,13 +64,22 @@ def results_table(columns: dict, rows: list[dict]) -> None:
 
 
 def test_results(t: dict) -> None:
-    """A test's results: one table, several (capacity), or none yet (running or planned)."""
+    """A test's results: one table, several (capacity), or none yet (running or planned). A test
+    with charts (CHARTS) shows them first and keeps its tables, folded, under them."""
     if t.get("tables"):
-        for part in t["tables"]:
-            st.markdown(f"**{pick(part['title'])}**")
-            if pick(part.get("note")):
-                st.caption(pick(part["note"]))
-            results_table(part["columns"], part["rows"])
+        charts = CHARTS.get(t["id"])
+        if charts:
+            charts(t)
+            label = tr("完整數字（表格）", "All the numbers (tables)")
+            box = st.expander(label, icon=":material/table:")
+        else:
+            box = st.container()
+        with box:
+            for part in t["tables"]:
+                st.markdown(f"**{pick(part['title'])}**")
+                if pick(part.get("note")):
+                    st.caption(pick(part["note"]))
+                results_table(part["columns"], part["rows"])
     elif t.get("rows"):
         results_table(t["columns"], t["rows"])
         if any(r["where"] == "cloud" for r in t["rows"]):
