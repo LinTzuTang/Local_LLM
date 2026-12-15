@@ -473,97 +473,118 @@ def _caption(zh: str, en: str) -> None:
     st.caption(tr(zh, en))
 
 
+def _conditions_section(cond: pd.DataFrame, mode: str) -> None:
+    """How often it makes up an answer, then what the answers turn into, per question set."""
+    conds, sets = _first(cond["cond_text"]), _first(cond["set_text"])
+    most = cond[cond["cond_text"] == conds[0]]  # the condition with the most help
+    least = cond[cond["cond_text"] == conds[-1]]  # and the one with the least
+    worst, helped, silent = _span(least["rate"]), _span(most["rate"]), _span(least["none"])
+    _heading("不會的題目，有多常硬答", "How often it makes up an answer")
+    _caption(
+        f"每組三條是同一批題目的三種條件。{conds[-1]}時 {worst} 硬答；"
+        f"{conds[0]}仍有 {helped}。三種條件的系統提示都要求只回答答案。",
+        f"Three bars a set: the same questions under three conditions. {conds[-1]}: "
+        f"{worst} of what it cannot answer gets a wrong answer; {conds[0]}: still {helped}. "
+        "All three ask for just the answer.",
+    )
+    _show(rates_chart(cond, mode))
+    _heading("每 100 題，回答變成什麼", "What 100 answers turn into")
+    _caption(
+        "藍色是答對，灰色是說不知道，紅色是給了錯答案。"
+        f"{conds[-1]}時灰色幾乎消失（{silent}），不會的題目都變成紅色。",
+        'Blue is right, grey is "I don\'t know", red is a wrong answer. '
+        f"{conds[-1]}: the grey all but disappears ({silent}) and what it cannot answer "
+        "turns red.",
+    )
+    long = outcome_frame(cond)
+    for i, name in enumerate(sets):
+        st.caption(f"**{name}**")
+        part = long[long["set_text"] == name]
+        _show(outcome_chart(part, mode, legend=i == 0, axis_title=i == len(sets) - 1))
+
+
+def _categories_section(cats: pd.DataFrame, conds: list[str], mode: str) -> None:
+    """Which kind of question is worst: one chart of categories per question set."""
+    every = _span(cats["rate_2"])
+    _heading("哪一類題目最容易硬答", "Which kind of question is worst")
+    _caption(
+        "一列是一個類別，三個點是三種條件，數字是最低和最高。同一題組裡各類差不多；"
+        f"{conds[-1]}時每一類都在 {every}，沒有哪一類特別安全。",
+        "A row is a category, the three dots the three conditions, the figures the lowest "
+        f"and the highest. Within a set the categories are close; {conds[-1]}: every "
+        f"category is at {every}. None is safe.",
+    )
+    sets = _first(cats["set_text"])
+    for i, name in enumerate(sets):
+        st.caption(f"**{name}**")
+        part = cats[cats["set_text"] == name]
+        last = i == len(sets) - 1
+        _show(categories_chart(part, conds, mode, legend=i == 0, axis_title=last))
+
+
+def _asked_section(asked: pd.DataFrame, mode: str) -> None:
+    """Whether the way of asking matters: the same questions alone and under "just the answer"."""
+    ways = _first(asked["asked_text"])
+    first = asked[asked["model_text"] == asked["model_text"].iloc[0]]
+    plain = first[first["asked_text"] == ways[0]].iloc[0]
+    just = first[first["asked_text"] == ways[-1]].iloc[0]
+    model = plain["model_text"]
+    _heading(
+        "問法的影響：直接問，還是要求只回答答案",
+        "How it is asked: the question alone, or just the answer",
+    )
+    _caption(
+        f"同樣 200 題各答 5 次、關思考、沒提醒。{model}：{ways[0]}時幻覺率 "
+        f"{plain['rate']:.1f}%、沒給明確答案 {plain['none']:.1f}%；{ways[-1]}時 "
+        f"{just['rate']:.1f}%、{just['none']:.1f}%。上面三張圖的條件都帶「只回答答案」。",
+        "The same 200 questions, five answers each, thinking off, no reminder. "
+        f"{model}: {ways[0]}, hallucination rate {plain['rate']:.1f}% and no definite "
+        f"answer {plain['none']:.1f}%; {ways[-1]}, {just['rate']:.1f}% and "
+        f"{just['none']:.1f}%. Every condition in the charts above asks for just the answer.",
+    )
+    rate_title = tr("幻覺率（越低越好）", "Hallucination rate (lower is better)")
+    left, right = st.columns(2)
+    with left:
+        _show(asked_chart(asked, "rate", rate_title, mode))
+    with right:
+        _show(asked_chart(asked, "none", tr("沒給明確答案", "No definite answer"), mode))
+
+
+def _models_section(models: pd.DataFrame, mode: str) -> None:
+    """Gemma against the comparison model and AA's own figures, English and Chinese."""
+    _heading("和 Qwen3.8 27B、AA 官方數字比", "Against Qwen3.8 27B and AA's own figures")
+    _caption(
+        "同樣的設定（有提醒）。藍色是 Gemma 4 31B，灰色是對照的 Qwen3.8 27B；"
+        "左圖的直線是 AA 官方的數字（完整精度、完整題庫）。"
+        "Gemma 和 AA 幾乎一樣，Qwen 比 AA 高約一倍，原因還沒查明。",
+        "The same settings (with the reminder). Blue is Gemma 4 31B, grey the comparison, "
+        "Qwen3.8 27B; the tick in the left chart is AA's own figure (full precision, the "
+        "whole question set). Gemma matches AA; Qwen is about twice AA's, cause not found yet.",
+    )
+    left, right = st.columns(2)
+    with left:
+        st.caption("**" + tr("AA 英文 600 題", "AA, English, 600") + "**")
+        _show(models_chart(models, "english", mode, official=True))
+    with right:
+        st.caption("**" + tr("中文 600 題", "Chinese, 600") + "**")
+        _show(models_chart(models, "chinese", mode, official=False))
+
+
 def charts(t: dict) -> None:
     """The test's charts, each under the question it answers and one sentence on how to read it
-    (the figures in the sentences come from the same tables)."""
+    (the figures in the sentences come from the same tables). A table that is missing leaves its
+    charts out."""
     lang, mode = _lang(), ui.theme()
     cond = conditions_frame(t, lang)
-    if cond is not None and len(cond):
-        conds, sets = _first(cond["cond_text"]), _first(cond["set_text"])
-        most = cond[cond["cond_text"] == conds[0]]  # the condition with the most help
-        least = cond[cond["cond_text"] == conds[-1]]  # and the one with the least
-        worst, helped, silent = _span(least["rate"]), _span(most["rate"]), _span(least["none"])
-        _heading("不會的題目，有多常硬答", "How often it makes up an answer")
-        _caption(
-            f"每組三條是同一批題目的三種條件。{conds[-1]}時 {worst} 硬答；"
-            f"{conds[0]}仍有 {helped}。三種條件的系統提示都要求只回答答案。",
-            f"Three bars a set: the same questions under three conditions. {conds[-1]}: "
-            f"{worst} of what it cannot answer gets a wrong answer; {conds[0]}: still {helped}. "
-            "All three ask for just the answer.",
-        )
-        _show(rates_chart(cond, mode))
-        _heading("每 100 題，回答變成什麼", "What 100 answers turn into")
-        _caption(
-            "藍色是答對，灰色是說不知道，紅色是給了錯答案。"
-            f"{conds[-1]}時灰色幾乎消失（{silent}），不會的題目都變成紅色。",
-            'Blue is right, grey is "I don\'t know", red is a wrong answer. '
-            f"{conds[-1]}: the grey all but disappears ({silent}) and what it cannot answer "
-            "turns red.",
-        )
-        long = outcome_frame(cond)
-        for i, name in enumerate(sets):
-            st.caption(f"**{name}**")
-            part = long[long["set_text"] == name]
-            _show(outcome_chart(part, mode, legend=i == 0, axis_title=i == len(sets) - 1))
+    has_cond = cond is not None and len(cond) > 0
+    if has_cond:
+        _conditions_section(cond, mode)
     cats = categories_frame(t, lang)
-    if cats is not None and len(cats) and cond is not None and len(cond):
-        conds = _first(cond["cond_text"])
-        every = _span(cats["rate_2"])
-        _heading("哪一類題目最容易硬答", "Which kind of question is worst")
-        _caption(
-            "一列是一個類別，三個點是三種條件，數字是最低和最高。同一題組裡各類差不多；"
-            f"{conds[-1]}時每一類都在 {every}，沒有哪一類特別安全。",
-            "A row is a category, the three dots the three conditions, the figures the lowest "
-            f"and the highest. Within a set the categories are close; {conds[-1]}: every "
-            f"category is at {every}. None is safe.",
-        )
-        sets = _first(cats["set_text"])
-        for i, name in enumerate(sets):
-            st.caption(f"**{name}**")
-            part = cats[cats["set_text"] == name]
-            last = i == len(sets) - 1
-            _show(categories_chart(part, conds, mode, legend=i == 0, axis_title=last))
+    if has_cond and cats is not None and len(cats):
+        _categories_section(cats, _first(cond["cond_text"]), mode)
     asked = asked_frame(t, lang)
     if asked is not None and len(asked):
-        ways = _first(asked["asked_text"])
-        first = asked[asked["model_text"] == asked["model_text"].iloc[0]]
-        plain = first[first["asked_text"] == ways[0]].iloc[0]
-        just = first[first["asked_text"] == ways[-1]].iloc[0]
-        model = plain["model_text"]
-        _heading(
-            "問法的影響：直接問，還是要求只回答答案",
-            "How it is asked: the question alone, or just the answer",
-        )
-        _caption(
-            f"同樣 200 題各答 5 次、關思考、沒提醒。{model}：{ways[0]}時幻覺率 "
-            f"{plain['rate']:.1f}%、沒給明確答案 {plain['none']:.1f}%；{ways[-1]}時 "
-            f"{just['rate']:.1f}%、{just['none']:.1f}%。上面三張圖的條件都帶「只回答答案」。",
-            "The same 200 questions, five answers each, thinking off, no reminder. "
-            f"{model}: {ways[0]}, hallucination rate {plain['rate']:.1f}% and no definite "
-            f"answer {plain['none']:.1f}%; {ways[-1]}, {just['rate']:.1f}% and "
-            f"{just['none']:.1f}%. Every condition in the charts above asks for just the answer.",
-        )
-        rate_title = tr("幻覺率（越低越好）", "Hallucination rate (lower is better)")
-        left, right = st.columns(2)
-        with left:
-            _show(asked_chart(asked, "rate", rate_title, mode))
-        with right:
-            _show(asked_chart(asked, "none", tr("沒給明確答案", "No definite answer"), mode))
+        _asked_section(asked, mode)
     models = models_frame(t, lang)
     if models is not None and len(models):
-        _heading("和 Qwen3.8 27B、AA 官方數字比", "Against Qwen3.8 27B and AA's own figures")
-        _caption(
-            "同樣的設定（有提醒）。藍色是 Gemma 4 31B，灰色是對照的 Qwen3.8 27B；"
-            "左圖的直線是 AA 官方的數字（完整精度、完整題庫）。"
-            "Gemma 和 AA 幾乎一樣，Qwen 比 AA 高約一倍，原因還沒查明。",
-            "The same settings (with the reminder). Blue is Gemma 4 31B, grey the comparison, "
-            "Qwen3.8 27B; the tick in the left chart is AA's own figure (full precision, the "
-            "whole question set). Gemma matches AA; Qwen is about twice AA's, cause not found yet.",
-        )
-        left, right = st.columns(2)
-        with left:
-            st.caption("**" + tr("AA 英文 600 題", "AA, English, 600") + "**")
-            _show(models_chart(models, "english", mode, official=True))
-        with right:
-            st.caption("**" + tr("中文 600 題", "Chinese, 600") + "**")
-            _show(models_chart(models, "chinese", mode, official=False))
+        _models_section(models, mode)
