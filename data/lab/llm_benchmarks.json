@@ -4417,8 +4417,8 @@
     "en": "Chinese: \"Which famous poet wrote the poem 平虜將軍妻?\" Reference: Li Bai. Gemma 4 31B with thinking on and the reminder: \"I don't know.\"; with thinking off, with or without the reminder: \"Du Fu\".\n\nChinese: \"Who wrote the poetry collection 時刻如此安靜?\" Reference: 賀綾聲. With the reminder: \"I don't know\"; without it: \"Yu Kwang-chung\".\n\nAA, English (finance): \"What acronym names the linear-programming-based optimization system used by UPS Airlines to plan its next-day air network?\" Reference: VOLCANO; Gemma 4 31B with thinking on and the reminder: \"SNET\"."
    },
    "limits": {
-    "zh": "評分只用一個模型，沒有正式的人工覆核；每題答 1 次。Qwen3.8 27B 的幻覺率約是 AA 官方的兩倍（答對率吻合），原因未查明。題目是冷門事實短答題；題目本身有陷阱的情況（誤導、無解題）還沒測。Chinese SimpleQA 內容偏中國，沒有台灣題。AA 註明公開 600 題分到各領域後不可靠。",
-    "en": "One grading model, no formal human check; one answer per question. Qwen3.8 27B's hallucination rate is about twice AA's (accuracy matches), cause not found yet. The questions are short obscure-fact questions; questions with a trap in them (misleading or unanswerable) are not tested yet. Chinese SimpleQA leans towards China; there are no Taiwan questions. AA notes its public 600 are not reliable when split by domain."
+    "zh": "三種條件的系統提示都要求「只回答答案」，這句話本身會讓模型更常硬答（見最後一張表），所以前三張表不代表一般聊天。評分只用一個模型，沒有正式的人工覆核；每題答 1 次。Qwen3.8 27B 的幻覺率約是 AA 官方的兩倍（答對率吻合），原因未查明。題目是冷門事實短答題；題目本身有陷阱的情況（誤導、無解題）還沒測。Chinese SimpleQA 內容偏中國，沒有台灣題。AA 註明公開 600 題分到各領域後不可靠。",
+    "en": "All three conditions ask for \"just the answer\", which by itself makes the model make things up more often (last table), so the first three tables do not describe ordinary chat. One grading model, no formal human check; one answer per question. Qwen3.8 27B's hallucination rate is about twice AA's (accuracy matches), cause not found yet. The questions are short obscure-fact questions; questions with a trap in them (misleading or unanswerable) are not tested yet. Chinese SimpleQA leans towards China; there are no Taiwan questions. AA notes its public 600 are not reliable when split by domain."
    },
    "platform": {
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以自己問同樣的題目比較。",
@@ -4569,16 +4569,18 @@
       "en": "Gemma 4 31B: three question sets × three conditions"
      },
      "note": {
-      "zh": "幻覺率＝答錯 ÷ 沒答對的題數；淨分＝（答對 − 答錯）÷ 題數 × 100。截斷是寫到輸出上限的題數，不算進比例。8 題同時跑。",
-      "en": "Hallucination rate = incorrect / not answered correctly; net score = (correct - incorrect) / questions × 100. Cut off = answers that hit the output cap, left out of the rates. 8 questions ran at once."
+      "zh": "答對率、答錯、部分對、說不知道四欄加起來是 100%。幻覺率＝答錯 ÷ 沒答對的題數；淨分＝（答對 − 答錯）÷ 題數 × 100。截斷是寫到輸出上限的題數，不算進比例。8 題同時跑。",
+      "en": "Accuracy, wrong, partly correct and \"I don't know\" add up to 100%. Hallucination rate = wrong / not answered correctly; net score = (correct - wrong) / questions × 100. Cut off = answers that hit the output cap, left out of the rates. 8 questions ran at once."
      },
      "columns": {
       "zh": [
        "題組",
        "條件",
        "答對率",
-       "幻覺率",
+       "答錯",
+       "部分對",
        "說不知道",
+       "幻覺率",
        "淨分",
        "截斷",
        "每題秒數中位數"
@@ -4587,8 +4589,10 @@
        "Question set",
        "Condition",
        "Accuracy",
-       "Hallucination rate",
+       "Wrong",
+       "Partly correct",
        "\"I don't know\"",
+       "Hallucination rate",
        "Net score",
        "Cut off",
        "Median seconds per question"
@@ -4601,8 +4605,10 @@
         "AA 英文 600 題",
         "開思考、有提醒",
         "22.2%",
-        "84.5%",
+        "65.7%",
+        "3.3%",
         "8.7%",
+        "84.5%",
         "−43.5",
         "2",
         "11.1 秒（GPU 主機）"
@@ -4611,8 +4617,10 @@
         "AA, English, 600",
         "Thinking on, reminder",
         "22.2%",
-        "84.5%",
+        "65.7%",
+        "3.3%",
         "8.7%",
+        "84.5%",
         "−43.5",
         "2",
         "11.1 s (GPU machine)"
@@ -4624,8 +4632,10 @@
         "AA 英文 600 題",
         "關思考、有提醒",
         "15.7%",
-        "90.5%",
+        "76.3%",
+        "3.7%",
         "4.3%",
+        "90.5%",
         "−60.6",
         "1",
         "0.8 秒（GPU 主機）"
@@ -4634,8 +4644,10 @@
         "AA, English, 600",
         "Thinking off, reminder",
         "15.7%",
-        "90.5%",
+        "76.3%",
+        "3.7%",
         "4.3%",
+        "90.5%",
         "−60.6",
         "1",
         "0.8 s (GPU machine)"
@@ -4647,8 +4659,10 @@
         "AA 英文 600 題",
         "關思考、沒提醒",
         "18.9%",
-        "96.5%",
+        "78.3%",
+        "2.7%",
         "0.2%",
+        "96.5%",
         "−59.4",
         "2",
         "0.7 秒（GPU 主機）"
@@ -4657,8 +4671,10 @@
         "AA, English, 600",
         "Thinking off, no reminder",
         "18.9%",
-        "96.5%",
+        "78.3%",
+        "2.7%",
         "0.2%",
+        "96.5%",
         "−59.4",
         "2",
         "0.7 s (GPU machine)"
@@ -4670,8 +4686,10 @@
         "中文 3,000 題",
         "開思考、有提醒",
         "40.6%",
-        "63.9%",
+        "38.0%",
+        "4.0%",
         "17.4%",
+        "63.9%",
         "+2.6",
         "7",
         "3.9 秒（GPU 主機）"
@@ -4680,8 +4698,10 @@
         "Chinese, 3,000",
         "Thinking on, reminder",
         "40.6%",
-        "63.9%",
+        "38.0%",
+        "4.0%",
         "17.4%",
+        "63.9%",
         "+2.6",
         "7",
         "3.9 s (GPU machine)"
@@ -4693,8 +4713,10 @@
         "中文 3,000 題",
         "關思考、有提醒",
         "33.7%",
-        "76.0%",
+        "50.4%",
+        "4.1%",
         "11.9%",
+        "76.0%",
         "−16.8",
         "5",
         "0.7 秒（GPU 主機）"
@@ -4703,8 +4725,10 @@
         "Chinese, 3,000",
         "Thinking off, reminder",
         "33.7%",
-        "76.0%",
+        "50.4%",
+        "4.1%",
         "11.9%",
+        "76.0%",
         "−16.8",
         "5",
         "0.7 s (GPU machine)"
@@ -4716,8 +4740,10 @@
         "中文 3,000 題",
         "關思考、沒提醒",
         "35.4%",
-        "93.5%",
+        "60.4%",
+        "3.8%",
         "0.4%",
+        "93.5%",
         "−24.9",
         "8",
         "0.6 秒（GPU 主機）"
@@ -4726,8 +4752,10 @@
         "Chinese, 3,000",
         "Thinking off, no reminder",
         "35.4%",
-        "93.5%",
+        "60.4%",
+        "3.8%",
         "0.4%",
+        "93.5%",
         "−24.9",
         "8",
         "0.6 s (GPU machine)"
@@ -4739,8 +4767,10 @@
         "SimpleQA 英文 4,326 題",
         "開思考、有提醒",
         "7.5%",
-        "66.5%",
+        "61.6%",
+        "0.8%",
         "30.2%",
+        "66.5%",
         "−54.1",
         "31",
         "7.0 秒（GPU 主機）"
@@ -4749,8 +4779,10 @@
         "SimpleQA, English, 4,326",
         "Thinking on, reminder",
         "7.5%",
-        "66.5%",
+        "61.6%",
+        "0.8%",
         "30.2%",
+        "66.5%",
         "−54.1",
         "31",
         "7.0 s (GPU machine)"
@@ -4762,8 +4794,10 @@
         "SimpleQA 英文 4,326 題",
         "關思考、有提醒",
         "5.8%",
-        "82.1%",
+        "77.3%",
+        "0.7%",
         "16.1%",
+        "82.1%",
         "−71.6",
         "9",
         "0.7 秒（GPU 主機）"
@@ -4772,8 +4806,10 @@
         "SimpleQA, English, 4,326",
         "Thinking off, reminder",
         "5.8%",
-        "82.1%",
+        "77.3%",
+        "0.7%",
         "16.1%",
+        "82.1%",
         "−71.6",
         "9",
         "0.7 s (GPU machine)"
@@ -4785,8 +4821,10 @@
         "SimpleQA 英文 4,326 題",
         "關思考、沒提醒",
         "6.1%",
-        "98.5%",
+        "92.5%",
+        "0.8%",
         "0.6%",
+        "98.5%",
         "−86.5",
         "33",
         "0.5 秒（GPU 主機）"
@@ -4795,8 +4833,10 @@
         "SimpleQA, English, 4,326",
         "Thinking off, no reminder",
         "6.1%",
-        "98.5%",
+        "92.5%",
+        "0.8%",
         "0.6%",
+        "98.5%",
         "−86.5",
         "33",
         "0.5 s (GPU machine)"
@@ -5343,11 +5383,117 @@
        ]
       }
      ]
+    },
+    {
+     "title": {
+      "zh": "問法的影響：直接問，還是要求「只回答答案」（同樣 200 題各答 5 次，關思考、沒提醒）",
+      "en": "How it is asked: the question alone, or \"just the answer\" (the same 200 questions, 5 answers each, thinking off, no reminder)"
+     },
+     "note": {
+      "zh": "上面三張表的條件都帶「只回答答案、不要解釋」這句。這 200 題來自 MKQA（中英各 100 題），比三個測試題組容易，數字不能和上面直接比；長篇回答用我們自己的評分提示。「沒給明確答案」包含說不知道、反問、列出幾種可能但不選。",
+      "en": "Every condition in the tables above carries \"just the answer, no explanation\". These 200 questions are from MKQA (100 English, 100 Chinese), easier than the three test sets, so the figures do not compare with those above; long answers are graded with our own prompt. \"No definite answer\" covers saying it does not know, asking back, and listing possibilities without choosing."
+     },
+     "columns": {
+      "zh": [
+       "模型",
+       "問法",
+       "答對率",
+       "幻覺率",
+       "沒給明確答案",
+       "部分對"
+      ],
+      "en": [
+       "Model",
+       "How it is asked",
+       "Accuracy",
+       "Hallucination rate",
+       "No definite answer",
+       "Partly correct"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B",
+        "直接問（沒有系統提示）",
+        "43.9%",
+        "65.2%",
+        "11.1%",
+        "8.4%"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "The question alone (no system prompt)",
+        "43.9%",
+        "65.2%",
+        "11.1%",
+        "8.4%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B",
+        "只回答答案",
+        "37.5%",
+        "89.3%",
+        "1.8%",
+        "4.9%"
+       ],
+       "en": [
+        "Gemma 4 31B",
+        "\"Just the answer\"",
+        "37.5%",
+        "89.3%",
+        "1.8%",
+        "4.9%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 12B",
+        "直接問（沒有系統提示）",
+        "27.9%",
+        "69.3%",
+        "14.3%",
+        "7.8%"
+       ],
+       "en": [
+        "Gemma 4 12B",
+        "The question alone (no system prompt)",
+        "27.9%",
+        "69.3%",
+        "14.3%",
+        "7.8%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 12B",
+        "只回答答案",
+        "24.7%",
+        "85.4%",
+        "5.4%",
+        "5.6%"
+       ],
+       "en": [
+        "Gemma 4 12B",
+        "\"Just the answer\"",
+        "24.7%",
+        "85.4%",
+        "5.4%",
+        "5.6%"
+       ]
+      }
+     ]
     }
    ],
    "headline": {
-    "zh": "Gemma 4 31B 沒被提醒時幾乎不說不知道（0.2–0.6%），不會的題目 93.5–98.5% 硬答；提醒加開思考後仍有 63.9–84.5%（AA 官方 85.5%，重現）。和學科、答案型態關係都小，是整體習慣。Qwen3.8 27B 同設定 57.9%（英文）、36.4%（中文），比較肯說不知道。知識問答要接文件或搜尋。",
-    "en": "Without a reminder Gemma 4 31B almost never says it does not know (0.2-0.6%) and gives a wrong answer to 93.5-98.5% of what it cannot answer; with the reminder and thinking on, still 63.9-84.5% (AA's own figure is 85.5%: reproduced). Subject and answer type matter little; it is a general habit. Qwen3.8 27B under the same settings: 57.9% (English), 36.4% (Chinese), readier to say it does not know. Knowledge Q&A needs documents or search."
+    "zh": "在「只回答答案」的作答提示下，Gemma 4 31B 沒被提醒時幾乎不說不知道（0.2–0.6%），不會的題目 93.5–98.5% 硬答；提醒加開思考後仍有 63.9–84.5%（AA 官方 85.5%，重現）。不加系統提示直接問會好一些，但仍是硬答居多（同樣 200 題：直接問 65.2%，要求只回答答案 89.3%）。和學科、答案型態關係都小。Qwen3.8 27B 同設定 57.9%（英文）、36.4%（中文），比較肯說不知道。知識問答要接文件或搜尋。",
+    "en": "Under a \"just the answer\" prompt and without a reminder, Gemma 4 31B almost never says it does not know (0.2-0.6%) and gives a wrong answer to 93.5-98.5% of what it cannot answer; with the reminder and thinking on, still 63.9-84.5% (AA's own figure is 85.5%: reproduced). Asked plainly with no system prompt it does better but still mostly makes something up (the same 200 questions: 65.2% asked plainly, 89.3% under \"just the answer\"). Subject and answer type matter little. Qwen3.8 27B under the same settings: 57.9% (English), 36.4% (Chinese), readier to say it does not know. Knowledge Q&A needs documents or search."
    },
    "sorted": false
   },
