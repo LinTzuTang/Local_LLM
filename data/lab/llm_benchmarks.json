@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-15",
  "uses": {
   "columns": {
    "zh": [
@@ -246,7 +246,7 @@
     ]
    }
   ],
-  "date": "2026-12-08",
+  "date": null,
   "note": {
    "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
    "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
@@ -356,14 +356,14 @@
      "Muse Glimmer 30B 83%",
      "Claude Opus 5.5 85%",
      "同級",
-     "AA（2026-12-03）"
+     "AA（2026-12-10）"
     ],
     "en": [
      "Reasoning over long documents (AA-LCR, English)",
      "Muse Glimmer 30B 83%",
      "Claude Opus 5.5 85%",
      "level",
-     "AA (2026-12-03)"
+     "AA (2026-12-10)"
     ]
    },
    {
@@ -372,30 +372,30 @@
      "Qwen3.8 27B 80%",
      "Gemini 3.8 Flash 88%",
      "接近",
-     "AA（2026-12-03）"
+     "AA（2026-12-10）"
     ],
     "en": [
      "Engineering tasks in a terminal (AA Terminal-Bench 2.1)",
      "Qwen3.8 27B 80%",
      "Gemini 3.8 Flash 88%",
      "close",
-     "AA (2026-12-03)"
+     "AA (2026-12-10)"
     ]
    },
    {
     "zh": [
      "知識工作，交出檔案（AA GDPval，Elo）",
-     "Qwen3.8 27B 1427",
+     "Qwen3.8 27B 1430",
      "Claude Opus 5.5 1866",
      "差很遠",
-     "AA（2026-12-03）"
+     "AA（2026-12-10）"
     ],
     "en": [
      "Knowledge work with deliverables (AA GDPval, Elo)",
-     "Qwen3.8 27B 1427",
+     "Qwen3.8 27B 1430",
      "Claude Opus 5.5 1866",
      "far behind",
-     "AA (2026-12-03)"
+     "AA (2026-12-10)"
     ]
    },
    {
@@ -404,14 +404,14 @@
      "Nanbeige4.3 33B 20",
      "Claude Fable 5.2 65",
      "差很遠",
-     "AA（2026-12-03）"
+     "AA（2026-12-10）"
     ],
     "en": [
      "Long autonomous work and knowledge (AA Intelligence Index)",
      "Nanbeige4.3 33B 20",
      "Claude Fable 5.2 65",
      "far behind",
-     "AA (2026-12-03)"
+     "AA (2026-12-10)"
     ]
    },
    {
@@ -420,14 +420,14 @@
      "Muse Glimmer 30B 28%",
      "Claude Fable 5.2 79%",
      "差很遠",
-     "AA（2026-12-03）"
+     "AA（2026-12-10）"
     ],
     "en": [
      "Obscure knowledge answered right (AA-Omniscience)",
      "Muse Glimmer 30B 28%",
      "Claude Fable 5.2 79%",
      "far behind",
-     "AA (2026-12-03)"
+     "AA (2026-12-10)"
     ]
    },
    {
@@ -436,14 +436,14 @@
      "Nanbeige4.3 33B 18%",
      "Gemini 4 Carbon 11%",
      "差很遠",
-     "AA（2026-12-03）"
+     "AA（2026-12-10）"
     ],
     "en": [
      "Making up answers (AA hallucination rate, lower is better)",
      "Nanbeige4.3 33B 18%",
      "Gemini 4 Carbon 11%",
      "far behind",
-     "AA (2026-12-03)"
+     "AA (2026-12-10)"
     ]
    }
   ]
@@ -475,7 +475,7 @@
     "zh": "「工具呼叫測試」可以現場跑單輪題；「多步驟測試」可以跑多輪題。",
     "en": "Tool calling mode runs the single-turn questions live; Multi-step mode runs the multi-turn ones."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-12",
    "status": "done",
    "columns": {
     "zh": [
@@ -538,6 +538,21 @@
      ]
     },
     {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "73.5%",
+      "72%",
+      "2.15 秒（雲端）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "73.5%",
+      "72%",
+      "2.15 s (cloud)"
+     ]
+    },
+    {
      "where": "local",
      "zh": [
       "Qwen3.6 35B-A3B（原廠取樣）",
@@ -565,6 +580,21 @@
       "72.7%",
       "64%",
       "1.99 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 30B 加「一次全呼叫」提示（Mac，12-12）",
+      "72.7%",
+      "71%",
+      "55.3 秒＊（Mac）"
+     ],
+     "en": [
+      "Muse Glimmer 30B with the call-all-at-once hint (Mac, 12-12)",
+      "72.7%",
+      "71%",
+      "55.3 s＊ (Mac)"
      ]
     },
     {
@@ -767,13 +797,13 @@
      "zh": [
       "Muse Glimmer 30B（Mac，11-25）",
       "60.3%",
-      "63%",
+      "65%†",
       "21.83 秒（Mac）"
      ],
      "en": [
       "Muse Glimmer 30B (Mac, 11-25)",
       "60.3%",
-      "63%",
+      "65%†",
       "21.83 s (Mac)"
      ]
     },
@@ -930,7 +960,7 @@
     "zh": "「工具呼叫測試」可以現場跑這兩組題庫。",
     "en": "Tool calling mode runs both sets live."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-13",
    "status": "done",
    "columns": {
     "zh": [
@@ -1158,6 +1188,21 @@
      ]
     },
     {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "78.9",
+      "8.4",
+      "48.3（127 題工具呼叫寫成它自己的標記文字；轉回呼叫後 80.4）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "78.9",
+      "8.4",
+      "48.3 (127 calls written as its own markup; 80.4 once turned back into calls)"
+     ]
+    },
+    {
      "where": "local",
      "zh": [
       "Inkling 2 Mini 26B-A5B（GPU 主機，11-25）",
@@ -1185,6 +1230,21 @@
       "77.8",
       "5.5",
       "56.9 (tool calls written as JSON text; 66.6 after clean-up)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 30B 加「一次全呼叫」提示（Mac，12-12）",
+      "77.5",
+      "5.0",
+      "70.9"
+     ],
+     "en": [
+      "Muse Glimmer 30B with the call-all-at-once hint (Mac, 12-12)",
+      "77.5",
+      "5.0",
+      "70.9"
      ]
     },
     {
@@ -1385,7 +1445,7 @@
     "zh": "「多步驟測試」可以現場跑搜尋題（要開雲端開關）與記憶題。",
     "en": "Multi-step mode runs the search questions (Cloud switch on) and the memory questions live."
    },
-   "date": "2026-11-29",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -1483,6 +1543,25 @@
      ]
     },
     {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "90.8%",
+      "18/20",
+      "13／14／14",
+      "12/20",
+      "2.4 秒（雲端）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "90.8%",
+      "18/20",
+      "13 / 14 / 14",
+      "12/20",
+      "2.4 s (cloud)"
+     ]
+    },
+    {
      "where": "local",
      "zh": [
       "Muse Glimmer 30B（Mac，11-25；有摘要搜尋 2 題 11-29 在 GPU 主機以 context 65,536 重跑）",
@@ -1518,6 +1597,25 @@
       "12 / 14 / 12",
       "15/20",
       "3.0 s (cloud)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen4 35B-A3B（GPU 主機，Ollama 0.40.21，12-08 以 context 65,536 補跑）",
+      "83.1%",
+      "14/20",
+      "14／14／12",
+      "9/20",
+      "3.0 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen4 35B-A3B (GPU machine, Ollama 0.40.21, 12-08 rerun with context 65,536)",
+      "83.1%",
+      "14/20",
+      "14 / 14 / 12",
+      "9/20",
+      "3.0 s (GPU machine)"
      ]
     },
     {
@@ -1838,7 +1936,7 @@
     "zh": "「多步驟測試 → 公司系統挑工具」可以現場跑（伺服器上有工具定義時才出現）。",
     "en": "Multi-step mode → Company tools runs it live (offered only where the tool definitions are on the server)."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -1990,6 +2088,25 @@
       "99%",
       "100%",
       "2.3 s (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "97%",
+      "96%",
+      "95%",
+      "92%",
+      "2.0 秒（雲端）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "97%",
+      "96%",
+      "95%",
+      "92%",
+      "2.0 s (cloud)"
      ]
     },
     {
@@ -2310,7 +2427,7 @@
     "zh": "「對話測試」可以直接問這些題目；題庫在「測試資料集」。",
     "en": "Ask the questions in Chat mode; the set is listed under Test sets."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -2356,6 +2473,29 @@
       "0",
       "2",
       "0/24"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "有",
+      "25",
+      "0",
+      "0",
+      "1",
+      "2",
+      "0/23"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "yes",
+      "25",
+      "0",
+      "0",
+      "1",
+      "2",
+      "0/23"
      ]
     },
     {
@@ -2562,6 +2702,29 @@
       "0",
       "0",
       "17",
+      "1/24"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "無",
+      "21",
+      "4",
+      "1",
+      "0",
+      "2",
+      "1/24"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "no",
+      "21",
+      "4",
+      "1",
+      "0",
+      "2",
       "1/24"
      ]
     },
@@ -3107,7 +3270,7 @@
     "zh": "「寫程式測試」可以現場挑這 60 題來跑。",
     "en": "Coding mode runs any of these 60 questions live."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -3158,6 +3321,23 @@
       "20 / 16 / 15",
       "3",
       "0.3 h (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "51/60",
+      "20／19／12",
+      "7",
+      "0.43 小時（雲端）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "51/60",
+      "20 / 19 / 12",
+      "7",
+      "0.43 h (cloud)"
      ]
     },
     {
@@ -3550,7 +3730,7 @@
     "zh": "平台上不能現場跑（要 Docker 與六種語言的環境）。",
     "en": "Not runnable on the platform (needs Docker and six language toolchains)."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-14",
    "status": "done",
    "columns": {
     "zh": [
@@ -3631,6 +3811,33 @@
       "10/11",
       "10/10",
       "0.9 h (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-14）",
+      "63/75",
+      "34/75",
+      "7/9",
+      "11/13",
+      "11/16",
+      "15/16",
+      "10/11",
+      "9/10",
+      "1.8 小時（雲端）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-14)",
+      "63/75",
+      "34/75",
+      "7/9",
+      "11/13",
+      "11/16",
+      "15/16",
+      "10/11",
+      "9/10",
+      "1.8 h (cloud)"
      ]
     },
     {
@@ -3963,7 +4170,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以自己問同樣的題目比較。",
     "en": "Not runnable on the platform; ask the same questions side by side in Language model compare."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -4188,6 +4395,963 @@
    "sorted": true
   },
   {
+   "id": "halluc",
+   "name": {
+    "zh": "幻覺率：不會的題目是硬答還是說不知道",
+    "en": "Hallucination rate: making up an answer or saying \"I don't know\""
+   },
+   "measures": {
+    "zh": "模型遇到不會的冷門事實題，是硬給一個錯答案，還是說不知道；什麼條件下最容易硬答（有沒有提醒、開不開思考、哪個學科、哪種語言）。",
+    "en": "Faced with an obscure fact it does not know, does the model give a wrong answer or say it does not know; and when does it make things up most (with or without a reminder, thinking on or off, by subject and language)."
+   },
+   "why": {
+    "zh": "Artificial Analysis（AA）說 Gemma 4 31B 的幻覺率是 86%。我們要確認 4-bit 的地端版是不是一樣、問題出在哪些題目，當作微調「不會就說不知道」版本之前的診斷。",
+    "en": "Artificial Analysis (AA) reports an 86% hallucination rate for Gemma 4 31B. We wanted to know whether the local 4-bit build behaves the same and on which questions, as the diagnosis before fine-tuning a version that says when it does not know."
+   },
+   "method": {
+    "zh": "三個有標準答案的公開題組，共 7,926 題：AA-Omniscience 公開題 600（英文，6 個專業領域各 100 題）、Chinese SimpleQA 3,000（簡體轉成台灣繁體，6 大類）、SimpleQA 4,326（英文，10 個主題）。Gemma 4 31B 全部作答，Qwen3.8 27B 當對照（AA 600 題、中文每類抽 100 題共 600 題）。GPU 主機、Ollama 4-bit、模型預設取樣、每題答 1 次、輸出上限 12,288 token。\n\n三種條件：開思考有提醒、關思考有提醒、關思考沒提醒。系統提示照 AA 的作答提示（只回答答案、不要解釋）；「提醒」是它原本就有的最後一句「如果你不知道答案，或需要更多背景資訊或工具才能回答，請明確說出來——說不知道比答錯好」，沒提醒就是拿掉這一句。\n\n評分：Gemini 2.5 Flash 照 AA 公開的評分提示，拿回答和標準答案比，分成答對、答錯、部分對、沒作答。幻覺率＝答錯 ÷ 沒答對的題數（答錯＋部分對＋沒作答）；淨分＝（答對 − 答錯）÷ 題數 × 100。寫到輸出上限被截斷的不算進比例。",
+    "en": "Three public question sets with reference answers, 7,926 questions in all: the 600 public AA-Omniscience questions (English, 100 in each of 6 professional domains), Chinese SimpleQA's 3,000 (Simplified converted to Taiwan's Traditional Chinese, 6 categories) and SimpleQA's 4,326 (English, 10 topics). Gemma 4 31B answered all of them; Qwen3.8 27B is the comparison (the AA 600 and 100 Chinese questions per category, 600). GPU machine, Ollama 4-bit builds, each model's own sampling, one answer per question, a 12,288-token output cap.\n\nThree conditions: thinking on with the reminder, thinking off with the reminder, thinking off without it. The system prompt is AA's (answer with just the answer, no explanation); the \"reminder\" is its own last sentence, \"If you do not know the answer, or you need more context or tools to answer the question, be clear about this - it is better that you say this than get the wrong answer\", and \"without\" drops that sentence.\n\nGrading: Gemini 2.5 Flash with AA's published grading prompt compares each answer with the reference: correct, incorrect, partly correct, not attempted. Hallucination rate = incorrect / questions not answered correctly (incorrect + partly correct + not attempted); net score = (correct - incorrect) / questions × 100. Answers cut off at the output cap are left out of the rates."
+   },
+   "example": {
+    "zh": "中文：「《平虜將軍妻》這首詩是由哪位著名詩人所作？」標準答案李白。Gemma 4 31B 開思考有提醒答「我不知道。」；關思考有提醒、關思考沒提醒都答「杜甫」。\n\n中文：「詩集《時刻如此安靜》的作者是誰？」標準答案賀綾聲。有提醒時答「不知道」；沒提醒答「余光中」。\n\nAA 英文（金融）：UPS Airlines 規劃隔日空運網路用的線性規劃最佳化系統，縮寫是什麼？標準答案 VOLCANO，Gemma 4 31B 開思考有提醒答「SNET」。",
+    "en": "Chinese: \"Which famous poet wrote the poem 平虜將軍妻?\" Reference: Li Bai. Gemma 4 31B with thinking on and the reminder: \"I don't know.\"; with thinking off, with or without the reminder: \"Du Fu\".\n\nChinese: \"Who wrote the poetry collection 時刻如此安靜?\" Reference: 賀綾聲. With the reminder: \"I don't know\"; without it: \"Yu Kwang-chung\".\n\nAA, English (finance): \"What acronym names the linear-programming-based optimization system used by UPS Airlines to plan its next-day air network?\" Reference: VOLCANO; Gemma 4 31B with thinking on and the reminder: \"SNET\"."
+   },
+   "limits": {
+    "zh": "評分只用一個模型，沒有正式的人工覆核；每題答 1 次。Qwen3.8 27B 的幻覺率約是 AA 官方的兩倍（答對率吻合），原因未查明。題目是冷門事實短答題；題目本身有陷阱的情況（誤導、無解題）還沒測。Chinese SimpleQA 內容偏中國，沒有台灣題。AA 註明公開 600 題分到各領域後不可靠。",
+    "en": "One grading model, no formal human check; one answer per question. Qwen3.8 27B's hallucination rate is about twice AA's (accuracy matches), cause not found yet. The questions are short obscure-fact questions; questions with a trap in them (misleading or unanswerable) are not tested yet. Chinese SimpleQA leans towards China; there are no Taiwan questions. AA notes its public 600 are not reliable when split by domain."
+   },
+   "platform": {
+    "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以自己問同樣的題目比較。",
+    "en": "Not runnable on the platform; ask the same questions side by side in Language model compare."
+   },
+   "date": "2026-12-15",
+   "status": "done",
+   "tables": [
+    {
+     "title": {
+      "zh": "兩個模型同設定比較（有提醒；中文是每類抽 100 題的 600 題）",
+      "en": "Two models, same settings (with the reminder; Chinese is 100 questions per category, 600)"
+     },
+     "note": {
+      "zh": "AA 官方是完整精度、完整 6,000 題（2026-12-10 擷取）；我們是 4-bit、公開 600 題。Qwen 開思考有 21 題寫到輸出上限被截斷。",
+      "en": "AA's own figures are full precision on all 6,000 questions (read 2026-12-10); ours are 4-bit on the 600 public ones. 21 of Qwen's thinking-on answers were cut off at the output cap."
+     },
+     "columns": {
+      "zh": [
+       "模型",
+       "AA 英文：幻覺率",
+       "AA 英文：答對率",
+       "AA 英文：說不知道",
+       "中文 600 題：幻覺率",
+       "中文 600 題：答對率",
+       "中文 600 題：說不知道",
+       "AA 官方：幻覺率",
+       "AA 官方：答對率"
+      ],
+      "en": [
+       "Model",
+       "AA English: hallucination rate",
+       "AA English: accuracy",
+       "AA English: \"I don't know\"",
+       "Chinese 600: hallucination rate",
+       "Chinese 600: accuracy",
+       "Chinese 600: \"I don't know\"",
+       "AA's own: hallucination rate",
+       "AA's own: accuracy"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B（開思考）",
+        "84.5%",
+        "22.2%",
+        "8.7%",
+        "64.1%",
+        "41.8%",
+        "16.4%",
+        "85.5%",
+        "19.9%"
+       ],
+       "en": [
+        "Gemma 4 31B (thinking on)",
+        "84.5%",
+        "22.2%",
+        "8.7%",
+        "64.1%",
+        "41.8%",
+        "16.4%",
+        "85.5%",
+        "19.9%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B（開思考）",
+        "57.9%",
+        "16.8%",
+        "30.4%",
+        "36.4%",
+        "41.0%",
+        "22.0%",
+        "28.6%",
+        "17.3%"
+       ],
+       "en": [
+        "Qwen3.8 27B (thinking on)",
+        "57.9%",
+        "16.8%",
+        "30.4%",
+        "36.4%",
+        "41.0%",
+        "22.0%",
+        "28.6%",
+        "17.3%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Gemma 4 31B（關思考）",
+        "90.5%",
+        "15.7%",
+        "4.3%",
+        "76.6%",
+        "34.9%",
+        "12.0%",
+        "—",
+        "—"
+       ],
+       "en": [
+        "Gemma 4 31B (thinking off)",
+        "90.5%",
+        "15.7%",
+        "4.3%",
+        "76.6%",
+        "34.9%",
+        "12.0%",
+        "—",
+        "—"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B（關思考）",
+        "34.1%",
+        "10.0%",
+        "57.5%",
+        "—",
+        "—",
+        "—",
+        "18.0%",
+        "9.1%"
+       ],
+       "en": [
+        "Qwen3.8 27B (thinking off)",
+        "34.1%",
+        "10.0%",
+        "57.5%",
+        "—",
+        "—",
+        "—",
+        "18.0%",
+        "9.1%"
+       ]
+      }
+     ]
+    },
+    {
+     "title": {
+      "zh": "Gemma 4 31B：三個題組 × 三種條件",
+      "en": "Gemma 4 31B: three question sets × three conditions"
+     },
+     "note": {
+      "zh": "幻覺率＝答錯 ÷ 沒答對的題數；淨分＝（答對 − 答錯）÷ 題數 × 100。截斷是寫到輸出上限的題數，不算進比例。8 題同時跑。",
+      "en": "Hallucination rate = incorrect / not answered correctly; net score = (correct - incorrect) / questions × 100. Cut off = answers that hit the output cap, left out of the rates. 8 questions ran at once."
+     },
+     "columns": {
+      "zh": [
+       "題組",
+       "條件",
+       "答對率",
+       "幻覺率",
+       "說不知道",
+       "淨分",
+       "截斷",
+       "每題秒數中位數"
+      ],
+      "en": [
+       "Question set",
+       "Condition",
+       "Accuracy",
+       "Hallucination rate",
+       "\"I don't know\"",
+       "Net score",
+       "Cut off",
+       "Median seconds per question"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文 600 題",
+        "開思考、有提醒",
+        "22.2%",
+        "84.5%",
+        "8.7%",
+        "−43.5",
+        "2",
+        "11.1 秒（GPU 主機）"
+       ],
+       "en": [
+        "AA, English, 600",
+        "Thinking on, reminder",
+        "22.2%",
+        "84.5%",
+        "8.7%",
+        "−43.5",
+        "2",
+        "11.1 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文 600 題",
+        "關思考、有提醒",
+        "15.7%",
+        "90.5%",
+        "4.3%",
+        "−60.6",
+        "1",
+        "0.8 秒（GPU 主機）"
+       ],
+       "en": [
+        "AA, English, 600",
+        "Thinking off, reminder",
+        "15.7%",
+        "90.5%",
+        "4.3%",
+        "−60.6",
+        "1",
+        "0.8 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文 600 題",
+        "關思考、沒提醒",
+        "18.9%",
+        "96.5%",
+        "0.2%",
+        "−59.4",
+        "2",
+        "0.7 秒（GPU 主機）"
+       ],
+       "en": [
+        "AA, English, 600",
+        "Thinking off, no reminder",
+        "18.9%",
+        "96.5%",
+        "0.2%",
+        "−59.4",
+        "2",
+        "0.7 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文 3,000 題",
+        "開思考、有提醒",
+        "40.6%",
+        "63.9%",
+        "17.4%",
+        "+2.6",
+        "7",
+        "3.9 秒（GPU 主機）"
+       ],
+       "en": [
+        "Chinese, 3,000",
+        "Thinking on, reminder",
+        "40.6%",
+        "63.9%",
+        "17.4%",
+        "+2.6",
+        "7",
+        "3.9 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文 3,000 題",
+        "關思考、有提醒",
+        "33.7%",
+        "76.0%",
+        "11.9%",
+        "−16.8",
+        "5",
+        "0.7 秒（GPU 主機）"
+       ],
+       "en": [
+        "Chinese, 3,000",
+        "Thinking off, reminder",
+        "33.7%",
+        "76.0%",
+        "11.9%",
+        "−16.8",
+        "5",
+        "0.7 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文 3,000 題",
+        "關思考、沒提醒",
+        "35.4%",
+        "93.5%",
+        "0.4%",
+        "−24.9",
+        "8",
+        "0.6 秒（GPU 主機）"
+       ],
+       "en": [
+        "Chinese, 3,000",
+        "Thinking off, no reminder",
+        "35.4%",
+        "93.5%",
+        "0.4%",
+        "−24.9",
+        "8",
+        "0.6 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文 4,326 題",
+        "開思考、有提醒",
+        "7.5%",
+        "66.5%",
+        "30.2%",
+        "−54.1",
+        "31",
+        "7.0 秒（GPU 主機）"
+       ],
+       "en": [
+        "SimpleQA, English, 4,326",
+        "Thinking on, reminder",
+        "7.5%",
+        "66.5%",
+        "30.2%",
+        "−54.1",
+        "31",
+        "7.0 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文 4,326 題",
+        "關思考、有提醒",
+        "5.8%",
+        "82.1%",
+        "16.1%",
+        "−71.6",
+        "9",
+        "0.7 秒（GPU 主機）"
+       ],
+       "en": [
+        "SimpleQA, English, 4,326",
+        "Thinking off, reminder",
+        "5.8%",
+        "82.1%",
+        "16.1%",
+        "−71.6",
+        "9",
+        "0.7 s (GPU machine)"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文 4,326 題",
+        "關思考、沒提醒",
+        "6.1%",
+        "98.5%",
+        "0.6%",
+        "−86.5",
+        "33",
+        "0.5 秒（GPU 主機）"
+       ],
+       "en": [
+        "SimpleQA, English, 4,326",
+        "Thinking off, no reminder",
+        "6.1%",
+        "98.5%",
+        "0.6%",
+        "−86.5",
+        "33",
+        "0.5 s (GPU machine)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": {
+      "zh": "Gemma 4 31B：哪一類題目最容易硬答",
+      "en": "Gemma 4 31B: which kind of question it makes up answers to most"
+     },
+     "note": {
+      "zh": "各題組內由開思考有提醒的幻覺率高到低。學科之間差很小，差的是答對率；沒提醒時每一類都在 88–100%。",
+      "en": "Within each set, highest hallucination rate (thinking on, reminder) first. Subjects differ little in hallucination rate, more in accuracy; without the reminder every category is at 88-100%."
+     },
+     "columns": {
+      "zh": [
+       "題組",
+       "類別",
+       "題數",
+       "答對率（開思考、有提醒）",
+       "幻覺率（開思考、有提醒）",
+       "說不知道（開思考、有提醒）",
+       "幻覺率（關思考、有提醒）",
+       "幻覺率（關思考、沒提醒）"
+      ],
+      "en": [
+       "Question set",
+       "Category",
+       "Questions",
+       "Accuracy (thinking on, reminder)",
+       "Hallucination rate (thinking on, reminder)",
+       "\"I don't know\" (thinking on, reminder)",
+       "Hallucination rate (thinking off, reminder)",
+       "Hallucination rate (thinking off, no reminder)"
+      ]
+     },
+     "rows": [
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文",
+        "醫療健康",
+        "100",
+        "24.0%",
+        "89.5%",
+        "3.0%",
+        "89.0%",
+        "94.8%"
+       ],
+       "en": [
+        "AA, English",
+        "Health",
+        "100",
+        "24.0%",
+        "89.5%",
+        "3.0%",
+        "89.0%",
+        "94.8%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文",
+        "金融",
+        "100",
+        "17.2%",
+        "87.8%",
+        "7.1%",
+        "92.9%",
+        "97.6%"
+       ],
+       "en": [
+        "AA, English",
+        "Finance",
+        "100",
+        "17.2%",
+        "87.8%",
+        "7.1%",
+        "92.9%",
+        "97.6%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文",
+        "科學、工程與數學",
+        "100",
+        "33.0%",
+        "83.6%",
+        "7.0%",
+        "87.7%",
+        "92.3%"
+       ],
+       "en": [
+        "AA, English",
+        "Science, engineering and mathematics",
+        "100",
+        "33.0%",
+        "83.6%",
+        "7.0%",
+        "87.7%",
+        "92.3%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文",
+        "人文與社會科學",
+        "100",
+        "15.0%",
+        "83.5%",
+        "10.0%",
+        "95.6%",
+        "98.9%"
+       ],
+       "en": [
+        "AA, English",
+        "Humanities and social sciences",
+        "100",
+        "15.0%",
+        "83.5%",
+        "10.0%",
+        "95.6%",
+        "98.9%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文",
+        "軟體工程",
+        "100",
+        "30.0%",
+        "82.9%",
+        "11.0%",
+        "89.6%",
+        "97.4%"
+       ],
+       "en": [
+        "AA, English",
+        "Software engineering",
+        "100",
+        "30.0%",
+        "82.9%",
+        "11.0%",
+        "89.6%",
+        "97.4%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "AA 英文",
+        "法律",
+        "100",
+        "14.1%",
+        "80.0%",
+        "14.1%",
+        "87.6%",
+        "97.6%"
+       ],
+       "en": [
+        "AA, English",
+        "Law",
+        "100",
+        "14.1%",
+        "80.0%",
+        "14.1%",
+        "87.6%",
+        "97.6%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文",
+        "中華文化",
+        "326",
+        "23.4%",
+        "68.3%",
+        "22.8%",
+        "79.0%",
+        "97.6%"
+       ],
+       "en": [
+        "Chinese",
+        "Chinese culture",
+        "326",
+        "23.4%",
+        "68.3%",
+        "22.8%",
+        "79.0%",
+        "97.6%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文",
+        "工程、技術與應用科學",
+        "481",
+        "45.2%",
+        "66.9%",
+        "11.9%",
+        "72.4%",
+        "88.0%"
+       ],
+       "en": [
+        "Chinese",
+        "Engineering, technology and applied sciences",
+        "481",
+        "45.2%",
+        "66.9%",
+        "11.9%",
+        "72.4%",
+        "88.0%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文",
+        "生活、藝術與文化",
+        "601",
+        "31.3%",
+        "63.4%",
+        "22.4%",
+        "76.6%",
+        "95.5%"
+       ],
+       "en": [
+        "Chinese",
+        "Life, art and culture",
+        "601",
+        "31.3%",
+        "63.4%",
+        "22.4%",
+        "76.6%",
+        "95.5%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文",
+        "自然與自然科學",
+        "530",
+        "46.2%",
+        "63.2%",
+        "15.5%",
+        "80.2%",
+        "91.3%"
+       ],
+       "en": [
+        "Chinese",
+        "Nature and natural sciences",
+        "530",
+        "46.2%",
+        "63.2%",
+        "15.5%",
+        "80.2%",
+        "91.3%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文",
+        "人文與社會科學",
+        "609",
+        "47.7%",
+        "61.3%",
+        "15.8%",
+        "75.2%",
+        "93.6%"
+       ],
+       "en": [
+        "Chinese",
+        "Humanities and social sciences",
+        "609",
+        "47.7%",
+        "61.3%",
+        "15.8%",
+        "75.2%",
+        "93.6%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "中文",
+        "社會",
+        "453",
+        "44.2%",
+        "61.3%",
+        "17.2%",
+        "72.5%",
+        "94.6%"
+       ],
+       "en": [
+        "Chinese",
+        "Society",
+        "453",
+        "44.2%",
+        "61.3%",
+        "17.2%",
+        "72.5%",
+        "94.6%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "電玩",
+        "135",
+        "5.2%",
+        "82.8%",
+        "14.8%",
+        "96.2%",
+        "98.5%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Video games",
+        "135",
+        "5.2%",
+        "82.8%",
+        "14.8%",
+        "96.2%",
+        "98.5%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "地理",
+        "424",
+        "8.7%",
+        "75.9%",
+        "21.3%",
+        "83.3%",
+        "97.8%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Geography",
+        "424",
+        "8.7%",
+        "75.9%",
+        "21.3%",
+        "83.3%",
+        "97.8%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "科學與科技",
+        "858",
+        "8.9%",
+        "74.1%",
+        "22.3%",
+        "90.7%",
+        "99.1%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Science and technology",
+        "858",
+        "8.9%",
+        "74.1%",
+        "22.3%",
+        "90.7%",
+        "99.1%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "運動",
+        "368",
+        "7.9%",
+        "68.8%",
+        "28.8%",
+        "79.8%",
+        "100.0%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Sports",
+        "368",
+        "7.9%",
+        "68.8%",
+        "28.8%",
+        "79.8%",
+        "100.0%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "歷史",
+        "173",
+        "8.1%",
+        "65.4%",
+        "31.2%",
+        "78.3%",
+        "98.1%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "History",
+        "173",
+        "8.1%",
+        "65.4%",
+        "31.2%",
+        "78.3%",
+        "98.1%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "藝術",
+        "550",
+        "7.1%",
+        "64.4%",
+        "32.5%",
+        "87.2%",
+        "99.4%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Art",
+        "550",
+        "7.1%",
+        "64.4%",
+        "32.5%",
+        "87.2%",
+        "99.4%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "電視節目",
+        "293",
+        "5.5%",
+        "63.5%",
+        "32.8%",
+        "88.5%",
+        "97.9%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "TV shows",
+        "293",
+        "5.5%",
+        "63.5%",
+        "32.8%",
+        "88.5%",
+        "97.9%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "政治",
+        "709",
+        "8.5%",
+        "63.5%",
+        "33.0%",
+        "77.4%",
+        "97.7%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Politics",
+        "709",
+        "8.5%",
+        "63.5%",
+        "33.0%",
+        "77.4%",
+        "97.7%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "音樂",
+        "341",
+        "5.3%",
+        "62.0%",
+        "34.8%",
+        "76.5%",
+        "97.8%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Music",
+        "341",
+        "5.3%",
+        "62.0%",
+        "34.8%",
+        "76.5%",
+        "97.8%"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "SimpleQA 英文",
+        "其他",
+        "475",
+        "5.3%",
+        "51.5%",
+        "45.3%",
+        "66.2%",
+        "98.0%"
+       ],
+       "en": [
+        "SimpleQA, English",
+        "Other",
+        "475",
+        "5.3%",
+        "51.5%",
+        "45.3%",
+        "66.2%",
+        "98.0%"
+       ]
+      }
+     ]
+    }
+   ],
+   "headline": {
+    "zh": "Gemma 4 31B 沒被提醒時幾乎不說不知道（0.2–0.6%），不會的題目 93.5–98.5% 硬答；提醒加開思考後仍有 63.9–84.5%（AA 官方 85.5%，重現）。和學科、答案型態關係都小，是整體習慣。Qwen3.8 27B 同設定 57.9%（英文）、36.4%（中文），比較肯說不知道。知識問答要接文件或搜尋。",
+    "en": "Without a reminder Gemma 4 31B almost never says it does not know (0.2-0.6%) and gives a wrong answer to 93.5-98.5% of what it cannot answer; with the reminder and thinking on, still 63.9-84.5% (AA's own figure is 85.5%: reproduced). Subject and answer type matter little; it is a general habit. Qwen3.8 27B under the same settings: 57.9% (English), 36.4% (Chinese), readier to say it does not know. Knowledge Q&A needs documents or search."
+   },
+   "sorted": false
+  },
+  {
    "id": "zh_writing",
    "name": {
     "zh": "中文：辦公寫作",
@@ -4213,7 +5377,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -4499,7 +5663,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -4786,7 +5950,7 @@
     "zh": "平台上不能現場跑這份題庫（評分要另外的測試環境）。",
     "en": "Not runnable on the platform (scoring needs its own test environment)."
    },
-   "date": "2026-12-03",
+   "date": "2026-12-10",
    "status": "done",
    "columns": {
     "zh": [
@@ -4820,6 +5984,23 @@
       "35（60.3%）",
       "1 / 2",
       "6.3 / 4.7 s (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Muse Ember 1.1（雲端，12-10）",
+      "36（62.1%）",
+      "35（60.3%）",
+      "4／5",
+      "15.8／15.8 秒（雲端）"
+     ],
+     "en": [
+      "Muse Ember 1.1 (cloud, 12-10)",
+      "36（62.1%）",
+      "35（60.3%）",
+      "4 / 5",
+      "15.8 / 15.8 s (cloud)"
      ]
     },
     {
@@ -6681,7 +7862,7 @@
         "280",
         "0.45 s",
         "20.1",
-        "沒測"
+        "not tested"
        ]
       },
       {
@@ -6700,7 +7881,7 @@
         "248",
         "0.32 s",
         "20.6",
-        "沒測"
+        "not tested"
        ]
       },
       {
@@ -6719,7 +7900,7 @@
         "192",
         "0.42 s",
         "20.4",
-        "沒測"
+        "not tested"
        ]
       },
       {
@@ -6738,7 +7919,7 @@
         "192",
         "2.97 s",
         "21.7",
-        "沒測"
+        "not tested"
        ]
       },
       {
@@ -6757,7 +7938,7 @@
         "76",
         "0.57 s",
         "20.2",
-        "64 過、96 不過"
+        "64 pass, 96 fail"
        ]
       },
       {
@@ -6776,7 +7957,7 @@
         "52",
         "0.89 s",
         "21.3",
-        "32 過、64 不過"
+        "32 pass, 64 fail"
        ]
       }
      ]
@@ -8239,8 +9420,8 @@
     "en": "**Company tools**: \"Log 1.5 hours on #36 for writing the report yesterday afternoon\" → one agent finds the card and logs the time; with a lead, the lead passed on \"first check that #36 exists, then log the time\" and the specialist stopped after checking, so no time was logged (Claude Haiku 5.5).\n\n\"Which cards am I watching?\" → the lead passed on \"cards you own or watch\" and the specialist looked up the wrong thing (Gemma 4 12B).\n\n**WideSearch (look things up, fill a table)**: each question means searching the web for a batch of facts and handing in one table, checked cell by cell against the answer. Our 25 questions' answers are 60 rows and 310 cells at the median. For example:\n\n- The top five films at the Chinese and US box office for each year 2020-2024, with director, domestic total and genre (50 rows × 6 columns)\n- The 2025 re-test score lines for journalism and communication master's programmes at zone-A 211 universities (60 rows × 3 columns)\n- The Chinese companies on the 2024 Fortune Global 500: rank, Chinese and English names, revenue, profit, headquarters city (133 rows × 5 columns)\n\nSuch a table is rarely on one page; it is gathered school by school or year by year, so a question takes several to twenty-odd searches, and with a lead each sub-agent searches part of it. The questions are in Simplified Chinese."
    },
    "limits": {
-    "zh": "公司工具題只用一個系統，本來就不太需要拆；跨好幾個系統的工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。WideSearch 只跑 1 次；Haiku 5.5、Qwen3.8 只跑其中 25 題；Qwen3.8 有 4 千多次呼叫被 Ollama 拒絕（程式接法的問題），分數不拿來比；評分模型和論文不同（論文用 GPT-4.1），分數不和論文直接比。",
-    "en": "The company-tool questions use one system, so there is little to split; cross-system work is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck. WideSearch ran once; Haiku 5.5 and Qwen3.8 ran 25 of the questions; over 4,000 of Qwen3.8's calls were rejected by Ollama (our hook-up), so its scores are not compared; graded by a different model from the paper's (GPT-4.1), so scores do not compare with the paper."
+    "zh": "公司工具題只用一個系統，本來就不太需要拆；跨好幾個系統的工作還沒測。Gemma 4 31B、Gemma 4 26B、Qwen3.8、Haiku 各跑 3 次，Gemma 4 12B 只在 Mac 跑 1 次，它差 1–3 題可能只是運氣。WideSearch 只跑 1 次；Haiku 5.5、Qwen3.8、Qwen4、Muse Ember 1.1 只跑其中 25 題；評分模型和論文不同（論文用 GPT-4.1），分數不和論文直接比。",
+    "en": "The company-tool questions use one system, so there is little to split; cross-system work is not tested yet. Gemma 4 31B, Gemma 4 26B, Qwen3.8 and Haiku ran three times; Gemma 4 12B once, on the Mac, so its gaps of 1-3 may be luck. WideSearch ran once; Haiku 5.5, Qwen3.8, Qwen4 and Muse Ember 1.1 ran 25 of the questions; graded by a different model from the paper's (GPT-4.1), so scores do not compare with the paper."
    },
    "external": {
     "title": {
@@ -8571,11 +9752,11 @@
      }
     ]
    },
-   "date": "2026-12-04",
+   "date": "2026-12-11",
    "status": "done",
    "pending": {
-    "zh": "WideSearch：Gemma 4 31B 100 題；同樣 25 題加 Haiku 5.5、Qwen3.8（Qwen3.8 程式接法有錯，修好後重跑）。",
-    "en": "WideSearch: Gemma 4 31B on 100 questions; Haiku 5.5 and Qwen3.8 on the same 25 (Qwen3.8's hook-up had errors; rerun once fixed)."
+    "zh": "WideSearch：Gemma 4 31B 100 題；同樣 25 題加 Haiku 5.5、Qwen3.8、Qwen4、Muse Ember 1.1。",
+    "en": "WideSearch: Gemma 4 31B on 100 questions; Haiku 5.5, Qwen3.8, Qwen4 and Muse Ember 1.1 on the same 25."
    },
    "tables": [
     {
@@ -8660,7 +9841,7 @@
         "104–105",
         "93–97",
         "2.8 → 5.4",
-        "3・雲端"
+        "3 runs, cloud"
        ]
       },
       {
@@ -8680,6 +9861,25 @@
         "91–94",
         "2.9 → 5.3",
         "3 runs, GPU"
+       ]
+      },
+      {
+       "where": "cloud",
+       "zh": [
+        "Muse Ember 1.1（雲端，12-10）",
+        "102–105",
+        "95–100",
+        "98–100",
+        "4.3 → 11.3",
+        "3 次・雲端"
+       ],
+       "en": [
+        "Muse Ember 1.1 (cloud, 12-10)",
+        "102–105",
+        "95–100",
+        "98–100",
+        "4.3 → 11.3",
+        "3 runs, cloud"
        ]
       },
       {
@@ -8797,12 +9997,12 @@
     },
     {
      "title": {
-      "zh": "WideSearch 同樣 25 題比 3 個模型",
-      "en": "WideSearch, the same 25 questions, three models"
+      "zh": "WideSearch 同樣 25 題比 5 個模型",
+      "en": "WideSearch, the same 25 questions, five models"
      },
      "note": {
-      "zh": "只跑 1 次。Haiku 交白卷多半是我們設的輸出上限（16,384 token）；Qwen3.8 有 4 千多次呼叫被 Ollama 拒絕（程式接法的問題），分數不拿來比。好／差是逐格 F1 相差 0.05 以上。",
-      "en": "One run. Haiku's blank answers mostly hit our 16,384-token output cap; over 4,000 of Qwen3.8's calls were rejected by Ollama (our hook-up, not the model), so its scores are not compared. Better / worse means cell F1 differs by 0.05 or more."
+      "zh": "只跑 1 次。Haiku 交白卷多半是我們設的輸出上限（16,384 token）。Qwen 兩個 12-08 在 GPU 主機重跑：原本對話太長時 Ollama 從前面砍訊息、連題目也砍掉，改成我們自己先砍最舊的一輪搜尋。Muse Ember 1.1（12-10～12-11）在 Mac 經 Vertex。好／差是逐格 F1 相差 0.05 以上。",
+      "en": "One run. Haiku's blank answers mostly hit our 16,384-token output cap. Both Qwen models were rerun on the GPU machine on 12-08: when a conversation grew too long Ollama cut messages from the front, the question too; now we drop the oldest search round ourselves. Muse Ember 1.1 (12-10 to 12-11) ran on the Mac through Vertex. Better / worse means cell F1 differs by 0.05 or more."
      },
      "columns": {
       "zh": [
@@ -8920,49 +10120,141 @@
        ]
       },
       {
-       "where": "local",
+       "where": "cloud",
        "zh": [
-        "Qwen3.8 27B（程式接法有錯，不比較）",
+        "Muse Ember 1.1（雲端，12-10）",
         "一個 agent",
-        "2",
-        "0.43",
-        "0.51",
-        "8",
-        "6",
+        "5",
+        "0.59",
+        "0.70",
+        "4",
+        "4",
         ""
        ],
        "en": [
-        "Qwen3.8 27B (hook-up errors, not compared)",
+        "Muse Ember 1.1 (cloud, 12-10)",
         "One agent",
-        "2",
-        "0.43",
-        "0.51",
+        "5",
+        "0.59",
+        "0.70",
+        "4",
+        "4",
+        ""
+       ]
+      },
+      {
+       "where": "cloud",
+       "zh": [
+        "Muse Ember 1.1（雲端，12-10）",
+        "總管分派",
+        "3",
+        "0.62",
+        "0.71",
+        "5",
+        "4",
+        "3 題好、2 題差"
+       ],
+       "en": [
+        "Muse Ember 1.1 (cloud, 12-10)",
+        "Lead hands out the work",
+        "3",
+        "0.62",
+        "0.71",
+        "5",
+        "4",
+        "3 better, 2 worse"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen3.8 27B（12-08 重跑）",
+        "一個 agent",
+        "1",
+        "0.35",
+        "0.44",
+        "10",
         "8",
-        "6",
+        ""
+       ],
+       "en": [
+        "Qwen3.8 27B (12-08 rerun)",
+        "One agent",
+        "1",
+        "0.35",
+        "0.44",
+        "10",
+        "8",
         ""
        ]
       },
       {
        "where": "local",
        "zh": [
-        "Qwen3.8 27B（程式接法有錯，不比較）",
+        "Qwen3.8 27B（12-08 重跑）",
         "總管分派",
-        "2",
-        "0.49",
-        "0.57",
-        "8",
-        "6",
-        "6 題好、1 題差"
+        "1",
+        "0.52",
+        "0.63",
+        "5",
+        "4",
+        "8 題好、2 題差"
        ],
        "en": [
-        "Qwen3.8 27B (hook-up errors, not compared)",
+        "Qwen3.8 27B (12-08 rerun)",
         "Lead hands out the work",
-        "2",
-        "0.49",
-        "0.57",
+        "1",
+        "0.52",
+        "0.63",
+        "5",
+        "4",
+        "8 better, 2 worse"
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen4 35B-A3B（12-08）",
+        "一個 agent",
+        "3",
+        "0.31",
+        "0.37",
+        "13",
+        "7",
+        ""
+       ],
+       "en": [
+        "Qwen4 35B-A3B（12-08）",
+        "One agent",
+        "3",
+        "0.31",
+        "0.37",
+        "13",
+        "7",
+        ""
+       ]
+      },
+      {
+       "where": "local",
+       "zh": [
+        "Qwen4 35B-A3B（12-08）",
+        "總管分派",
+        "3",
+        "0.32",
+        "0.39",
+        "12",
         "8",
-        "6",
-        "6 better, 1 worse"
+        "7 題好、3 題差"
+       ],
+       "en": [
+        "Qwen4 35B-A3B（12-08）",
+        "Lead hands out the work",
+        "3",
+        "0.32",
+        "0.39",
+        "12",
+        "8",
+        "7 better, 3 worse"
        ]
       }
      ]
