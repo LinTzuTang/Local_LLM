@@ -55,16 +55,40 @@ def bench_view() -> None:
         st.info(tr("試跑結果還沒整理（data/lab/med_vqa.json）。", "No test results yet."))
         return
     sets, per, when = data["datasets"], data["per_dataset"], f"{data['date']}，{data['machine']}"
+    big = data.get("q1200")
+    if big:  # 12-08: 200 per dataset, the main result; the 300 below came first
+        st.markdown(
+            tr(
+                f"**{len(sets)} 個公開醫療資料集各 {big['per_dataset']} 題，共 1,200 題**"
+                f"（{big['date']}，{data['machine']}）。每格是答對題數。",
+                f"**{big['per_dataset']} questions from each of {len(sets)} public medical "
+                f"datasets, 1,200 in all** ({big['date']}, {data['machine']}). "
+                "Each cell is the number right.",
+            )
+        )
+        result_table(big["rows"], sets)
+        st.caption(tr(*big["notes"]))
+    first = tr("先做的試跑：", "The first smoke test: ") if big else ""
     st.markdown(
         tr(
-            f"**{len(sets)} 個公開醫療資料集各 {per} 題**（{when}）。"
-            "每格是答對題數；只是試跑，題數少，差 1～2 題不算差別。",
-            f"**{per} questions from each of {len(sets)} public medical datasets** ({when}). "
-            "Each cell is the number right; a smoke test, so one or two questions mean nothing.",
+            f"**{first}{len(sets)} 個公開醫療資料集各 {per} 題**（{when}）。"
+            "每格是答對題數；題數少，差 1～2 題不算差別。",
+            f"**{first}{per} questions from each of {len(sets)} "
+            f"public medical datasets** ({when}). Each cell is the number right; with so few "
+            "questions, one or two mean nothing.",
         )
     )
+    result_table(data["rows"], sets)
+    st.markdown("\n".join(f"- **{tr(*s['name'])}**：{tr(*s['what'])}" for s in sets.values()))
+    st.caption(tr(*data["notes"]))
+    if data.get("lingsante_modes"):
+        lingsante_modes(data["lingsante_modes"])
+
+
+def result_table(rows_in: list[dict], sets: dict) -> None:
+    """One results table: a row per model, the number right per dataset."""
     rows = []
-    for r in data["rows"]:
+    for r in rows_in:
         cells = {}
         for k, s in sets.items():
             right, asked = r["by_dataset"].get(k, [0, 0])
@@ -81,10 +105,6 @@ def bench_view() -> None:
             }
         )
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    st.markdown("\n".join(f"- **{tr(*s['name'])}**：{tr(*s['what'])}" for s in sets.values()))
-    st.caption(tr(*data["notes"]))
-    if data.get("lingsante_modes"):
-        lingsante_modes(data["lingsante_modes"])
 
 
 def lingsante_modes(modes: dict) -> None:
@@ -608,7 +628,9 @@ def view() -> None:
             "For research, not for diagnosis.",
         )
     )
-    with st.expander(tr("試跑結果：6 個醫療資料集", "Smoke test: six medical datasets")):
+    with st.expander(
+        tr("測試結果：6 個醫療資料集（1,200 題與 300 題）", "Results: six medical datasets")
+    ):
         bench_view()
     modes = {
         "one": tr(":material/image: 一張圖比較", ":material/image: One image"),

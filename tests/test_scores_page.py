@@ -20,9 +20,6 @@ def test_every_kind_and_test_draws():
     for kind in ("llm", "speech", "ocr", "external"):
         at.segmented_control[0].set_value(kind).run()
         assert not at.exception, (kind, at.exception[0].value)
-        if kind == "ocr":  # one test: no picker
-            assert len(at.selectbox) == 0, kind
-            continue
         if kind == "external":  # AA's leaderboards: a second switch
             try:
                 from local_llm import aa_media

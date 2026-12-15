@@ -1,5 +1,5 @@
 {
- "_about": "The Scores page (app/views/scores.py): what each speech and OCR test measures and how, its last test date and state. The results themselves are in data/lab/*_benchmark.json; these texts come from docs/SPEECH_EVALUATION.md and the status document. Language models are in llm_benchmarks.json.",
+ "_about": "The Scores page (app/views/scores.py): what each speech and other-model (OCR, medical images) test measures and how, its last test date and state. The results themselves are in data/lab/*_benchmark.json; these texts come from docs/SPEECH_EVALUATION.md and the status document. Language models are in llm_benchmarks.json.",
  "speech": {
   "tests": [
    {
@@ -447,6 +447,35 @@
     "headline": {
      "zh": "GLM-OCR 最準（繁中、直排古籍、翻拍都最好），但每頁約 12 秒；MiniCPM-OCR 快 4 倍、準確度居次。一般文件用 MiniCPM-OCR，要最準用 GLM-OCR。",
      "en": "GLM-OCR is the most accurate (Traditional Chinese, vertical classical pages and photographed pages) at about 12 s a page; MiniCPM-OCR is 4x faster and second. Ordinary documents: MiniCPM-OCR; most accurate: GLM-OCR."
+    }
+   },
+   {
+    "id": "med_vqa",
+    "date": "2026-12-08",
+    "status": "done",
+    "name": {
+     "zh": "醫療看圖問答（醫療模型對一般模型）",
+     "en": "Medical image questions (medical against general models)"
+    },
+    "headline": {
+     "zh": "1,200 題：醫療模型 Hulu-Med-Flash 27B 854、LingSante 3.1 Air VL 853 最好、分不出高下，Hulu-Med 每題 1.0 秒、快 10 倍；一般模型 Qwen3.8 27B 744、Qwen4 35B-A3B 743、Gemma 4 31B 719。醫療模型主要贏在病理圖；最難的專科題 MedXpertQA 反而是一般模型 Qwen4 最高。",
+     "en": "1,200 questions: the medical models Hulu-Med-Flash 27B (854) and LingSante 3.1 Air VL (853) lead and cannot be told apart, Hulu-Med 10x faster at 1.0 s a question; general models Qwen3.8 27B 744, Qwen4 35B-A3B 743, Gemma 4 31B 719. Medical models win mainly on pathology; on the hardest specialist questions (MedXpertQA) the general Qwen4 scores highest."
+    },
+    "measures": {
+     "zh": "醫療專用的看圖模型和平台的一般模型，能不能看懂醫療影像（放射、病理、論文圖等）並回答問題；醫療模型值不值得另外部署。",
+     "en": "Whether medical vision models and the platform's general models can read medical images (radiology, pathology, figures from papers...) and answer questions about them, and whether a medical model is worth deploying separately."
+    },
+    "method": {
+     "zh": "6 個公開資料集：VQA-RAD（放射影像）、PathVQA（病理）、SLAKE 中文（放射影像，轉成台灣繁體）、MedXpertQA（專科醫師等級的困難題，5 選 1）、PMC-VQA（論文裡的圖，4 選 1）、OmniMedVQA（9 種影像，2 或 4 選 1）。先各抽 50 題共 300 題（8 個模型），前兩名分不出來，再擴大到各 200 題共 1,200 題（沿用 300 題，另抽 900 題；前 6 名）。GPU 主機；醫療模型用 llama.cpp 4-bit，一般模型用 Ollama 4-bit、開思考；每題最多輸出 8,192 token，被截斷算錯。評分：選擇題看最後一行的選項字母；是非題看回答開頭；簡答題要標準答案的字出現在回答裡才算對。",
+     "en": "Six public datasets: VQA-RAD (radiology), PathVQA (pathology), SLAKE in Chinese (radiology, converted to Taiwan's Traditional Chinese), MedXpertQA (specialist-level hard questions, 5 choices), PMC-VQA (figures from papers, 4 choices), OmniMedVQA (9 kinds of image, 2 or 4 choices). First 50 from each, 300 in all (8 models); the top two could not be told apart, so 200 from each, 1,200 in all (the 300 plus 900 more; the top 6). GPU machine; medical models as llama.cpp 4-bit, general models as Ollama 4-bit with thinking on; output up to 8,192 tokens, a cut-off answer counts as wrong. Grading: multiple choice by the option letter on the last line; yes/no by the start of the answer; short answers only if the reference answer's words appear."
+    },
+    "limits": {
+     "zh": "簡答題評分較嚴，同義說法會被算錯。OmniMedVQA 有 9–10 題圖檔（多是 TIFF）讀不了，每個模型都算錯。1,200 題的 95% 信賴區間約 ±2.6 個百分點，差 30 題以內看成同級。MedGemma 兩個在 300 題落後太多，沒跑 1,200 題。研究用途，不能當診斷依據。",
+     "en": "Short answers are graded strictly: a synonym counts as wrong. 9-10 OmniMedVQA images (mostly TIFF) cannot be read and count as wrong for every model. On 1,200 questions the 95% interval is about ±2.6 points: within 30 counts as level. The two MedGemma models trailed too far at 300 and did not run the 1,200. For research, not for diagnosis."
+    },
+    "platform": {
+     "zh": "「其他模型比較」→「醫療看圖比較」可以拿同一張影像並排問醫療模型和一般模型，也可以在那裡跑資料集測試。",
+     "en": "Other models → Medical images asks medical and general models about the same image side by side, and runs the dataset test."
     }
    }
   ]

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-03～12-04（Qwen4 12-07）",
  "machine": "GCP RTX PRO 6000",
  "per_dataset": 50,
  "datasets": {
@@ -398,6 +398,226 @@
     "tokens_per_s": null,
     "vram": "76.7 GB"
    }
+  ]
+ },
+ "q1200": {
+  "date": "2026-12-08",
+  "per_dataset": 200,
+  "rows": [
+   {
+    "model": "hulu-med-flash-27b",
+    "label": "Hulu-Med Flash 27B",
+    "n": 1200,
+    "correct": 854,
+    "errors": 10,
+    "truncated": 12,
+    "median_s": 1.0,
+    "by_dataset": {
+     "vqa-rad": [
+      154,
+      200
+     ],
+     "path-vqa": [
+      153,
+      200
+     ],
+     "slake-zh": [
+      153,
+      200
+     ],
+     "medxpertqa": [
+      119,
+      200
+     ],
+     "pmc-vqa": [
+      116,
+      200
+     ],
+     "omnimedvqa": [
+      159,
+      200
+     ]
+    }
+   },
+   {
+    "model": "lingsante-3.1-air-vl",
+    "label": "LingSante 3.1 Air VL",
+    "n": 1200,
+    "correct": 853,
+    "errors": 10,
+    "truncated": 39,
+    "median_s": 9.8,
+    "by_dataset": {
+     "vqa-rad": [
+      143,
+      200
+     ],
+     "path-vqa": [
+      125,
+      200
+     ],
+     "slake-zh": [
+      150,
+      200
+     ],
+     "medxpertqa": [
+      128,
+      200
+     ],
+     "pmc-vqa": [
+      131,
+      200
+     ],
+     "omnimedvqa": [
+      176,
+      200
+     ]
+    }
+   },
+   {
+    "model": "lingshu-32b",
+    "label": "Lingshu 32B",
+    "n": 1200,
+    "correct": 775,
+    "errors": 10,
+    "truncated": 0,
+    "median_s": 0.4,
+    "by_dataset": {
+     "vqa-rad": [
+      133,
+      200
+     ],
+     "path-vqa": [
+      135,
+      200
+     ],
+     "slake-zh": [
+      164,
+      200
+     ],
+     "medxpertqa": [
+      60,
+      200
+     ],
+     "pmc-vqa": [
+      120,
+      200
+     ],
+     "omnimedvqa": [
+      163,
+      200
+     ]
+    }
+   },
+   {
+    "model": "qwen3.8:27b",
+    "label": "Qwen3.8 27B",
+    "n": 1200,
+    "correct": 744,
+    "errors": 9,
+    "truncated": 16,
+    "median_s": 3.1,
+    "by_dataset": {
+     "vqa-rad": [
+      125,
+      200
+     ],
+     "path-vqa": [
+      77,
+      200
+     ],
+     "slake-zh": [
+      138,
+      200
+     ],
+     "medxpertqa": [
+      117,
+      200
+     ],
+     "pmc-vqa": [
+      129,
+      200
+     ],
+     "omnimedvqa": [
+      158,
+      200
+     ]
+    }
+   },
+   {
+    "model": "qwen4:35b-a3b",
+    "label": "Qwen4 35B-A3B",
+    "n": 1200,
+    "correct": 743,
+    "errors": 9,
+    "truncated": 2,
+    "median_s": 3.9,
+    "by_dataset": {
+     "vqa-rad": [
+      127,
+      200
+     ],
+     "path-vqa": [
+      66,
+      200
+     ],
+     "slake-zh": [
+      129,
+      200
+     ],
+     "medxpertqa": [
+      134,
+      200
+     ],
+     "pmc-vqa": [
+      121,
+      200
+     ],
+     "omnimedvqa": [
+      166,
+      200
+     ]
+    }
+   },
+   {
+    "model": "gemma4:31b",
+    "label": "Gemma 4 31B",
+    "n": 1200,
+    "correct": 719,
+    "errors": 9,
+    "truncated": 0,
+    "median_s": 4.2,
+    "by_dataset": {
+     "vqa-rad": [
+      113,
+      200
+     ],
+     "path-vqa": [
+      73,
+      200
+     ],
+     "slake-zh": [
+      139,
+      200
+     ],
+     "medxpertqa": [
+      117,
+      200
+     ],
+     "pmc-vqa": [
+      125,
+      200
+     ],
+     "omnimedvqa": [
+      152,
+      200
+     ]
+    }
+   }
+  ],
+  "notes": [
+   "沿用 300 題的答案，再用另一組亂數多抽 900 題，設定和 300 題相同；LingSante 新題目全部放 GPU 跑（只差速度，答案方式相同）。MedGemma 兩個在 300 題落後太多，沒有跑。1,200 題的 95% 信賴區間約 ±2.6 個百分點，差 30 題以內看成同級。OmniMedVQA 有 9–10 題圖檔讀不了（多是 TIFF），每個模型都算錯。",
+   "The 300 answers kept, 900 more drawn with another seed, same settings; LingSante ran the new questions fully on the GPU (only speed differs). The two MedGemma models trailed too far at 300 and did not run. On 1,200 questions the 95% interval is about ±2.6 points: within 30 counts as level. 9-10 OmniMedVQA images (mostly TIFF) cannot be read and count as wrong for every model."
   ]
  }
 }

@@ -1,5 +1,5 @@
-"""Scores: every measured result in one place. Pick a kind of model (language, speech, document
-OCR); read "which model for what" first, then the list of tests (state, last run, one-sentence
+"""Scores: every measured result in one place. Pick a kind of model (language, speech, other
+models: OCR and medical images); read "which model for what" first, then the list of tests (state, last run, one-sentence
 conclusion), then any test: what it measures, how it was run and the results.
 
 Nothing runs here and no server is needed (no Ollama or gateway check): it only reads
@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 import asr_bench
+import med_compare
 import ocr_compare
 import scores_llm
 import speech_bench
@@ -123,9 +124,11 @@ GIST = {  # one line above the closed recommendations (the same picks as inside)
                "語音合成：Qwen3-TTS 台灣腔｜中翻英：Qwen3-ASR → TranslateGemma 12B",
                "Transcripts: Qwen3-ASR-1.7B | Speakers: Nemotron 3 | Live captions: Voxtral 4-bit | "
                "Voice: Qwen3-TTS (Taiwanese accent) | Chinese to English: Qwen3-ASR → TranslateGemma 12B"),
-    "ocr": ("一般文件：MiniCPM-OCR｜要最準或直排古籍：GLM-OCR｜大量只要大概：macOS Vision",
-            "Ordinary documents: MiniCPM-OCR | Most accurate or vertical classical text: GLM-OCR | "
-            "Large volumes, rough content: macOS Vision"),
+    "ocr": ("OCR 一般文件：MiniCPM-OCR｜要最準或直排古籍：GLM-OCR｜大量只要大概：macOS Vision｜"
+            "醫療影像問答：Hulu-Med-Flash 27B（和 LingSante 同分、快 10 倍）",
+            "OCR, ordinary documents: MiniCPM-OCR | Most accurate or vertical classical text: GLM-OCR | "
+            "Large volumes, rough content: macOS Vision | Medical image questions: Hulu-Med-Flash 27B "
+            "(level with LingSante, 10x faster)"),
 }  # fmt: skip
 ELSEWHERE = {  # tested, written up in the status document and HackMD, not drawn on this page
     "llm": ("公司資料 agent 與多 agent 場景（功能驗證：6 個場景都能跑通，沒有比較模型）",
@@ -368,7 +371,7 @@ def methods() -> dict:
 KINDS = {
     "llm": (tr("語言模型", "Language models"), "chat"),
     "speech": (tr("語音模型", "Speech models"), "graphic_eq"),
-    "ocr": (tr("文件 OCR", "Document OCR"), "document_scanner"),
+    "ocr": (tr("其他模型", "Other models"), "category"),  # OCR and medical images (key kept for ?kind=ocr links)
     "external": (tr("外部評測（AA）", "External (AA)"), "public"),
 }
 if st.query_params.get("kind") in KINDS:  # a link from a test page (?kind=speech)
@@ -573,11 +576,11 @@ if kind == "external":
     glossary()
     st.stop()
 
-# ---------------------------------------------------------------- document OCR
+# ---------------------------------------------------------------- other models: OCR, medical images
 ocr = info.get("ocr") or {}
 gist("ocr")
 if ocr.get("uses"):
-    with advice():
+    with advice("OCR 依情境選模型", "OCR: which model for what"):
         st.caption(
             tr(
                 f"{ocr['uses']['date']} 的實測結果（Apple M5 Pro）。數字是和人工標註的差異"
@@ -589,8 +592,7 @@ if ocr.get("uses"):
         uses_table(ocr["uses"]["columns"], ocr["uses"]["rows"], widths=(20, 22, 44, 14))
 tests = ocr.get("tests") or []
 overview(tests)
-st.markdown(f"### {tr('測試內容與結果', 'The test and its results')}")
-t = tests[0]  # one test: no picker
+t = pick_test("ocr", tests)
 method_card(t)
-ocr_compare.bench_view()
+{"ocr": ocr_compare.bench_view, "med_vqa": med_compare.bench_view}[t["id"]]()
 glossary()
