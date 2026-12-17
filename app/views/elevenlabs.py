@@ -1,6 +1,7 @@
 """ElevenLabs (cloud): its features to try here, one tab each (local_llm/elevenlabs.py; voice
 clone, image, talking photo, video, stems and video music since 12-10 in elevenlabs_tabs.py and
-local_llm/elevenlabs_create.py).
+local_llm/elevenlabs_create.py; making a whole video since 12-16 in elevenlabs_video.py and
+local_llm/video_maker.py).
 
 Everything on this page sends text, audio or pictures to ElevenLabs (images and videos go on to
 Google or OpenAI), so it works only with the top bar's
@@ -13,6 +14,7 @@ comparison.
 import re
 
 import elevenlabs_tabs as more
+import elevenlabs_video
 import pandas as pd
 import streamlit as st
 import ui
@@ -250,10 +252,10 @@ def tab_dub() -> None:
 
 ui.page_header("record_voice_over", tr("ElevenLabs（雲端）", "ElevenLabs (cloud)"),
                tr("直接試 ElevenLabs 的功能：文字轉語音、多人對話、轉文字、換聲、去背景音、音效、音樂、聲音設計、"
-                  "聲音複製、文字對齊、配音，以及圖片、說話照片、影片。",
+                  "聲音複製、文字對齊、配音，以及圖片、說話照片、影片，還能從主題直接做出一支有旁白、配樂和字幕的影片。",
                   "Try ElevenLabs' features: text to speech, dialogue, speech to text, voice changer, voice "
                   "isolator, sound effects, music, voice design, voice clone, forced alignment, dubbing, and "
-                  "images, talking photos and videos."),
+                  "images, talking photos and videos, and a whole video with narration, music and subtitles from a topic."),
                eyebrow=tr("模型", "Models"))  # fmt: skip
 if not el.available():
     st.error(tr("沒有 ElevenLabs 金鑰：在專案資料夾執行 `npx -y @elevenlabs/cli@latest onboard init`，它會把 "
@@ -288,7 +290,8 @@ TABS = [(":material/record_voice_over:", "文字轉語音", "Text to speech", ta
         (":material/translate:", "配音", "Dubbing", tab_dub),
         (":material/image:", "圖片", "Image", more.tab_image),
         (":material/face:", "說話照片", "Talking photo", more.tab_avatar),
-        (":material/movie:", "影片", "Video", more.tab_video)]  # fmt: skip
+        (":material/movie:", "影片", "Video", more.tab_video),
+        (":material/movie_edit:", "做影片", "Make a video", elevenlabs_video.tab_make_video)]  # fmt: skip
 st.caption(more.COST)
 for tab, (_, _, _, fn) in zip(st.tabs([f"{i} {tr(zh, en)}" for i, zh, en, _ in TABS]), TABS, strict=True):
     with tab:

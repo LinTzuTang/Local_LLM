@@ -71,21 +71,33 @@ def image_mime(name: str) -> str:
     return IMAGE_MIMES.get(name.rsplit(".", 1)[-1].lower(), "image/png")
 
 
+def start(kind: str, body: dict, http=None) -> str:
+    """Start an image or video generation: its id."""
+    r = (http or _http()).post(f"/v1/flows/{kind}", json=body)
+    if r.status_code >= 300:
+        raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:400]}")
+    return r.json()["id"]
+
+
+def check(kind: str, gid: str, http=None) -> dict | None:
+    """None while the generation runs; {"id", "data", "mime"} once done; raises if it failed."""
+    g = (http or _http()).get(f"/v1/flows/{kind}/{gid}").json()
+    if g["status"] == "completed":
+        data = httpx.get(g["content_url"], timeout=120).content  # a signed URL: no key sent
+        return {"id": gid, "data": data, "mime": g["content_mime_type"]}
+    if g["status"] == "failed":  # failed generations are not charged
+        raise RuntimeError(f"ElevenLabs: {g.get('failure_reason')}: {g.get('error_message')}")
+    return None
+
+
 def generate(kind: str, body: dict, timeout: float = 900, poll: float = 3.0, http=None) -> dict:
     """Start an image or video generation and wait for it: {"id", "data", "mime"}."""
     c = http or _http()
-    r = c.post(f"/v1/flows/{kind}", json=body)
-    if r.status_code >= 300:
-        raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:400]}")
-    gid = r.json()["id"]
+    gid = start(kind, body, c)
     end = time.monotonic() + timeout
     while time.monotonic() < end:
-        g = c.get(f"/v1/flows/{kind}/{gid}").json()
-        if g["status"] == "completed":
-            data = httpx.get(g["content_url"], timeout=120).content  # a signed URL: no key sent
-            return {"id": gid, "data": data, "mime": g["content_mime_type"]}
-        if g["status"] == "failed":  # failed generations are not charged
-            raise RuntimeError(f"ElevenLabs: {g.get('failure_reason')}: {g.get('error_message')}")
+        if done := check(kind, gid, c):
+            return done
         time.sleep(poll)
     raise TimeoutError(f"ElevenLabs generation {gid} did not finish")
 
@@ -101,15 +113,36 @@ def image(prompt: str, model: str = "gemini-3.1-flash-image", aspect: str = "1:1
     return generate("image", body, http=http)
 
 
+def video_body(prompt: str, model: str = "veo-3.1-fast-generate-001", seconds: int = 4,
+               aspect: str = "16:9", sound: bool = False,
+               first_frame: tuple[bytes, str] | None = None,
+               refs: list[tuple[bytes, str]] = (), avoid: str = "") -> dict:  # fmt: skip
+    """The request for a 720p clip. `refs` [(bytes, mime)] are up to 3 pictures whose look every
+    clip copies; Veo takes them only for 8-second clips and not with a first frame."""
+    body = {"model_id": model, "prompt": prompt, "duration_secs": seconds, "aspect_ratio": aspect,
+            "resolution": "720p", "generate_audio": sound}  # fmt: skip
+    if refs:
+        body["duration_secs"] = 8
+        body["images"] = [{"image": inline(*ref), "role": "style"} for ref in refs[:3]]
+    elif first_frame:
+        body["start_frame"] = inline(*first_frame)
+    if avoid:
+        body["negative_prompt"] = avoid
+    return body
+
+
 def video(prompt: str, model: str = "veo-3.1-fast-generate-001", seconds: int = 4,
           aspect: str = "16:9", sound: bool = False, first_frame: tuple[bytes, str] | None = None,
           http=None) -> dict:  # fmt: skip
     """A short 720p video from a description, optionally starting from a picture."""
-    body = {"model_id": model, "prompt": prompt, "duration_secs": seconds, "aspect_ratio": aspect,
-            "resolution": "720p", "generate_audio": sound}  # fmt: skip
-    if first_frame:
-        body["start_frame"] = inline(*first_frame)
+    body = video_body(prompt, model, seconds, aspect, sound, first_frame)
     return generate("video", body, http=http)
+
+
+def avatar_body(picture: tuple[bytes, str], speech: tuple[bytes, str],
+                model: str = "creatify-aurora-2", resolution: str = "480p") -> dict:
+    return {"model_id": model, "resolution": resolution, "image": inline(*picture),
+            "audio": inline(*speech)}  # fmt: skip
 
 
 def avatar(picture: tuple[bytes, str], speech: tuple[bytes, str],
@@ -117,9 +150,7 @@ def avatar(picture: tuple[bytes, str], speech: tuple[bytes, str],
            http=None) -> dict:  # fmt: skip
     """A talking photo: the face in `picture` says `speech` (audio/mpeg or audio/wav, at most
     AVATAR_MAX_S) with matching lips."""
-    body = {"model_id": model, "resolution": resolution, "image": inline(*picture),
-            "audio": inline(*speech)}  # fmt: skip
-    return generate("video", body, http=http)
+    return generate("video", avatar_body(picture, speech, model, resolution), http=http)
 
 
 # -- voices ----------------------------------------------------------------------------------------
@@ -163,5 +194,6 @@ def video_music(clip: bytes, description: str | None = None, name: str = "video.
     return b"".join(client().music.video_to_music(videos=[(name, clip)], **kwargs))
 
 
-__all__ = ["AVATAR_MODELS", "IMAGE_MODELS", "VIDEO_MODELS", "avatar", "clone", "cloned_voices",
-           "delete_voice", "generate", "image", "stems", "video", "video_music"]  # fmt: skip
+__all__ = ["AVATAR_MODELS", "IMAGE_MODELS", "VIDEO_MODELS", "avatar", "avatar_body", "check",
+           "clone", "cloned_voices", "delete_voice", "generate", "image", "start", "stems", "video",
+           "video_body", "video_music"]  # fmt: skip
