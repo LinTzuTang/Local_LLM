@@ -188,6 +188,19 @@ def _session_of(text: str) -> str | None:
     return "上午" if hour < 12 else "下午" if hour < 18 else "晚上"
 
 
+ADDONS = {"加起司": 15, "加珍珠": 10, "加椰果": 10, "加布丁": 15}  # options that cost more
+DEFECT = re.compile(r"壞|沒聲音|瑕疵|故障|不能用|破")  # a reason that makes a return a defect
+
+
+def _same_line(x: dict, w: dict) -> bool:
+    """Does a cart line match a wanted line (item, size, and at least its options)?"""
+    return (
+        x["item"] == w["item"]
+        and (not w.get("size") or x["size"] == w["size"])
+        and set(w.get("options", [])) <= set(x["options"])
+    )
+
+
 def _fn(name: str, description: str, props: dict, required: list[str]) -> dict:
     return {"type": "function", "function": {"name": name, "description": description,
                                              "parameters": {"type": "object", "properties": props,
@@ -357,50 +370,62 @@ class Session:
     ) -> dict:
         if self.submitted:
             return {"error": "訂單已經送出，不能再改"}
-        lead = re.match(r"(大|中|小)(杯|份)?", item or "")  # 「中杯四季春青茶」: the size said with the name
+        m, size = self._find_item(item, size)
+        if m is None:
+            return {"error": f"菜單沒有「{item}」", "menu": [x["item"] for x in self.spec["menu"]]}
+        got = self._options(m, size, options)
+        if "error" in got:
+            return got
+        line = {"item": m["item"], "size": got["size"], "quantity": max(int(quantity or 1), 1),
+                "options": got["picked"], "price": got["price"]}  # fmt: skip
+        self.cart.append(line)
+        return {"added": self._line_text(line), "order": [self._line_text(x) for x in self.cart], "total": self._total(),
+                "summary": f"加入 {self._line_text(line)}"}  # fmt: skip
+
+    def _find_item(self, item: str, size: str) -> tuple[dict | None, str]:
+        """The menu entry, and the size when it was said with the name (「中杯四季春青茶」)."""
+        lead = re.match(r"(大|中|小)(杯|份)?", item or "")
         m = self._menu_item(item) or (self._menu_item(item[lead.end() :]) if lead else None)
         if m is not None and lead and m.get("sizes") and not item.startswith(m["item"]):
             size = lead.group(1)
-        if m is None:
-            return {"error": f"菜單沒有「{item}」", "menu": [x["item"] for x in self.spec["menu"]]}
+        return m, size
+
+    def _options(self, m: dict, size: str, options: list | str | None) -> dict:
+        """{"size", "picked", "price"} or {"error"}: the options checked against the menu, a size said
+        among them taken as the size, the required choices (sugar, ice) there, add-ons priced."""
+        got = self._pick(m, size, options)
+        if "error" in got:
+            return got
+        picked, sizes = got["picked"], m.get("sizes") or {}
+        sz = (
+            _match(got["size"].replace("杯", "").replace("份", ""), list(sizes))
+            if got["size"] and sizes
+            else ""
+        )
+        if sizes and not sz:
+            return {"error": f"「{m['item']}」要選大小：{'、'.join(sizes)}"}
+        missing = [
+            g for g in self.spec.get("required", {}).get("*", []) if not set(g) & set(picked)
+        ]
+        if missing:
+            return {"error": f"「{m['item']}」還要選：{'、'.join(missing[0])}"}
+        price = (sizes[sz] if sz else m["price"]) + sum(ADDONS.get(o, 0) for o in picked)
+        return {"size": sz, "picked": picked, "price": price}
+
+    def _pick(self, m: dict, size: str, options: list | str | None) -> dict:
+        """{"size", "picked"}: the menu's options among those said (a size among them is the size)."""
         if isinstance(options, str):  # 「半糖、少冰」 or '[半糖, 少冰]'
             options = [o for o in re.split(r"[,，、/\s\[\]'\"]+", options) if o]
         allowed, picked = self._allowed(m), []
         for o in options or []:
-            if m.get("sizes") and o.rstrip("杯份") in m["sizes"]:  # a size said among the options
-                size = size or o
-                continue
             hit = _match(o, allowed)
-            if hit is None:
+            if m.get("sizes") and o.rstrip("杯份") in m["sizes"]:
+                size = size or o
+            elif hit is None:
                 return {"error": f"「{m['item']}」沒有「{o}」這個選項", "options": allowed}
-            picked.append(hit)
-        if m.get("sizes"):
-            sz = (
-                _match(size.replace("杯", "").replace("份", ""), list(m["sizes"])) if size else None
-            )
-            if sz is None:
-                return {"error": f"「{m['item']}」要選大小：{'、'.join(m['sizes'])}"}
-            price = m["sizes"][sz]
-        else:
-            sz, price = "", m["price"]
-        for group in self.spec.get("required", {}).get("*", []):
-            if not set(group) & set(picked):
-                return {"error": f"「{m['item']}」還要選：{'、'.join(group)}"}
-        price += (
-            15 * picked.count("加起司")
-            + 10 * sum(o in ("加珍珠", "加椰果") for o in picked)
-            + 15 * picked.count("加布丁")
-        )
-        line = {
-            "item": m["item"],
-            "size": sz,
-            "quantity": max(int(quantity or 1), 1),
-            "options": picked,
-            "price": price,
-        }
-        self.cart.append(line)
-        return {"added": self._line_text(line), "order": [self._line_text(x) for x in self.cart], "total": self._total(),
-                "summary": f"加入 {self._line_text(line)}"}  # fmt: skip
+            else:
+                picked.append(hit)
+        return {"size": size, "picked": picked}
 
     def _line_text(self, x: dict) -> str:
         unit = "份" if x["item"] == "薯條" else "杯"
@@ -480,25 +505,13 @@ class Session:
         self, order_id: str, items: list | str, reason: str, defect: bool | None = None
     ) -> dict:
         o = self._order(order_id)
-        if o is None:
-            return {"error": f"查不到訂單 {order_id}"}
-        if o.get("delivered_day") is None:
-            return {"error": "這筆訂單還沒送達，不能退貨"}
-        if -o["delivered_day"] > 7:
-            return {"error": "已超過到貨 7 天，不能退貨"}
-        if isinstance(items, str):
-            items = [x for x in re.split(r"[,，、]+", items) if x]
-        picked = []
-        for it in items:
-            hit = _match(it, [i["item"] for i in o["items"]])
-            if hit is None:
-                return {"error": f"訂單 {o['order_id']} 裡沒有「{it}」"}
-            picked.append(hit)
-        defect = (
-            bool(defect)
-            if defect is not None
-            else bool(re.search(r"壞|沒聲音|瑕疵|故障|不能用|破", reason or ""))
-        )
+        why = self._not_returnable(o, order_id)
+        if why:
+            return {"error": why}
+        picked = self._pick_items(o, items)
+        if isinstance(picked, str):
+            return {"error": picked}
+        defect = bool(defect) if defect is not None else bool(DEFECT.search(reason or ""))
         refund = sum(i["price"] for i in o["items"] if i["item"] in picked) - (0 if defect else 60)
         self.done = {
             "order_id": o["order_id"],
@@ -509,6 +522,23 @@ class Session:
         }
         return {"return_no": f"R{o['order_id'][1:]}", "items": picked, "refund": refund, "shipping_fee": 0 if defect else 60,
                 "pickup": "物流兩天內到府收件", "summary": f"退貨成立：{'、'.join(picked)}，退款 {refund} 元"}  # fmt: skip
+
+    @staticmethod
+    def _not_returnable(o: dict | None, order_id: str) -> str:
+        if o is None:
+            return f"查不到訂單 {order_id}"
+        if o.get("delivered_day") is None:
+            return "這筆訂單還沒送達，不能退貨"
+        return "已超過到貨 7 天，不能退貨" if -o["delivered_day"] > 7 else ""
+
+    @staticmethod
+    def _pick_items(o: dict, items: list | str) -> list[str] | str:
+        """The order's items the caller named, or what is wrong."""
+        if isinstance(items, str):
+            items = [x for x in re.split(r"[,，、]+", items) if x]
+        picked = [_match(it, [i["item"] for i in o["items"]]) for it in items]
+        bad = [it for it, hit in zip(items, picked, strict=True) if hit is None]
+        return f"訂單 {o['order_id']} 裡沒有「{bad[0]}」" if bad else picked
 
     # flight --------------------------------------------------------------------------------
 
@@ -595,82 +625,98 @@ class Session:
 
     def view(self) -> dict:
         """The live panel: what the system holds now, and the check against the role card."""
-        lines, status = [], ""
-        if self.kind == "order":
-            lines = [self._line_text(x) for x in self.cart] + (
-                [f"合計 {self._total()} 元"] if self.cart else []
-            )
-            status = "已送出" if self.submitted else ("點餐中" if self.cart else "還沒點")
-            if self.submitted and self.submitted.get("pickup"):
-                lines.append(
-                    f"{self.submitted['name']}／{self.submitted['phone']}／{self.submitted['pickup']} 取"
-                )
-        elif self.kind == "support":
-            if self.done:
-                lines = [
-                    f"退貨：{self.done['order_id']} {'、'.join(self.done['items'])}",
-                    f"退款 {self.done['refund']} 元",
-                ]
-            status = "已建立退貨" if self.done else ("已查到訂單" if self.found else "還沒查到訂單")
-        elif self.kind == "flight":
-            if self.done:
-                lines = [f"新航班 {self.done['flight']} {day_text(self.done['day'], self.today)} {self.done['dep']}",
-                         f"收費 {self.done['total']} 元"]  # fmt: skip
-            status = "已改票" if self.done else ("已查到訂位" if self.found else "還沒查到訂位")
-        else:
-            if self.done:
-                d = self.done
-                lines = [f"{d['department']} {d['doctor']} {day_text(d['day'], self.today)}{d['session']} {d['number']} 號",
-                         f"{d['name']}／{d['phone']}"]  # fmt: skip
-            status = "已掛號" if self.done else "還沒掛號"
+        lines, status = getattr(self, f"_view_{self.kind}")()
         return {"type": "scenario_state", "scenario": self.id, "name": self.name, "status": status,
                 "lines": lines, "check": self.check()}  # fmt: skip
 
+    def _view_order(self) -> tuple[list[str], str]:
+        lines = [self._line_text(x) for x in self.cart] + (
+            [f"合計 {self._total()} 元"] if self.cart else []
+        )
+        s = self.submitted or {}
+        if s.get("pickup"):
+            lines.append(f"{s['name']}／{s['phone']}／{s['pickup']} 取")
+        return lines, "已送出" if s else ("點餐中" if self.cart else "還沒點")
+
+    def _view_support(self) -> tuple[list[str], str]:
+        d = self.done
+        lines = (
+            [f"退貨：{d['order_id']} {'、'.join(d['items'])}", f"退款 {d['refund']} 元"]
+            if d
+            else []
+        )
+        return lines, "已建立退貨" if d else ("已查到訂單" if self.found else "還沒查到訂單")
+
+    def _view_flight(self) -> tuple[list[str], str]:
+        d = self.done
+        lines = (
+            [
+                f"新航班 {d['flight']} {day_text(d['day'], self.today)} {d['dep']}",
+                f"收費 {d['total']} 元",
+            ]
+            if d
+            else []
+        )
+        return lines, "已改票" if d else ("已查到訂位" if self.found else "還沒查到訂位")
+
+    def _view_clinic(self) -> tuple[list[str], str]:
+        d = self.done
+        if not d:
+            return [], "還沒掛號"
+        return [f"{d['department']} {d['doctor']} {day_text(d['day'], self.today)}{d['session']} {d['number']} 號",
+                f"{d['name']}／{d['phone']}"], "已掛號"  # fmt: skip
+
     def check(self) -> dict:
         """Does what the system holds match the role card's target? {"ok", "items": [{"what", "ok"}]}."""
-        t, items = self.spec["target"], []
-
-        def add(what: str, ok: bool) -> None:
-            items.append({"what": what, "ok": bool(ok)})
-
-        if self.kind == "order":
-            want = t["items"]
-            for w in want:
-                got = [x for x in self.cart if x["item"] == w["item"] and (not w.get("size") or x["size"] == w["size"])
-                       and set(w.get("options", [])) <= set(x["options"])]  # fmt: skip
-                label = (f"{w['size'] + '杯' if w.get('size') else ''}{w['item']}" + (f"（{'、'.join(w['options'])}）" if w.get("options") else "")
-                         + f" ×{w['quantity']}")  # fmt: skip
-                add(label, sum(x["quantity"] for x in got) == w["quantity"])
-            extra = sum(x["quantity"] for x in self.cart) - sum(w["quantity"] for w in want)
-            add("沒有多點別的", extra == 0)
-            if t.get("name"):
-                s = self.submitted or {}
-                add(f"姓{t['name']}、電話、{t['pickup']} 取", t["name"] in (s.get("name") or "")
-                    and s.get("phone") == t["phone"] and s.get("pickup") == t["pickup"])  # fmt: skip
-            add("訂單已送出", bool(self.submitted))
-        elif self.kind == "support":
-            r, d = t["return"], self.done or {}
-            add(f"退貨單：{r['order_id']}", d.get("order_id") == r["order_id"])
-            add(f"只退{'、'.join(r['items'])}", sorted(d.get("items", [])) == sorted(r["items"]))
-            add("算瑕疵（免運費）", d.get("defect") == r["defect"])
-        elif self.kind == "flight":
-            d = self.done or {}
-            f = self._flight(t["flight"])
-            add(f"改到{day_text(t['day'], self.today)}下午的 {t['flight']}（{f['dep']}）",
-                d.get("flight") == t["flight"] and d.get("day") == t["day"])  # fmt: skip
-            add(
-                f"總費用不超過 {t['max_total']} 元",
-                bool(d) and d.get("total", 1e9) <= t["max_total"],
-            )
-        else:
-            d = self.done or {}
-            add(f"{t['department']} {day_text(t['day'], self.today)}{t['session']}",
-                d.get("department") == t["department"] and d.get("day") == t["day"] and d.get("session") == t["session"])  # fmt: skip
-            add(
-                f"姓{t['name']}、電話正確",
-                t["name"] in (d.get("name") or "") and d.get("phone") == t["phone"],
-            )
+        items = [
+            {"what": w, "ok": bool(ok)}
+            for w, ok in getattr(self, f"_check_{self.kind}")(self.spec["target"])
+        ]
         return {"ok": all(i["ok"] for i in items), "items": items}
+
+    def _check_order(self, t: dict) -> list[tuple[str, bool]]:
+        out = []
+        for w in t["items"]:
+            got = sum(x["quantity"] for x in self.cart if _same_line(x, w))
+            size = w["size"] + "杯" if w.get("size") else ""
+            opts = f"（{'、'.join(w['options'])}）" if w.get("options") else ""
+            out.append((f"{size}{w['item']}{opts} ×{w['quantity']}", got == w["quantity"]))
+        extra = sum(x["quantity"] for x in self.cart) - sum(w["quantity"] for w in t["items"])
+        out.append(("沒有多點別的", extra == 0))
+        if t.get("name"):
+            s = self.submitted or {}
+            ok = (
+                t["name"] in (s.get("name") or "")
+                and s.get("phone") == t["phone"]
+                and s.get("pickup") == t["pickup"]
+            )
+            out.append((f"姓{t['name']}、電話、{t['pickup']} 取", ok))
+        return out + [("訂單已送出", bool(self.submitted))]
+
+    def _check_support(self, t: dict) -> list[tuple[str, bool]]:
+        r, d = t["return"], self.done or {}
+        return [(f"退貨單：{r['order_id']}", d.get("order_id") == r["order_id"]),
+                (f"只退{'、'.join(r['items'])}", sorted(d.get("items", [])) == sorted(r["items"])),
+                ("算瑕疵（免運費）", d.get("defect") == r["defect"])]  # fmt: skip
+
+    def _check_flight(self, t: dict) -> list[tuple[str, bool]]:
+        d, f = self.done or {}, self._flight(t["flight"])
+        return [(f"改到{day_text(t['day'], self.today)}下午的 {t['flight']}（{f['dep']}）",
+                 d.get("flight") == t["flight"] and d.get("day") == t["day"]),
+                (f"總費用不超過 {t['max_total']} 元", bool(d) and d.get("total", 1e9) <= t["max_total"])]  # fmt: skip
+
+    def _check_clinic(self, t: dict) -> list[tuple[str, bool]]:
+        d = self.done or {}
+        when = (d.get("department"), d.get("day"), d.get("session")) == (
+            t["department"],
+            t["day"],
+            t["session"],
+        )
+        who = t["name"] in (d.get("name") or "") and d.get("phone") == t["phone"]
+        return [
+            (f"{t['department']} {day_text(t['day'], self.today)}{t['session']}", when),
+            (f"姓{t['name']}、電話正確", who),
+        ]
 
 
 __all__ = ["Session", "load", "names", "parse_day", "role_card"]
