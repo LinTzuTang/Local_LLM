@@ -25,7 +25,7 @@ from common import (
     model_options,
 )
 from i18n import tr
-from voice_scene_ui import cascade_switches, scenario_picker, sim_goals
+from voice_scene_ui import cascade_switches, sim_goals
 
 from local_llm import tts, user_sim, voice_agent, voice_cloud, voice_omni
 
@@ -174,8 +174,7 @@ def panel(page: str = va.PAGE) -> None:
 
     with st.container(border=True):
         st.markdown(f":material/tune: **{tr('設定', 'Settings')}**")
-        scenario = scenario_picker()
-        engines = engine_choices(scenario)
+        engines = engine_choices()
         st.session_state.setdefault("va_engine", "cascade")
         if st.session_state.va_engine not in engines:
             st.session_state.va_engine = "cascade"
@@ -434,7 +433,7 @@ def panel(page: str = va.PAGE) -> None:
             if voice_limits:
                 st.caption(f":material/record_voice_over: {tr('助理的聲音', 'Assistant voice')}："
                            f"{voice_limits}")  # fmt: skip
-            net, barge = cascade_switches(scenario)
+            net, barge = cascade_switches()
 
         st.markdown(f"**{tr('架構', 'How it works')}**")
         tts_label = voice_source(tts.find(voice, voices)) if kind == "cascade" else None
@@ -443,7 +442,7 @@ def panel(page: str = va.PAGE) -> None:
                                                     pause=asr in va.PAUSE_MODELS, hear=hear)),
                           width="content")  # fmt: skip
 
-    demo, script_note = test_script(user_names, short, scenario)
+    demo, script_note = test_script(user_names, short)
 
     if not single and voice_agent.DEFAULT_LLM not in installed:
         download_control(voice_agent.DEFAULT_LLM, key="va_pull_llm", page=page)
@@ -470,7 +469,6 @@ def panel(page: str = va.PAGE) -> None:
                 "engine": engine,
                 "captions": captions,
                 "hear": hear,
-                "scenario": scenario,
             },  # fmt: skip
             "labels": labels,
             "demo": demo,
@@ -499,7 +497,7 @@ def panel(page: str = va.PAGE) -> None:
              query_params={"kind": "speech"})  # fmt: skip
 
 
-def engine_choices(scenario: str) -> list[str]:
+def engine_choices(scenario: str = "") -> list[str]:
     """The cascade, the local speech models (not for a scenario: they call no tools), and the cloud
     engines while the top bar's switch is on; fish-realtime1 runs here, so it only needs to be up."""
     engines = ["cascade"]
@@ -528,7 +526,7 @@ def where_notice(engine: str, info: dict) -> None:
     )
 
 
-def test_script(voice_names: list[str], short, scenario: str = "") -> tuple[dict | None, str]:
+def test_script(voice_names: list[str], short) -> tuple[dict | None, str]:
     """The test-script picker (a conversation without a microphone): the component's demo data
     ({"lines": [{text, barge, pcm}], "barge_after_ms"}) and a caption describing it."""
     with st.container(border=True):
@@ -609,7 +607,7 @@ def test_script(voice_names: list[str], short, scenario: str = "") -> tuple[dict
             )
             pairs = va.parse_lines(text)
         elif key == "simulate":
-            goals = sim_goals(scenario)
+            goals = sim_goals()
             options = [*goals, "custom"]
             g1, g2 = st.columns([3, 1])
             goal_key = g1.selectbox(

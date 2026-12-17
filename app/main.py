@@ -78,6 +78,12 @@ pages = {
             "Live voice assistant",
             ":material/support_agent:",
         ),
+        page(
+            "views/voice_scenes.py",
+            "語音客服情境",
+            "Voice agent scenarios",
+            ":material/storefront:",
+        ),
         page("views/knowledge.py", "知識庫 RAG", "Knowledge base", ":material/library_books:"),
     ],
     tr("總控", "Control"): [

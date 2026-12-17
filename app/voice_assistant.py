@@ -186,6 +186,13 @@ def scene_labels() -> dict:
         "scene_empty": tr("系統裡還沒有東西", "Nothing in the system yet"),
         "scene_goal": tr("角色卡目標", "Role card's goal"),
         "scene_pass": tr("達成角色卡目標", "Role card's goal reached"),
+        "mascot_states": {
+            "off": tr("按「開始通話」跟我說話", "Press Call to talk to me"),
+            "idle": tr("我在聽，請說", "I'm listening"),
+            "listening": tr("嗯嗯，在聽…", "Listening…"),
+            "thinking": tr("想一下…", "Thinking…"),
+            "speaking": tr("說話中", "Speaking"),
+        },
     }
 
 

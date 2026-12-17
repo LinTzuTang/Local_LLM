@@ -53,7 +53,18 @@ export default function (component) {
     status: $(".va-status"), chat: $(".va-chat"), live: $(".va-live"),
     liveText: $(".va-live-text"), cards: $(".va-cards"), timeline: $(".va-timeline"),
     metrics: $(".va-metrics"), scene: $(".va-scene"),
+    root: $(".va-root"), mascot: $(".va-mascot"), mascotName: $(".va-mascot-name"),
+    mascotState: $(".va-mascot-state"), capUser: $(".va-cap-user"), capAsst: $(".va-cap-asst"),
   };
+  // "character" view (views/voice_scenes.py): a mascot that talks instead of the chat, timeline and metrics
+  const character = data.view === "character";
+  ui.root.classList.toggle("character", character);
+  if (character && data.mascot) {
+    ui.mascot.style.setProperty("--m", data.mascot.color);
+    ui.root.style.setProperty("--va-mascot", data.mascot.color);
+    ui.mascot.setAttribute("data-acc", data.mascot.accessory || "");
+    ui.mascotName.textContent = data.mascot.name || "";
+  }
   $(".va-mic-label").textContent = L.mic;
   $(".va-demo-label").textContent = L.demo;
   $(".va-stop-label").textContent = L.stop;
@@ -83,6 +94,7 @@ export default function (component) {
     ui.status.textContent = statusText();
     renderChat();
     renderScene();
+    renderStage();
     renderCards();
     renderTimeline();
     renderMetrics();
@@ -144,10 +156,30 @@ export default function (component) {
     ui.liveText.textContent = hearing ? L.user_talking : (s.toolsRunning ? L.tools_running : "");
   }
 
+  // The mascot's state: speaking (its audio plays), listening (the user talks), thinking (the model or a
+  // tool is working), idle, or off (no call); the captions are each side's latest words.
+  function renderStage() {
+    if (!character) return;
+    const live = s && ["connecting", "live", "finishing"].includes(s.phase);
+    let state = "off";
+    if (live && s.speaking.size) state = "speaking";
+    else if (live && s.userSpeaking) state = "listening";
+    else if (live && (s.toolsRunning || s.segs.llm.some((x) => x.end === null) || !s.llmReady)) state = "thinking";
+    else if (live) state = "idle";
+    ui.mascot.setAttribute("class", `va-mascot ${state}`);
+    ui.mascotState.textContent = (L.mascot_states || {})[state] || "";
+    const last = (role) => {
+      const m = s ? [...s.messages].reverse().find((x) => x.role === role && x.text) : null;
+      return m ? m.text : "";
+    };
+    ui.capUser.textContent = last("user");
+    ui.capAsst.textContent = last("asst");
+  }
+
   // A scenario call (voice_scenarios.py): what the business's system holds now, and the check
   // against the caller's role card.
   function renderScene() {
-    const v = s && s.scene;
+    const v = (s && s.scene) || data.scene;  // before a call: the page's empty order and checklist
     if (!v) { ui.scene.innerHTML = ""; ui.scene.className = "va-scene"; return; }
     const lines = (v.lines || []).map((x) => `<li>${esc(x)}</li>`).join("") ||
       `<li class="va-note">${esc(L.scene_empty || "—")}</li>`;

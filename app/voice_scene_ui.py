@@ -1,5 +1,5 @@
-"""The live voice assistant's scenario parts (local_llm/voice_scenarios.py): the scenario picker and
-role card, the cascade's switches under a scenario, and the role card as the simulated caller's goal."""
+"""Parts of the live voice assistant's panel (voice_panel.py): the cascade's lookup and barge-in
+switches, and the simulated user's goals."""
 
 import streamlit as st
 import voice_assistant as va
@@ -9,16 +9,9 @@ from i18n import tr
 from local_llm import voice_agent
 
 
-def cascade_switches(scenario: str) -> tuple[bool, bool]:
-    """The cascade's lookups switch (not for a scenario: its tools are a mock system, always on)
-    and barge-in switch: (net, barge)."""
+def cascade_switches() -> tuple[bool, bool]:
+    """The cascade's lookups switch and barge-in switch: (net, barge)."""
     n1, n2 = st.columns([2.2, 1])
-    if scenario:
-        st.session_state.setdefault("va_barge", True)
-        barge = n2.toggle(tr("允許插話（barge-in）", "Allow barge-in"), **kept("va_barge"))
-        n1.caption(tr(":material/storefront: 情境的工具是店家的模擬系統，一律開啟。",
-                      ":material/storefront: A scenario's tools are a mock system, always on."))  # fmt: skip
-        return True, barge
     st.session_state.setdefault("va_net", False)
     net = n1.toggle(
         tr(
@@ -65,50 +58,9 @@ def cascade_switches(scenario: str) -> tuple[bool, bool]:
     return net, barge
 
 
-def scenario_picker() -> str:
-    """The assistant itself, or the agent of a made-up business (voice_scenarios.py) with the caller's
-    role card; returns the scenario id or ""."""
-    from local_llm import voice_scenarios
-
-    names = voice_scenarios.names(tr("zh", "en"))
-    st.session_state.setdefault("va_scenario", "")
-    if st.session_state.va_scenario not in ("", *names):
-        st.session_state.va_scenario = ""
-    sid = st.selectbox(
-        tr("情境", "Scenario"),
-        ["", *names],
-        format_func=lambda k: names.get(k) or tr("一般語音助理（天氣、找地點）", "The voice assistant (weather, places)"),
-        help=tr("選一個虛構店家：助理變成那家店的客服或店員，工具是店家的模擬系統（不會真的下單或掛號）。"
-                "照角色卡跟它講，右邊即時顯示系統裡的訂單，結束時對照角色卡看有沒有達成。"
-                "Qwen3-Omni、MiniCPM-o 不會呼叫工具，選了情境就不列出。",
-                "A made-up business: the assistant becomes its agent, with tools on a mock system "
-                "(nothing is really ordered or booked). Talk to it as the role card says; the panel on "
-                "the right shows the system live and checks the result against the card. Qwen3-Omni and "
-                "MiniCPM-o call no tools and are hidden for scenarios."),
-        **kept("va_scenario"),
-    )  # fmt: skip
-    if sid:
-        st.info(
-            f"**{tr('你的角色', 'Your part')}**：{voice_scenarios.role_card(sid)}  \n"
-            + tr(
-                "也可以在下方「測試腳本」選「模擬使用者」→「這個情境的角色卡」，讓 LLM 扮顧客自動打一通。",
-                "Or let an LLM play the caller: Test script → Simulated user → This scenario's role card.",
-            ),
-            icon=":material/badge:",
-        )
-    return sid
-
-
-def sim_goals(scenario: str) -> dict:
-    """The simulated user's goals: the scenario's role card first (when one is chosen), then the
-    test scripts' goals; the remembered choice falls back to the first when it is gone."""
+def sim_goals() -> dict:
+    """The simulated user's goals (the test scripts'); the remembered choice falls back to the first."""
     goals = {g["id"]: g for g in va.raw_scripts() if g.get("goal")}
-    if scenario:
-        from local_llm import voice_scenarios
-
-        card = voice_scenarios.role_card(scenario)
-        goals = {"scenario": {"name": {"zh": "這個情境的角色卡", "en": "This scenario's role card"},
-                              "goal": {"zh": card, "en": card}}} | goals  # fmt: skip
     first = next(iter(goals), "custom")
     st.session_state.setdefault("va_sim_goal", first)
     if st.session_state.va_sim_goal not in (*goals, "custom"):

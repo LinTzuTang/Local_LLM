@@ -145,6 +145,12 @@
      }
     ],
     "submitted": true
+   },
+   "mascot": {
+    "color": "#F59E0B",
+    "accessory": "cap",
+    "icon": "🍔",
+    "name": "店員小堡"
    }
   },
   {
@@ -277,6 +283,12 @@
     "name": "陳",
     "phone": "0933222111",
     "pickup": "15:00"
+   },
+   "mascot": {
+    "color": "#C08457",
+    "accessory": "headset",
+    "icon": "🧋",
+    "name": "茶茶"
    }
   },
   {
@@ -333,6 +345,12 @@
      ],
      "defect": true
     }
+   },
+   "mascot": {
+    "color": "#10B981",
+    "accessory": "headset",
+    "icon": "📦",
+    "name": "小森"
    }
   },
   {
@@ -399,6 +417,12 @@
     "flight": "FB803",
     "day": 9,
     "max_total": 2500
+   },
+   "mascot": {
+    "color": "#3B82F6",
+    "accessory": "pilot",
+    "icon": "✈️",
+    "name": "飛飛"
    }
   },
   {
@@ -498,6 +522,12 @@
     "session": "下午",
     "name": "王",
     "phone": "0912345678"
+   },
+   "mascot": {
+    "color": "#EC4899",
+    "accessory": "nurse",
+    "icon": "🏥",
+    "name": "安安"
    }
   }
  ]
