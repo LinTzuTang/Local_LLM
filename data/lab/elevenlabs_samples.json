@@ -1,0 +1,88 @@
+{
+ "_about": "What the ElevenLabs page shows for each of its newer tabs: a sample made on 12-10 / 12-16 (the media are in data/lab/elevenlabs_samples/, deployed with the platform but kept out of the public repo), what was asked for, and what it costs. Credits per model come from ElevenLabs' usage by model (GET /v1/usage/character-stats, breakdown_type=model, one UTC day); the per-request figures recorded at the time were off because credits post late.",
+ "samples": {
+  "image": {
+   "title": {"zh": "客服人員頭像", "en": "A customer-service portrait"},
+   "files": [{"file": "image_portrait.jpg", "kind": "image"}],
+   "prompt": "A friendly young Taiwanese woman, customer service assistant, head and shoulders portrait facing the camera, soft office light, photorealistic",
+   "settings": {"zh": "Gemini 3.1 Flash Image，1:1，1K", "en": "Gemini 3.1 Flash Image, 1:1, 1K"},
+   "credits": 812,
+   "price": {"zh": "每張 812 點（1K）", "en": "812 credits a picture (1K)"},
+   "source": {"zh": "12-10 兩張共 1,624 點；12-16 一張 812 點", "en": "12-10: two pictures 1,624; 12-16: one 812"},
+   "date": "2026-12-10"
+  },
+  "avatar": {
+   "title": {"zh": "頭像開口說話", "en": "The portrait talking"},
+   "files": [{"file": "avatar.mp4", "kind": "video"}],
+   "prompt": "照片：上面「圖片」分頁做的頭像\n台詞（Anna Su 念）：大家好，我是公司的語音助理，今天天氣晴朗，有什麼可以幫您的嗎？",
+   "settings": {"zh": "Creatify Aurora 2，480p，台詞 5.8 秒", "en": "Creatify Aurora 2, 480p, a 5.8 s line"},
+   "credits": 2264,
+   "credits_note": {"zh": "依每秒 393 點估算（這一段當天和其他測試混在一起，分不出來）", "en": "estimated at 393 a second (that day's runs cannot be told apart)"},
+   "price": {"zh": "每秒約 393 點（480p），另加念台詞約每字 0.5 點", "en": "about 393 credits a second (480p), plus about 0.5 a character for the spoken line"},
+   "source": {"zh": "12-16 兩段共 7.8 秒 3,054 點", "en": "12-16: two clips, 7.8 s, 3,054 credits"},
+   "date": "2026-12-10"
+  },
+  "video": {
+   "title": {"zh": "工廠機械手臂", "en": "A factory robot arm"},
+   "files": [{"file": "video.mp4", "kind": "video"}],
+   "prompt": "A robotic arm in a clean factory assembling a circuit board, slow camera pan",
+   "settings": {"zh": "Veo 3.1 Fast，720p，4 秒，16:9，無聲", "en": "Veo 3.1 Fast, 720p, 4 s, 16:9, silent"},
+   "credits": 2424,
+   "price": {"zh": "每秒 606 點（720p）：4 秒 2,424、6 秒 3,636、8 秒 4,848", "en": "606 credits a second (720p): 4 s 2,424, 6 s 3,636, 8 s 4,848"},
+   "source": {"zh": "12-10 這一段 2,424 點；12-16 4 秒、8 秒各一段，同樣每秒 606", "en": "12-10: this clip 2,424; 12-16: a 4 s and an 8 s clip, the same 606 a second"},
+   "date": "2026-12-10"
+  },
+  "clone": {
+   "title": {"zh": "複製聲音念一句", "en": "A cloned voice saying a line"},
+   "files": [{"file": "clone_speech.wav", "kind": "audio"}],
+   "prompt": "來源：Anna Su 念的 17.5 秒會議開場（合成聲音，不是真人）\n複製後念：這是複製出來的聲音，聽起來和原本像不像？",
+   "settings": {"zh": "即時複製（Instant Voice Cloning），念的模型 eleven_v4；做完就刪掉", "en": "Instant Voice Cloning, spoken with eleven_v4; deleted afterwards"},
+   "credits": 10,
+   "price": {"zh": "複製本身沒看到扣點；用它念字約每字 0.5 點", "en": "no credits seen for the cloning itself; speaking with it about 0.5 a character"},
+   "source": {"zh": "12-10 eleven_v4 念 20 字 10 點", "en": "12-10: eleven_v4, 20 characters, 10 credits"},
+   "date": "2026-12-10"
+  },
+  "stems": {
+   "title": {"zh": "10 秒流行歌拆音軌", "en": "A 10 s pop song split"},
+   "files": [{"file": "stems_song.mp3", "kind": "audio", "label": {"zh": "原曲", "en": "The song"}},
+             {"file": "stems_vocals.mp3", "kind": "audio", "label": {"zh": "人聲", "en": "Vocals"}},
+             {"file": "stems_drums.mp3", "kind": "audio", "label": {"zh": "鼓", "en": "Drums"}}],
+   "prompt": "原曲（音樂分頁產生）：Upbeat pop song with female vocals singing la la la, drums, bass, piano（10 秒）\n拆成：人聲、鼓、貝斯、吉他、鋼琴、其他（這裡放兩軌）",
+   "settings": {"zh": "six_stems_v1", "en": "six_stems_v1"},
+   "credits": 305,
+   "price": {"zh": "10 秒的歌 305 點（約每秒 30 點，只有這一筆）", "en": "305 credits for a 10 s song (about 30 a second, one sample only)"},
+   "source": {"zh": "12-10 six_stems_v1 305 點", "en": "12-10: six_stems_v1, 305 credits"},
+   "date": "2026-12-10"
+  },
+  "v2m": {
+   "title": {"zh": "替機械手臂影片配樂", "en": "Music for the robot-arm clip"},
+   "files": [{"file": "v2m_music.mp3", "kind": "audio"}],
+   "prompt": "影片：上面「影片」分頁的 4 秒機械手臂\n音樂描述：calm industrial background music",
+   "settings": {"zh": "video-to-music", "en": "video-to-music"},
+   "credits": null,
+   "price": {"zh": "一段約 120–200 點（12-16 兩段 122、202）", "en": "about 120-200 credits a clip (12-16: 122 and 202)"},
+   "source": {"zh": "12-10 音樂模型當天合計 213 點（含 10 秒的歌），單筆分不出來", "en": "12-10: the music model took 213 that day with the 10 s song; not per item"},
+   "date": "2026-12-10"
+  },
+  "make_scenes": {
+   "title": {"zh": "做影片：多鏡頭短片（8 秒）", "en": "Make a video: scenes (8 s)"},
+   "files": [{"file": "make_scenes.mp4", "kind": "video"}],
+   "prompt": "分鏡〈夜市一角〉\n風格：warm cinematic look, night, neon and lantern light, shallow depth of field\n旁白：晚上七點，夜市的燈一盞盞亮起來，空氣裡都是香味。\n畫面：A bustling Taiwanese night market street at dusk, steam rising from food stalls, people strolling, slow forward dolly shot\n配樂：light upbeat lo-fi, warm, medium tempo",
+   "settings": {"zh": "Veo 3.1 Fast 8 秒＋旁白（Anna Su）＋配樂＋字幕，16:9", "en": "Veo 3.1 Fast 8 s + narration (Anna Su) + music + subtitles, 16:9"},
+   "credits": 4982,
+   "price": {"zh": "畫面每秒 606 點為主；30 秒的多鏡頭片約 18,000–21,000 點", "en": "mostly 606 a second of picture; a 30 s film about 18,000-21,000 credits"},
+   "source": {"zh": "12-16 實測 4,982 點：第一次 4,860（主要是 8 秒畫面），中途斷線後補做旁白與配樂 122", "en": "12-16: 4,982 credits: 4,860 the first time (mostly the 8 s picture), 122 for the narration and music after a dropped connection"},
+   "date": "2026-12-16"
+  },
+  "make_presenter": {
+   "title": {"zh": "做影片：人物講解（13 秒）", "en": "Make a video: presenter (13 s)"},
+   "files": [{"file": "make_presenter.mp4", "kind": "video"}],
+   "prompt": "主題（交給 Gemma 4 31B 寫分鏡）：公司新進同仁第一天報到須知：門禁卡、電腦帳號和午餐地點（20 秒、人物講解、1 個插入畫面）\n分鏡〈新進同仁報到指南〉\n1 講者：歡迎加入公司！第一天報到這三件事一定要記得喔！\n2 畫面：領好門禁卡、設定電腦帳號，再跟同事去吃飯！（A close-up montage: a hand picking up a white ID card from a desk, a finger typing on a mechanical keyboard, and a group of young professionals walking together towards a cafeteria.）\n3 講者：祝大家入職順利，快來跟我們一起工作吧！\n講者照片：「圖片」分頁的頭像",
+   "settings": {"zh": "說話照片 Creatify Aurora 2＋Veo 3.1 Fast 插入畫面＋旁白＋配樂＋字幕；做了 1.7 分鐘", "en": "Talking photo (Creatify Aurora 2) + a Veo 3.1 Fast cutaway + narration + music + subtitles; took 1.7 min"},
+   "credits": 5710,
+   "price": {"zh": "講者每秒約 393 點、插入畫面每秒 606 點", "en": "about 393 a second of presenter, 606 a second of cutaway"},
+   "source": {"zh": "12-16 實測 5,710 點", "en": "12-16: 5,710 credits"},
+   "date": "2026-12-16"
+  }
+ }
+}

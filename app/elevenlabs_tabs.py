@@ -1,6 +1,7 @@
 """The ElevenLabs page's tabs beyond speech (12-10): voice clone, image, talking photo, video, and
 the music tab's stems and music for a video (local_llm/elevenlabs_create.py)."""
 
+import elevenlabs_samples as samples
 import streamlit as st
 from elevenlabs_ui import api, audio_source, result, run, voice_pick
 from i18n import tr
@@ -8,9 +9,11 @@ from i18n import tr
 from local_llm import elevenlabs as el
 from local_llm import elevenlabs_create as ec
 
-COST = tr("12-10 實測：圖片、說話照片、影片、聲音複製、拆音軌、影片配樂各做一次，合計 5,465 點（各項扣點會延遲入帳，分不出單項）。",
-          "Measured 12-10: one image, talking photo, video, voice clone, stem split and video music took "
-          "5,465 credits in all (credits post late, so not per item).")  # fmt: skip
+COST = tr("每個分頁上方都有「大約點數」，下面的「範例」可以看做出來的樣子、用的 prompt 和實際花的點數"
+          "（點數依 ElevenLabs 按模型的用量；12-10 當時逐筆記錄的數字因扣點延遲入帳不準）。",
+          "Each tab says about how many credits it takes; its Samples show a result, the prompt and what it "
+          "cost (from ElevenLabs' usage by model; the per-request figures noted on 12-10 were off because "
+          "credits post late).")  # fmt: skip
 IMAGE_SAMPLE = ("A friendly young Taiwanese woman, customer service assistant, head and shoulders portrait "
                 "facing the camera, soft office light, photorealistic")  # fmt: skip
 VIDEO_SAMPLE = "A robotic arm in a clean factory assembling a circuit board, slow camera pan"
@@ -41,6 +44,8 @@ def picture_source(key: str) -> tuple[bytes, str] | None:
 def tab_clone() -> None:
     st.caption(tr("錄一段或上傳一段聲音（30 秒到 2 分鐘最好），立刻複製成新聲音，再用它念任何文字。",
                   "Record or upload 30 s to 2 min of a voice, clone it instantly, then have it say anything."))  # fmt: skip
+    samples.price("clone")
+    samples.show("clone")
     st.warning(tr("只能複製你自己的聲音，或已取得本人同意的聲音。複製的聲音存在公司的 ElevenLabs 帳號，用完請刪掉。",
                   "Clone only your own voice or one you have permission for. Clones live in the shared "
                   "ElevenLabs account; delete them when done."), icon=":material/gpp_maybe:")  # fmt: skip
@@ -84,6 +89,8 @@ def tab_image() -> None:
     st.caption(tr("用文字產生圖片，也可以附參考圖叫它改。ElevenLabs 轉接 Google、OpenAI 的模型（ByteDance 的模型要另外申請才能用）。",
                   "Pictures from a description, or edits of a picture you add. ElevenLabs runs Google's and "
                   "OpenAI's models (ByteDance's need ElevenLabs to switch them on)."))  # fmt: skip
+    samples.price("image")
+    samples.show("image")
     model = st.selectbox(tr("模型", "Model"), list(ec.IMAGE_MODELS), key="el_img_model",
                          format_func=lambda m: tr(*ec.IMAGE_MODELS[m][:2]))  # fmt: skip
     prompt = st.text_area(tr("描述圖片（英文較準）", "Describe the picture"), IMAGE_SAMPLE, key="el_img_prompt")
@@ -133,6 +140,8 @@ def make_avatar(picture, speech, model) -> dict:
 def tab_avatar() -> None:
     st.caption(tr("一張臉部照片加一段話，做成嘴型對上的說話影片（最長約 60 秒，480p）。",
                   "A face picture and a line become a video of it talking with matching lips (up to about 60 s, 480p)."))  # fmt: skip
+    samples.price("avatar")
+    samples.show("avatar")
     model = st.selectbox(tr("模型", "Model"), list(ec.AVATAR_MODELS), key="el_av_model",
                          format_func=lambda m: tr(*ec.AVATAR_MODELS[m]))  # fmt: skip
     picture = picture_source("el_av_pic")
@@ -148,6 +157,8 @@ def tab_avatar() -> None:
 
 def tab_video() -> None:
     st.caption(tr("用文字（可加第一格畫面）產生 4–8 秒、720p 的短影片。", "A 4-8 s 720p clip from a description, optionally from a first frame."))
+    samples.price("video")
+    samples.show("video")
     model = st.selectbox(tr("模型", "Model"), list(ec.VIDEO_MODELS), key="el_vid_model",
                          format_func=lambda m: tr(*ec.VIDEO_MODELS[m]))  # fmt: skip
     prompt = st.text_area(tr("描述影片（英文較準）", "Describe the video"), VIDEO_SAMPLE, key="el_vid_prompt")
@@ -170,6 +181,8 @@ def tab_video() -> None:
 
 def music_stems() -> None:
     st.caption(tr("把一首歌拆成人聲、鼓、貝斯、吉他、鋼琴和其他。", "Splits a song into vocals, drums, bass, guitar, piano and the rest."))
+    samples.price("stems")
+    samples.show("stems")
     made = st.session_state.get("el_music", {}).get("out")
     use_made = made is not None and st.toggle(tr("用上面剛做的音樂", "Use the music just made"), True, key="el_st_made")
     data, name = (made, "music.mp3") if use_made else audio_source("el_st", samples=False)
@@ -184,6 +197,8 @@ def music_stems() -> None:
 
 def music_for_video() -> None:
     st.caption(tr("依影片內容自動配背景音樂。", "Background music made for a video."))
+    samples.price("v2m")
+    samples.show("v2m")
     made = st.session_state.get("el_vid", {}).get("out")
     if made and st.toggle(tr("用「影片」分頁做的影片", "Use the video from the Video tab"), True, key="el_v2m_made"):
         clip = made["data"]

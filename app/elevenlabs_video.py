@@ -4,6 +4,7 @@ Making it runs as a background job, so switching pages does not stop it."""
 
 import tempfile
 
+import elevenlabs_samples as samples
 import jobs
 import pandas as pd
 import streamlit as st
@@ -87,6 +88,9 @@ def tab_make_video() -> None:
                   "最後加上字幕接成一支 MP4。畫面每段 4–8 秒（Veo 3.1），講者段最長 60 秒。",
                   "A topic becomes a storyboard (local Gemma 4 31B, editable); ElevenLabs makes each scene, the "
                   "narration, the talking photo and the music; subtitles go on and it all joins into one MP4."))  # fmt: skip
+    samples.price("make_scenes")
+    samples.price("make_presenter")
+    samples.show("make_scenes", "make_presenter")
     mode = st.segmented_control(tr("影片類型", "Kind"), list(MODES), format_func=lambda m: tr(*MODES[m]),
                                 default="scenes", key="el_mv_mode") or "scenes"  # fmt: skip
     sb = storyboard_input(mode)

@@ -83,6 +83,7 @@ testpaths = ["tests"]
 "app/elevenlabs_tabs.py" = ["E501"]  # the ElevenLabs page's newer tabs' copy
 "app/elevenlabs_ui.py" = ["E501"]  # the ElevenLabs page's shared pieces' copy
 "app/elevenlabs_video.py" = ["E501"]  # the ElevenLabs page's make-a-video tab's copy
+"app/elevenlabs_samples.py" = ["E501"]  # the ElevenLabs page's samples' copy
 "src/local_llm/video_maker.py" = ["E501"]  # the storyboard prompt (Chinese, one line per rule)
 "app/voice_bench.py" = ["E501"]  # the live voice assistant's evaluation tables
 "app/speech_simul.py" = ["E501"]  # the simultaneous-interpreting page's copy
