@@ -168,7 +168,10 @@ def aws_credentials() -> tuple[str, str, str] | None:
 
 
 def available(engine: str) -> bool:
-    provider = (ENGINES.get(engine) or {}).get("provider")
+    info = ENGINES.get(engine) or {}
+    if "available" in info:  # an engine with its own check (voice_fish.py)
+        return info["available"]()
+    provider = info.get("provider")
     if provider == "azure":
         return credentials() is not None
     if provider == "google":
@@ -188,10 +191,10 @@ def available(engine: str) -> bool:
     return False
 
 
-def tool_specs() -> list[dict]:
-    """The cascade's tools in the Realtime / Responses function form."""
+def tool_specs(specs: list[dict] | None = None) -> list[dict]:
+    """The cascade's tools (or a scenario's) in the Realtime / Responses function form."""
     out = []
-    for t in voice_agent.TOOL_SPECS:
+    for t in voice_agent.TOOL_SPECS if specs is None else specs:
         f = t["function"]
         out.append({"type": "function", "name": f["name"], "description": f["description"],
                     "parameters": f["parameters"]})  # fmt: skip
@@ -211,8 +214,10 @@ class CloudAgent(OmniAgent):
     """The shared part: a WebSocket client on its own event loop thread."""
 
     def __init__(self, emit: Callable[[dict], None], *, engine: str, allow_network: bool = False,
-                 barge_in: bool = True, display=None, connect=None):  # fmt: skip
+                 barge_in: bool = True, display=None, connect=None, scenario=None):  # fmt: skip
         super().__init__(emit, None, engine=engine, barge_in=barge_in, display=display)
+        if scenario is not None:  # a made-up business's agent (voice_scenarios.py)
+            self.use_scenario(scenario)
         info = ENGINES[engine]
         self.llm, self.voice, self.allow_network = info["name"], info["voice"], allow_network
         self.engine_kind = info["kind"]  # the summary's "kind" (voice_omni.ENGINES has local ones)
@@ -233,6 +238,11 @@ class CloudAgent(OmniAgent):
 
     def on_audio(self, data: bytes) -> None:
         self.mic.put(data)
+
+    def cloud_instructions(self) -> str:
+        if self.scenario is not None:
+            return self.scenario.instructions()
+        return INSTRUCTIONS if self.allow_network else OFFLINE
 
     def _user(self, text: str, early: bool = False) -> None:
         """Captions only: the service takes the turns."""
@@ -422,7 +432,7 @@ class RealtimeAgent(CloudAgent):
         self.ws = await self._open(f"/openai/v1/realtime?model={REALTIME_DEPLOYMENT}")
         session = {
             "type": "realtime", "output_modalities": ["audio"],
-            "instructions": INSTRUCTIONS if self.allow_network else OFFLINE,
+            "instructions": self.cloud_instructions(),
             "audio": {"input": {"format": {"type": "audio/pcm", "rate": OUT_RATE},
                                 "turn_detection": {"type": "server_vad", "silence_duration_ms": 500,
                                                    "create_response": True,
@@ -431,8 +441,8 @@ class RealtimeAgent(CloudAgent):
                       "output": {"format": {"type": "audio/pcm", "rate": OUT_RATE},
                                  "voice": "marin"}},
         }  # fmt: skip
-        if self.allow_network:
-            session |= {"tools": tool_specs(), "tool_choice": "auto"}
+        if self.persona.tool_specs():
+            session |= {"tools": tool_specs(self.persona.tool_specs()), "tool_choice": "auto"}
         await self._send({"type": "session.update", "session": session})
         self.llm_load_s = round(self.clock() - started, 2)
         self.ready.set()
@@ -556,11 +566,13 @@ class LiveAgent(CloudAgent):
         self.ws = await self._open("/openai/v1/live/sessions")
         session = {
             "model": "gpt-live-1",
-            "instructions": INSTRUCTIONS if self.allow_network else OFFLINE,
+            "instructions": self.cloud_instructions(),
         }
-        if self.allow_network:
+        if self.persona.tool_specs():
+            backend = BACKEND_INSTRUCTIONS if self.scenario is None else self.cloud_instructions()
             session["delegation"] = {"type": "responses", "responses": {
-                "model": LIVE_BACKEND, "instructions": BACKEND_INSTRUCTIONS, "tools": tool_specs(),
+                "model": LIVE_BACKEND, "instructions": backend,
+                "tools": tool_specs(self.persona.tool_specs()),
                 "tool_choice": "auto", "parallel_tool_calls": False}}  # fmt: skip
         await self._send({"type": "session.start", "session": session})
         first = json.loads(await self.ws.recv())
@@ -776,7 +788,7 @@ class GeminiLiveAgent(TurnAgent):
             )
             head = {"Authorization": f"Bearer {token}"}
             self.ws = await websockets.connect(url, max_size=None, additional_headers=head)
-        said = INSTRUCTIONS if self.allow_network else OFFLINE
+        said = self.cloud_instructions()
         setup = {
             "model": f"projects/{project}/locations/{GEMINI_LOCATION}/publishers/google/models/"
                      f"{info['model']}",
@@ -786,10 +798,10 @@ class GeminiLiveAgent(TurnAgent):
         }  # fmt: skip
         if not self.barge_in:
             setup["realtimeInputConfig"] = {"activityHandling": "NO_INTERRUPTION"}
-        if self.allow_network:
+        if self.persona.tool_specs():
             setup["tools"] = [{"functionDeclarations": [
                 {k: t["function"][k] for k in ("name", "description", "parameters")}
-                for t in voice_agent.TOOL_SPECS]}]  # fmt: skip
+                for t in self.persona.tool_specs()]}]  # fmt: skip
         await self._send({"setup": setup})
         first = json.loads(await self.ws.recv())
         if "setupComplete" not in first:
@@ -896,10 +908,10 @@ class NovaSonicAgent(TurnAgent):
                                          "voiceId": self.voice, "encoding": "base64",
                                          "audioType": "SPEECH"},
         }  # fmt: skip
-        if self.allow_network:
+        if self.persona.tool_specs():
             specs = [{"toolSpec": {"name": f["name"], "description": f["description"],
                                    "inputSchema": {"json": json.dumps(f["parameters"])}}}
-                     for f in (t["function"] for t in voice_agent.TOOL_SPECS)]  # fmt: skip
+                     for f in (t["function"] for t in self.persona.tool_specs())]  # fmt: skip
             prompt |= {"toolUseOutputConfiguration": {"mediaType": "application/json"},
                        "toolConfiguration": {"tools": specs}}  # fmt: skip
         await self._post({"sessionStart": {"inferenceConfiguration": {
@@ -908,7 +920,7 @@ class NovaSonicAgent(TurnAgent):
         await self._post({"contentStart": {
             "promptName": self.prompt, "contentName": system, "type": "TEXT", "interactive": False,
             "role": "SYSTEM", "textInputConfiguration": {"mediaType": "text/plain"}}})  # fmt: skip
-        said = INSTRUCTIONS if self.allow_network else OFFLINE
+        said = self.cloud_instructions()
         await self._post({"textInput": {"promptName": self.prompt, "contentName": system,
                                         "content": said}})  # fmt: skip
         await self._post({"contentEnd": {"promptName": self.prompt, "contentName": system}})
@@ -1009,10 +1021,13 @@ class NovaSonicAgent(TurnAgent):
 
 
 def make_agent(engine: str, emit: Callable[[dict], None], *, barge_in: bool = True,
-               allow_network: bool = False, display=None) -> CloudAgent:  # fmt: skip
+               allow_network: bool = False, display=None, scenario=None) -> CloudAgent:  # fmt: skip
     if not available(engine):
         raise RuntimeError(f"{engine}: cloud credentials are not set")
-    kwargs = {"barge_in": barge_in, "allow_network": allow_network, "display": display}
+    kwargs = {"barge_in": barge_in, "allow_network": allow_network, "display": display,
+              "scenario": scenario}  # fmt: skip
+    if "agent" in ENGINES[engine]:  # an engine with its own class (voice_fish.py)
+        return ENGINES[engine]["agent"](emit, **kwargs)
     provider = ENGINES[engine]["provider"]
     if provider == "google":
         return GeminiLiveAgent(emit, engine, **kwargs)

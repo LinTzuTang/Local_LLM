@@ -70,6 +70,19 @@ def ollama_url() -> str:
     return url if "11434" in url else voice_agent.OLLAMA_URL
 
 
+def scenario_session(scenario: str, engine: str):
+    """A made-up business's call (voice_scenarios.Session), None without a scenario."""
+    from local_llm import voice_omni, voice_scenarios
+
+    if not scenario:
+        return None
+    if scenario not in voice_scenarios.load():
+        raise GatewayError(400, f"unknown scenario {scenario}")
+    if engine in voice_omni.ENGINES:  # Qwen3-Omni and MiniCPM-o call no tools
+        raise GatewayError(400, f"{engine} cannot play a scenario (no tools)")
+    return voice_scenarios.Session(scenario)
+
+
 async def voice_agent_ws(
     websocket: WebSocket,
     manager: Manager,
@@ -85,6 +98,7 @@ async def voice_agent_ws(
     captions: bool = True,
     hear: bool = False,
     held: bool = False,
+    scenario: str = "",
 ) -> None:
     from local_llm import voice_agent, voice_cloud, voice_omni
 
@@ -94,6 +108,7 @@ async def voice_agent_ws(
     vad_only = cloud or (engine != "cascade" and not captions)
     pause = False  # a whole-clip ASR model, transcribing each utterance after its pause
     try:
+        session = scenario_session(scenario, engine)
         if not vad_only:
             spec = manager.spec(asr)
             pause = spec.task == "asr"
@@ -118,7 +133,7 @@ async def voice_agent_ws(
         try:
             if engine in voice_cloud.ENGINES:  # audio goes to the cloud (the page says so)
                 agent = voice_cloud.make_agent(engine, emit, barge_in=barge, allow_network=net,
-                                               display=display)  # fmt: skip
+                                               display=display, scenario=session)  # fmt: skip
             else:
                 agent = voice_omni.make_agent(engine, emit, barge_in=barge, display=display,
                                               captions=captions,
@@ -133,7 +148,7 @@ async def voice_agent_ws(
         agent = await asyncio.to_thread(
             voice_agent.VoiceAgent, emit, llm=llm, voice=voice, rate=rate or None,
             allow_network=net, barge_in=barge, base_url=ollama_url(), display=display,
-            hears_audio=hear and llm in voice_agent.AUDIO_LLMS,
+            hears_audio=hear and llm in voice_agent.AUDIO_LLMS, scenario=session,
         )  # fmt: skip
     # The page plays each reply only once it is fully made (its test script does): time the
     # replies from when their audio was sent, not from when it started playing.

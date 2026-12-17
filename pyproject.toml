@@ -80,10 +80,13 @@ testpaths = ["tests"]
 # UI pages hold long Traditional Chinese copy and markdown tables.
 "app/views/*" = ["E501"]
 "app/voice_panel.py" = ["E501"]  # the live voice assistant's page body, shared with the gallery
+"app/voice_scene_ui.py" = ["E501"]  # the voice assistant's scenario parts' copy
 "app/elevenlabs_tabs.py" = ["E501"]  # the ElevenLabs page's newer tabs' copy
 "app/elevenlabs_ui.py" = ["E501"]  # the ElevenLabs page's shared pieces' copy
 "app/elevenlabs_video.py" = ["E501"]  # the ElevenLabs page's make-a-video tab's copy
 "src/local_llm/video_maker.py" = ["E501"]  # the storyboard prompt (Chinese, one line per rule)
+"src/local_llm/voice_scenarios.py" = ["E501"]  # the scenario agents' Chinese prompts, tool replies and checks
+"tests/test_voice_scenarios.py" = ["E501"]  # the scenarios' Chinese tool calls, one per line
 "app/voice_bench.py" = ["E501"]  # the live voice assistant's evaluation tables
 "app/speech_simul.py" = ["E501"]  # the simultaneous-interpreting page's copy
 "app/asr_bench.py" = ["E501"]  # the whole-clip ASR benchmark's copy

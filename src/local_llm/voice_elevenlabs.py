@@ -16,21 +16,77 @@ import asyncio
 import base64
 import json
 import urllib.request
+from pathlib import Path
 
-from .voice_cloud import GAP_S, INSTRUCTIONS, OFFLINE, TurnAgent, _env, to_24k
+from .voice_cloud import GAP_S, TurnAgent, _env, to_24k
 
 API = "https://api.elevenlabs.io"
 
 
-def signed_url() -> str:
+def signed_url(agent_id: str | None = None) -> str:
     """A one-conversation WebSocket URL for the agent; the API key stays here."""
     env = _env()
     req = urllib.request.Request(
-        f"{API}/v1/convai/conversation/get-signed-url?agent_id={env['ELEVENLABS_AGENT_ID']}",
+        f"{API}/v1/convai/conversation/get-signed-url"
+        f"?agent_id={agent_id or env['ELEVENLABS_AGENT_ID']}",
         headers={"xi-api-key": env["ELEVENLABS_API_KEY"]},
     )
     with urllib.request.urlopen(req, timeout=15) as r:
         return json.loads(r.read())["signed_url"]
+
+
+SCENE_AGENTS = (
+    Path(__file__).resolve().parents[2] / "storage" / "voice" / "elevenlabs_scene_agents.json"
+)
+
+
+def _api(method: str, path: str, body: dict | None = None) -> dict:
+    env = _env()
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(f"{API}{path}", data=data, method=method,
+                                 headers={"xi-api-key": env["ELEVENLABS_API_KEY"],
+                                          "Content-Type": "application/json"})  # fmt: skip
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def scene_agent(scenario) -> str:
+    """The ElevenLabs agent for a scenario (voice_scenarios.Session). Its client tools live on
+    the agent, not in a conversation's override, so each scenario gets an agent of its own: a copy
+    of the platform's agent (same voice, LLM and turn settings) with the scenario's tools.
+    Made once, updated when the tools change; ids in
+    storage/voice/elevenlabs_scene_agents.json."""
+    import hashlib
+
+    tools = [{"type": "client", "name": f["name"], "description": f["description"],
+              "parameters": f["parameters"], "expects_response": True,
+              "response_timeout_secs": 20}
+             for f in (t["function"] for t in scenario.tool_specs())]  # fmt: skip
+    digest = hashlib.sha1(
+        json.dumps(tools, ensure_ascii=False, sort_keys=True).encode()
+    ).hexdigest()[:12]
+    known = json.loads(SCENE_AGENTS.read_text()) if SCENE_AGENTS.exists() else {}
+    have = known.get(scenario.id) or {}
+    if have.get("tools") == digest:
+        return have["agent_id"]
+    base = _api("GET", f"/v1/convai/agents/{_env()['ELEVENLABS_AGENT_ID']}")["conversation_config"]
+    prompt = {
+        k: v for k, v in base["agent"]["prompt"].items() if k not in ("tool_ids", "tools", "prompt")
+    }
+    base["agent"]["prompt"] = prompt | {"prompt": scenario.instructions(), "tools": tools}
+    body = {"name": f"local-agent-lab-scene-{scenario.id}", "conversation_config": base,
+            "platform_settings": {"overrides": {"conversation_config_override": {"agent": {
+                "language": True, "first_message": True,
+                "prompt": {"prompt": True}}}}}}  # fmt: skip
+    if have.get("agent_id"):
+        _api("PATCH", f"/v1/convai/agents/{have['agent_id']}", body)
+        agent_id = have["agent_id"]
+    else:
+        agent_id = _api("POST", "/v1/convai/agents/create", body)["agent_id"]
+    known[scenario.id] = {"agent_id": agent_id, "tools": digest}
+    SCENE_AGENTS.parent.mkdir(parents=True, exist_ok=True)
+    SCENE_AGENTS.write_text(json.dumps(known, ensure_ascii=False, indent=1))
+    return agent_id
 
 
 class ElevenLabsAgent(TurnAgent):
@@ -59,8 +115,15 @@ class ElevenLabsAgent(TurnAgent):
         else:
             import websockets
 
-            self.ws = await websockets.connect(await asyncio.to_thread(signed_url), max_size=None)
-        said = INSTRUCTIONS if self.allow_network else OFFLINE
+            agent_id = (
+                await asyncio.to_thread(scene_agent, self.scenario)
+                if self.scenario is not None
+                else None
+            )
+            self.ws = await websockets.connect(
+                await asyncio.to_thread(signed_url, agent_id), max_size=None
+            )
+        said = self.cloud_instructions()
         agent = {"language": "zh", "first_message": "", "prompt": {"prompt": said}}
         await self._send({"type": "conversation_initiation_client_data",
                           "conversation_config_override": {"agent": agent}})  # fmt: skip
@@ -154,7 +217,7 @@ class ElevenLabsAgent(TurnAgent):
 
     async def _answer_call(self, call: dict) -> None:
         name, args = call.get("tool_name"), call.get("parameters") or {}
-        if self.allow_network:
+        if self.allow_network or self.scenario is not None:
             result, failed = await self._tool(name, args, self._turn()), False
         else:  # the agent always has the tools; with the switch off nothing is looked up
             result, failed = "查詢沒有開放：請使用者先在設定打開連網查詢。", True

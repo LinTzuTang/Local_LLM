@@ -38,7 +38,7 @@ from datetime import datetime
 
 import httpx
 
-from . import geo_tools
+from . import geo_tools, voice_scenarios
 from .speech_live import speakable
 
 OLLAMA_URL = "http://127.0.0.1:11434"
@@ -469,6 +469,7 @@ class VoiceAgent:
         hears_audio: bool = False,
         call_limit: int = CALL_LIMIT,
         clock: Callable[[], float] = time.perf_counter,
+        scenario=None,
     ):
         self.emit_raw, self.llm, self.voice, self.rate = emit, llm, voice, rate
         self.allow_network, self.barge_in, self.base_url = allow_network, barge_in, base_url
@@ -506,6 +507,16 @@ class VoiceAgent:
         self.audio_spans: list[list] = []  # [start, end] of user speech, audio seconds
         self.llm_load_s: float | None = None
         self.brain = threading.Thread(target=self._loop, name="voice-agent", daemon=True)
+        # who it is: the assistant (weather, places) or a made-up business's agent (a scenario)
+        self.scenario, self.persona = None, voice_scenarios.Assistant(self)
+        if scenario is not None:
+            self.use_scenario(scenario, own_tools=tools is run_tool)
+
+    def use_scenario(self, scenario, own_tools: bool = True) -> None:
+        """A voice_scenarios.Session: its persona and tools; each change is sent as an event."""
+        self.scenario = self.persona = scenario
+        self.tools = scenario.run_tool if own_tools else self.tools
+        scenario.notify = self.emit
 
     # -- plumbing -----------------------------------------------------------------------------
 
@@ -517,6 +528,8 @@ class VoiceAgent:
             self.emit_raw({**event, "t": self.now()})
 
     def start(self, warm: bool = True) -> None:
+        if self.scenario is not None:  # the page's panel starts with the empty order
+            self.emit(self.scenario.view())
         self.brain.start()
         if warm:
             threading.Thread(target=self._warm, name="voice-agent-warm", daemon=True).start()
@@ -526,9 +539,9 @@ class VoiceAgent:
         render the commonest filler once, so the first turn does not pay for loading."""
         started = self.clock()
         try:
-            messages = [{"role": "system", "content": system_prompt({}, self.allow_network)},
+            messages = [{"role": "system", "content": self.persona.instructions()},
                         {"role": "user", "content": "你好"}]  # fmt: skip
-            tools = TOOL_SPECS if self.allow_network else None
+            tools = self.persona.tool_specs()
             for item in self.chat(self.base_url, self.llm, messages, tools, self.think, 1):
                 if item.get("done"):
                     break
@@ -797,25 +810,11 @@ class VoiceAgent:
         else:
             self.history.append({"role": role, "content": text})
 
-    def _respond(self, turn: dict) -> None:
-        """Front agent: answer, ask, or start tool calls and say a filler at once."""
-        epoch = self.epoch
-        tools = TOOL_SPECS if self.allow_network else None
-        english = is_english(turn["user"])
-        heard = turn.get("audio")
-        # a heard turn: the model gets the recording and a note, not the recogniser's text
-        content = (HEARD_EN if english else HEARD) if heard else turn["user"]
-        said = with_lookups(content, dict(self.lookups), english)
-        user = {"role": "user", "content": said} | ({"images": [heard]} if heard else {})
-        messages = self._messages(
-            system_prompt(self.memory, self.allow_network, english=english), [user]
-        )
-        started = self.clock()
-        turn["llm_start"] = self.now()
-        self.emit({"type": "llm", "turn": turn["turn"], "phase": "start", "what": "decide"})
-        speech = self._new_speech(turn, "reply")
+    def _decide(self, turn: dict, messages: list, tools, think, speech: dict, epoch: int,
+                started: float) -> list:  # fmt: skip
+        """One streamed decide call: its words are spoken as they come; returns its tool calls."""
         buffer, calls = "", []
-        for item in self.chat(self.base_url, self.llm, messages, tools, self.think, MAX_TOKENS):
+        for item in self.chat(self.base_url, self.llm, messages, tools, think, MAX_TOKENS):
             if (item.get("content") or item.get("tool_calls")) and turn.get("llm_first_s") is None:
                 turn["llm_first_s"] = round(self.clock() - started, 3)
             if item.get("content"):
@@ -827,13 +826,42 @@ class VoiceAgent:
                 calls += item["tool_calls"]
             if item.get("done"):
                 turn["llm_load_s"] = round(item.get("load_s") or 0, 2)
-        interrupted = epoch != self.epoch
-        if not interrupted:
+        if epoch == self.epoch:
             pieces, _ = split_sentences(buffer, final=True)
             self._say(speech, pieces, epoch)
+        return calls
+
+    def _respond(self, turn: dict) -> None:
+        """Front agent: answer, ask, or start tool calls and say a filler at once."""
+        epoch = self.epoch
+        tools = self.persona.tool_specs()
+        english = is_english(turn["user"])
+        heard = turn.get("audio")
+        # a heard turn: the model gets the recording and a note, not the recogniser's text
+        content = (HEARD_EN if english else HEARD) if heard else turn["user"]
+        said = with_lookups(content, dict(self.lookups), english)
+        user = {"role": "user", "content": said} | ({"images": [heard]} if heard else {})
+        messages = self._messages(self.persona.instructions(english), [user])
+        started = self.clock()
+        turn["llm_start"] = self.now()
+        self.emit({"type": "llm", "turn": turn["turn"], "phase": "start", "what": "decide"})
+        speech = self._new_speech(turn, "reply")
+        calls = self._decide(turn, messages, tools, self.think, speech, epoch, started)
+        if (
+            not calls
+            and epoch == self.epoch
+            and not speakable(speech["text"])
+            and self.think is False
+        ):
+            # 12-17: Gemma 4 with thinking off sometimes answers nothing at all (more often under a
+            # scenario's long instructions); asked again with thinking on, it answers.
+            turn["retried_empty"] = True
+            calls = self._decide(turn, messages, tools, True, speech, epoch, started)
+        interrupted = epoch != self.epoch
         self._remember("user", SPOKEN if heard else turn["user"])
-        calls = [c for c in calls if (c.get("function") or {}).get("name") in TOOL_NAMES]
-        if not calls and not interrupted and self.allow_network and PROMISE.search(speech["text"]):
+        names = self.persona.tool_names()
+        calls = [c for c in calls if (c.get("function") or {}).get("name") in names]
+        if not calls and not interrupted and tools and self.persona.promise.search(speech["text"]):
             # It said it would look something up but called nothing: ask once more for the
             # call; what it said already serves as the filler.
             turn["repaired"] = True
@@ -842,7 +870,7 @@ class VoiceAgent:
             for item in self.chat(self.base_url, self.llm, messages + nudge, tools, self.think,
                                   MAX_TOKENS):  # fmt: skip
                 calls += item.get("tool_calls") or []
-            calls = [c for c in calls if (c.get("function") or {}).get("name") in TOOL_NAMES]
+            calls = [c for c in calls if (c.get("function") or {}).get("name") in names]
         turn["llm_s"] = round(self.clock() - started, 3)
         turn["llm_end"] = self.now()
         self.emit({"type": "llm", "turn": turn["turn"], "phase": "end", "what": "decide"})
@@ -857,7 +885,7 @@ class VoiceAgent:
                 self._start_tool(turn, name, args)  # runs while the filler is spoken
             speech["kind"] = "filler"  # what it said, or the instant line, holds the floor
             if not speakable(speech["text"]):  # the model said nothing itself
-                self._say(speech, [filler(first[0], first[1], turn["user"])], epoch)
+                self._say(speech, [self.persona.filler(first[0], first[1], turn["user"])], epoch)
         else:
             text = speakable(speech["text"])
             turn["decision"] = "ask" if text.endswith(("？", "?")) else "answer"
@@ -929,7 +957,9 @@ class VoiceAgent:
                 f"（系統：{call['name']} 的查詢結果如下，請據此回答使用者剛才的問題"
                 f"「{turn['user']}」。）\n{tool_digest(call['name'], call['result'])}"
             )
-        messages = self._messages(compose_prompt(english), [{"role": "user", "content": note}])
+        messages = self._messages(
+            self.persona.compose_prompt(english), [{"role": "user", "content": note}]
+        )
         started = self.clock()
         call["compose_start"] = self.now()
         self.emit({"type": "llm", "turn": turn["turn"], "phase": "start", "what": "compose"})
@@ -1095,6 +1125,7 @@ class VoiceAgent:
             "speeches": speeches,
             "user_speech": [list(v) for v in self.vad],
             "memory": dict(self.memory),
+            **({"scenario": self.scenario.view()} if self.scenario is not None else {}),
         }
 
 

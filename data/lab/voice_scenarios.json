@@ -1,0 +1,504 @@
+{
+ "_about": "Voice agent scenarios for the live voice assistant (src/local_llm/voice_scenarios.py): a made-up business, what the agent may do (its tools work on the data below, nothing real is ordered or booked), and the caller's role card with the result it should end in. Every business, product and person here is fictional. Dates are days from today (day: 1 = tomorrow).",
+ "scenarios": [
+  {
+   "id": "drive_thru",
+   "kind": "order",
+   "name": {
+    "zh": "漢堡店車道點餐",
+    "en": "Burger drive-thru"
+   },
+   "business": "好食堡",
+   "agent": "你是「好食堡」車道點餐窗口的店員，顧客開車到點餐機前跟你說話。親切、俐落，一次只問一件事。可以順口推薦加 50 元升級套餐，但顧客說不要就別再提。流程：顧客每說一樣餐點，就立刻用 add_item 加進訂單（大小、選項一起帶上），不用先問對不對；飲料沒說大小才問。顧客說「沒有了」，就念一次訂單和總金額，對方說對再呼叫 submit_order。",
+   "greeting": "歡迎光臨好食堡，請問今天要點什麼？",
+   "order_word": "餐點",
+   "needs_contact": false,
+   "menu": [
+    {
+     "item": "經典牛肉堡",
+     "aliases": [
+      "牛肉堡"
+     ],
+     "price": 89,
+     "category": "漢堡"
+    },
+    {
+     "item": "雙層起司堡",
+     "aliases": [
+      "雙層起司漢堡",
+      "雙層吉士堡",
+      "雙層起士堡"
+     ],
+     "price": 119,
+     "category": "漢堡"
+    },
+    {
+     "item": "辣味雞腿堡",
+     "aliases": [
+      "辣雞腿堡",
+      "雞腿堡"
+     ],
+     "price": 99,
+     "category": "漢堡"
+    },
+    {
+     "item": "鱈魚堡",
+     "aliases": [
+      "魚堡",
+      "魚排堡"
+     ],
+     "price": 85,
+     "category": "漢堡"
+    },
+    {
+     "item": "薯條",
+     "sizes": {
+      "小": 35,
+      "中": 45,
+      "大": 55
+     },
+     "category": "點心"
+    },
+    {
+     "item": "雞塊6塊",
+     "aliases": [
+      "雞塊",
+      "六塊雞塊"
+     ],
+     "price": 59,
+     "category": "點心"
+    },
+    {
+     "item": "可樂",
+     "sizes": {
+      "中": 35,
+      "大": 45
+     },
+     "category": "飲料"
+    },
+    {
+     "item": "零卡可樂",
+     "aliases": [
+      "無糖可樂",
+      "健怡可樂"
+     ],
+     "sizes": {
+      "中": 35,
+      "大": 45
+     },
+     "category": "飲料"
+    },
+    {
+     "item": "紅茶",
+     "sizes": {
+      "中": 30,
+      "大": 40
+     },
+     "category": "飲料"
+    },
+    {
+     "item": "美式咖啡",
+     "aliases": [
+      "咖啡",
+      "美式"
+     ],
+     "price": 45,
+     "category": "飲料"
+    },
+    {
+     "item": "升級套餐",
+     "price": 50,
+     "category": "套餐",
+     "note": "任一漢堡加 50 元：中薯＋中杯飲料"
+    }
+   ],
+   "options": {
+    "漢堡": [
+     "不要醬",
+     "不要洋蔥",
+     "不要生菜",
+     "加起司"
+    ],
+    "飲料": [
+     "去冰",
+     "少冰",
+     "正常冰"
+    ]
+   },
+   "role": "你很餓，開車到「好食堡」的車道點餐。你想要一個雙層起司堡和一杯中杯可樂；但你在減肥，所以漢堡不要醬，可樂要去冰。店員推薦套餐時不要。點完確認金額後送出。",
+   "target": {
+    "items": [
+     {
+      "item": "雙層起司堡",
+      "quantity": 1,
+      "options": [
+       "不要醬"
+      ]
+     },
+     {
+      "item": "可樂",
+      "size": "中",
+      "quantity": 1,
+      "options": [
+       "去冰"
+      ]
+     }
+    ],
+    "submitted": true
+   }
+  },
+  {
+   "id": "drinks_phone",
+   "kind": "order",
+   "name": {
+    "zh": "手搖飲電話訂購",
+    "en": "Bubble tea phone order"
+   },
+   "business": "茶語時光",
+   "agent": "你是「茶語時光」手搖飲店接電話訂飲料的店員。每杯都要問清楚大小、甜度、冰塊；最後要問取餐時間、姓氏和電話，覆誦一次再送出。流程：顧客每說一杯，就立刻用 add_item 加進訂單（大小、甜度、冰塊放進 options），缺大小、甜度或冰塊才問。點完問取餐時間、姓氏和電話，念一次訂單和總金額，對方說對再呼叫 submit_order。",
+   "greeting": "茶語時光您好，請問要訂什麼飲料？",
+   "order_word": "飲料",
+   "needs_contact": true,
+   "menu": [
+    {
+     "item": "珍珠奶茶",
+     "aliases": [
+      "珍奶",
+      "波霸奶茶"
+     ],
+     "sizes": {
+      "中": 55,
+      "大": 65
+     },
+     "category": "奶茶"
+    },
+    {
+     "item": "鮮奶茶",
+     "sizes": {
+      "中": 60,
+      "大": 70
+     },
+     "category": "奶茶"
+    },
+    {
+     "item": "四季春青茶",
+     "aliases": [
+      "四季春"
+     ],
+     "sizes": {
+      "中": 35,
+      "大": 40
+     },
+     "category": "純茶"
+    },
+    {
+     "item": "冬瓜檸檬",
+     "aliases": [
+      "冬瓜檸檬汁"
+     ],
+     "sizes": {
+      "中": 45,
+      "大": 55
+     },
+     "category": "果茶"
+    },
+    {
+     "item": "百香綠茶",
+     "aliases": [
+      "百香綠"
+     ],
+     "sizes": {
+      "中": 50,
+      "大": 60
+     },
+     "category": "果茶"
+    }
+   ],
+   "options": {
+    "*": [
+     "正常糖",
+     "少糖",
+     "半糖",
+     "微糖",
+     "無糖",
+     "正常冰",
+     "少冰",
+     "微冰",
+     "去冰",
+     "溫",
+     "熱",
+     "加珍珠",
+     "加椰果",
+     "加布丁"
+    ]
+   },
+   "required": {
+    "*": [
+     [
+      "正常糖",
+      "少糖",
+      "半糖",
+      "微糖",
+      "無糖"
+     ],
+     [
+      "正常冰",
+      "少冰",
+      "微冰",
+      "去冰",
+      "溫",
+      "熱"
+     ]
+    ]
+   },
+   "role": "你打電話到「茶語時光」訂飲料，下午 3 點自己去拿，姓陳，電話 0933-222-111。要 2 杯大杯珍珠奶茶、半糖少冰，還有 1 杯中杯四季春青茶、無糖去冰。",
+   "target": {
+    "items": [
+     {
+      "item": "珍珠奶茶",
+      "size": "大",
+      "quantity": 2,
+      "options": [
+       "半糖",
+       "少冰"
+      ]
+     },
+     {
+      "item": "四季春青茶",
+      "size": "中",
+      "quantity": 1,
+      "options": [
+       "無糖",
+       "去冰"
+      ]
+     }
+    ],
+    "submitted": true,
+    "name": "陳",
+    "phone": "0933222111",
+    "pickup": "15:00"
+   }
+  },
+  {
+   "id": "shop_support",
+   "kind": "support",
+   "name": {
+    "zh": "網購客服",
+    "en": "Online shop support"
+   },
+   "business": "森選購物",
+   "agent": "你是「森選購物」的客服。先用訂單編號或手機號碼查到訂單；退貨前說明退貨規定，確認顧客要退哪一件、原因，再建立退貨。不要承諾規定以外的補償。流程：顧客一給訂單編號或手機號碼，就立刻呼叫 lookup_order。顧客說要退哪一件、為什麼，就說明退貨規定和退款金額，對方同意再呼叫 create_return。",
+   "greeting": "森選購物客服您好，請問有什麼可以幫您？",
+   "orders": [
+    {
+     "order_id": "A12345",
+     "phone": "0912000111",
+     "name": "林",
+     "placed_day": -6,
+     "delivered_day": -3,
+     "status": "已送達",
+     "items": [
+      {
+       "item": "藍牙耳機",
+       "price": 1290
+      },
+      {
+       "item": "手機殼",
+       "price": 290
+      }
+     ]
+    },
+    {
+     "order_id": "B67890",
+     "phone": "0912000111",
+     "name": "林",
+     "placed_day": -1,
+     "status": "配送中",
+     "eta_day": 1,
+     "items": [
+      {
+       "item": "電動牙刷",
+       "price": 990
+      }
+     ]
+    }
+   ],
+   "policy": "到貨 7 天內可退貨。瑕疵品免運費、全額退款（退回原付款方式，約 5–7 個工作天）；非瑕疵退貨要自付運費 60 元。",
+   "role": "你上週在「森選購物」買了藍牙耳機，訂單編號 A12345（手機 0912-000-111，姓林）。耳機右耳沒有聲音，想退貨退款；同一張訂單的手機殼要留著。",
+   "target": {
+    "return": {
+     "order_id": "A12345",
+     "items": [
+      "藍牙耳機"
+     ],
+     "defect": true
+    }
+   }
+  },
+  {
+   "id": "flight_change",
+   "kind": "flight",
+   "name": {
+    "zh": "航班改簽",
+    "en": "Flight change"
+   },
+   "business": "飛鳥航空",
+   "agent": "你是「飛鳥航空」的訂位客服。先用訂位代號和姓氏找到訂位；改票前要說清楚新航班的時間、改票手續費和票價差額的總額，顧客同意才改。流程：顧客一給訂位代號和姓氏，就立刻呼叫 find_booking。顧客說想改到哪一天，就立刻呼叫 search_flights，念出各班的出發時間和要付的總金額。顧客選定、同意金額後，再呼叫 change_flight。",
+   "greeting": "飛鳥航空您好，請問需要什麼服務？",
+   "booking": {
+    "ref": "K7Q2MX",
+    "last_name": "林",
+    "flight": "FB801",
+    "day": 7,
+    "fare": "經濟艙"
+   },
+   "change_fee": 1500,
+   "flights": [
+    {
+     "flight": "FB801",
+     "from": "桃園",
+     "to": "東京成田",
+     "dep": "08:50",
+     "arr": "13:05",
+     "days": [
+      7,
+      8,
+      9
+     ],
+     "diff": 0
+    },
+    {
+     "flight": "FB803",
+     "from": "桃園",
+     "to": "東京成田",
+     "dep": "14:20",
+     "arr": "18:35",
+     "days": [
+      7,
+      8,
+      9
+     ],
+     "diff": 800
+    },
+    {
+     "flight": "FB805",
+     "from": "桃園",
+     "to": "東京成田",
+     "dep": "18:40",
+     "arr": "22:55",
+     "days": [
+      7,
+      8,
+      9
+     ],
+     "diff": 2400
+    }
+   ],
+   "role": "你訂了「飛鳥航空」{day7}桃園飛東京成田的班機（訂位代號 K7Q2MX，姓林）。工作延期，你想改到{day9}下午出發的班機，改票總共要付的錢不能超過 2,500 元。",
+   "target": {
+    "flight": "FB803",
+    "day": 9,
+    "max_total": 2500
+   }
+  },
+  {
+   "id": "clinic",
+   "kind": "clinic",
+   "name": {
+    "zh": "診所掛號",
+    "en": "Clinic booking"
+   },
+   "business": "安和診所",
+   "agent": "你是「安和診所」的掛號櫃台。問清楚要看哪一科、哪天哪個時段，報出可以掛的醫師和號碼；掛號要姓名和電話，覆誦後再掛。不要給醫療建議，急症請對方去急診。流程：顧客說了科別和日期，就立刻呼叫 find_slots，念出那個時段的醫師。拿到姓名和電話、念一次掛號內容，對方說對再呼叫 book_appointment。",
+   "greeting": "安和診所您好，請問要掛號嗎？",
+   "departments": {
+    "家醫科": [
+     {
+      "doctor": "陳醫師",
+      "sessions": {
+       "上午": [
+        1,
+        2,
+        3
+       ],
+       "下午": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    ],
+    "耳鼻喉科": [
+     {
+      "doctor": "張醫師",
+      "sessions": {
+       "上午": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "下午": [
+        1,
+        2,
+        3
+       ]
+      }
+     },
+     {
+      "doctor": "李醫師",
+      "sessions": {
+       "晚上": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    ],
+    "小兒科": [
+     {
+      "doctor": "吳醫師",
+      "sessions": {
+       "上午": [
+        1,
+        2
+       ],
+       "晚上": [
+        1,
+        2,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   "session_times": {
+    "上午": "09:00–12:00",
+    "下午": "14:00–17:00",
+    "晚上": "18:30–21:00"
+   },
+   "open_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "role": "你喉嚨痛了三天，想掛「安和診所」的耳鼻喉科，明天下午看診。你姓王，電話 0912-345-678。",
+   "target": {
+    "department": "耳鼻喉科",
+    "day": 1,
+    "session": "下午",
+    "name": "王",
+    "phone": "0912345678"
+   }
+  }
+ ]
+}
