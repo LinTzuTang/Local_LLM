@@ -25,6 +25,7 @@ from common import (
     model_options,
 )
 from i18n import tr
+from voice_scene_ui import cascade_switches, scenario_picker, sim_goals
 
 from local_llm import tts, user_sim, voice_agent, voice_cloud, voice_omni
 
@@ -39,11 +40,18 @@ ENGINE_LABELS = {
     "gemini-3.8-live": ("Google gemini-3.8-live（雲端，錄音會上傳）",
                         "Google gemini-3.8-live (cloud, audio is uploaded)"),
     "nova-2-sonic": ("AWS Nova 2 Sonic（雲端，錄音會上傳）", "AWS Nova 2 Sonic (cloud, audio is uploaded)"),
+    "fish-realtime1": ("Fish Realtime1-Mini 全雙工（本機 GPU，要先啟動）",
+                       "Fish Realtime1-Mini full duplex (this machine's GPU, when started)"),
     "elevenlabs-agent": ("ElevenLabs Agent（雲端串接，錄音會上傳）",
                          "ElevenLabs Agent (cloud cascade, audio is uploaded)"),
 }  # fmt: skip
 # Where each cloud engine's audio goes, and what to know about it (Chinese, English).
 CLOUD_NOTES = {
+    "fish-realtime1": ("這台機器 GPU 上的 fish_duplex", "fish_duplex on this machine's GPU",
+                       "Fish 的輪流偵測模型 ATD 判斷你講完或插話；聲音是伺服器啟動時選的（ElevenLabs 或 S2-Pro），"
+                       "它不回傳你說的字，所以沒有你的字幕。",
+                       "Fish's turn detector (ATD) decides when you have finished or cut in; the voice is the one the "
+                       "server was started with (ElevenLabs or S2-Pro); it sends no transcript of you, so no captions."),
     "gpt-realtime": ("Azure OpenAI（East US 2）", "Azure OpenAI (East US 2)",
                      "gpt-realtime 由伺服器判斷你講完（靜音 0.5 秒）。",
                      "gpt-realtime's server decides when you have finished (0.5 s of silence)."),
@@ -164,11 +172,10 @@ def panel(page: str = va.PAGE) -> None:
         v = tts.find(name, user_voices)
         return f"{v['short']} ({v['locale']}) · {voice_source(v)}" if v else name
 
-    engines = ["cascade"] + [e for e in voice_omni.ENGINES if voice_omni.available(e)]
-    if cloud_enabled():  # the top bar's switch
-        engines += [e for e in voice_cloud.ENGINES if voice_cloud.available(e)]
     with st.container(border=True):
         st.markdown(f":material/tune: **{tr('設定', 'Settings')}**")
+        scenario = scenario_picker()
+        engines = engine_choices(scenario)
         st.session_state.setdefault("va_engine", "cascade")
         if st.session_state.va_engine not in engines:
             st.session_state.va_engine = "cascade"
@@ -327,17 +334,7 @@ def panel(page: str = va.PAGE) -> None:
                 n2.caption(tr("一定可以插話", "Barge-in always on"))
             else:
                 barge = n2.toggle(tr("允許插話（barge-in）", "Allow barge-in"), **kept("va_barge"))
-            where_zh, where_en, note_zh, note_en = CLOUD_NOTES[engine]
-            st.warning(
-                tr(
-                    f"**錄音會上傳到雲端**：麥克風或測試腳本的聲音會即時送到 {where_zh}，"
-                    "只供比較測試用。查詢工具在本機執行，只把結果回傳給模型。" + note_zh,
-                    "**The audio goes to the cloud**: the microphone or test script is streamed to "
-                    f"{where_en}, for comparison only. The lookups run here; only their results go "
-                    "to the model. " + note_en,
-                ),
-                icon=":material/cloud_upload:",
-            )
+            where_notice(engine, info)
         elif single:
             info = voice_omni.ENGINES[engine]
             llm, voice, net = info["name"], info["voice"], False
@@ -437,50 +434,7 @@ def panel(page: str = va.PAGE) -> None:
             if voice_limits:
                 st.caption(f":material/record_voice_over: {tr('助理的聲音', 'Assistant voice')}："
                            f"{voice_limits}")  # fmt: skip
-            n1, n2 = st.columns([2.2, 1])
-            st.session_state.setdefault("va_net", False)
-            net = n1.toggle(
-                tr(
-                    "允許這個場景連網查詢天氣與店家",
-                    "Allow this scenario to look up weather and places online",
-                ),
-                help=tr(
-                    "外部工具平常預設關閉、每次呼叫都要人工核准；語音對話沒辦法停下來等核准，所以這個場景用這個開關"
-                    "一次授權：開啟後，get_weather（Open-Meteo）與 search_places（OpenStreetMap）兩個唯讀查詢"
-                    f"不需逐次核准，每個工具每次對話最多 {voice_agent.CALL_LIMIT} 次。",
-                    "External tools are normally off and need a human approval per call; a voice "
-                    "conversation cannot stop for that, so this switch grants it once for this "
-                    "scenario: when on, the two read-only lookups get_weather (Open-Meteo) and "
-                    f"search_places (OpenStreetMap) run without per-call approval, at most "
-                    f"{voice_agent.CALL_LIMIT} calls per tool per session.",
-                ),  # fmt: skip
-                **kept("va_net"),
-            )
-            st.session_state.setdefault("va_barge", True)
-            barge = n2.toggle(tr("允許插話（barge-in）", "Allow barge-in"), **kept("va_barge"),
-                              help=tr("助理說話時你一開口就停下來聽你說。",
-                                      "Stop talking as soon as you start speaking."))  # fmt: skip
-            if net:
-                st.caption(
-                    tr(
-                        f":material/public: **已允許連網**：只會送出地名與店家類型到 Open-Meteo 與 OpenStreetMap，"
-                        f"不需逐次核准，每個工具每次對話最多 {voice_agent.CALL_LIMIT} 次；其他外部工具仍然關閉。",
-                        ":material/public: **Online lookups allowed**: only the place name and the kind "
-                        "of shop go to Open-Meteo and OpenStreetMap, without per-call approval, at most "
-                        f"{voice_agent.CALL_LIMIT} calls per tool per session; every other external "
-                        "tool stays off.",
-                    )
-                )
-            else:
-                st.caption(
-                    tr(
-                        ":material/public_off: **未允許連網**：助理不會查天氣或店家，被問到時會說需要先打開上面的開關。"
-                        "測試腳本要看到工具在背景執行，請先開啟。",
-                        ":material/public_off: **No online lookups**: the assistant will not look up "
-                        "weather or places and says the switch above must be on. Turn it on to see the "
-                        "test scripts' background tools.",
-                    )
-                )
+            net, barge = cascade_switches(scenario)
 
         st.markdown(f"**{tr('架構', 'How it works')}**")
         tts_label = voice_source(tts.find(voice, voices)) if kind == "cascade" else None
@@ -489,13 +443,13 @@ def panel(page: str = va.PAGE) -> None:
                                                     pause=asr in va.PAUSE_MODELS, hear=hear)),
                           width="content")  # fmt: skip
 
-    demo, script_note = test_script(user_names, short)
+    demo, script_note = test_script(user_names, short, scenario)
 
     if not single and voice_agent.DEFAULT_LLM not in installed:
         download_control(voice_agent.DEFAULT_LLM, key="va_pull_llm", page=page)
     if not single and llm not in installed:
         st.stop()
-    labels = va.labels()
+    labels = va.labels() | va.scene_labels()
     if single:
         labels |= {"loading_llm": tr("載入語音模型並預熱（第一次較久）…",
                                      "Loading and warming the speech model (slower the first time)…"),
@@ -516,6 +470,7 @@ def panel(page: str = va.PAGE) -> None:
                 "engine": engine,
                 "captions": captions,
                 "hear": hear,
+                "scenario": scenario,
             },  # fmt: skip
             "labels": labels,
             "demo": demo,
@@ -544,7 +499,36 @@ def panel(page: str = va.PAGE) -> None:
              query_params={"kind": "speech"})  # fmt: skip
 
 
-def test_script(voice_names: list[str], short) -> tuple[dict | None, str]:
+def engine_choices(scenario: str) -> list[str]:
+    """The cascade, the local speech models (not for a scenario: they call no tools), and the cloud
+    engines while the top bar's switch is on; fish-realtime1 runs here, so it only needs to be up."""
+    engines = ["cascade"]
+    if not scenario:
+        engines += [e for e in voice_omni.ENGINES if voice_omni.available(e)]
+    return engines + [e for e in voice_cloud.ENGINES
+                      if (cloud_enabled() or not voice_cloud.ENGINES[e]["cloud"]) and voice_cloud.available(e)]  # fmt: skip
+
+
+def where_notice(engine: str, info: dict) -> None:
+    """Where a non-cascade engine's audio goes (a warning when it is the cloud)."""
+    where_zh, where_en, note_zh, note_en = CLOUD_NOTES[engine]
+    if not info["cloud"]:
+        st.info(tr(f"在 {where_zh} 執行，不經過雲端模型。" + note_zh,
+                   f"Runs on {where_en}, no cloud model. " + note_en), icon=":material/memory:")  # fmt: skip
+        return
+    st.warning(
+        tr(
+            f"**錄音會上傳到雲端**：麥克風或測試腳本的聲音會即時送到 {where_zh}，"
+            "只供比較測試用。查詢工具在本機執行，只把結果回傳給模型。" + note_zh,
+            "**The audio goes to the cloud**: the microphone or test script is streamed to "
+            f"{where_en}, for comparison only. The lookups run here; only their results go "
+            "to the model. " + note_en,
+        ),
+        icon=":material/cloud_upload:",
+    )
+
+
+def test_script(voice_names: list[str], short, scenario: str = "") -> tuple[dict | None, str]:
     """The test-script picker (a conversation without a microphone): the component's demo data
     ({"lines": [{text, barge, pcm}], "barge_after_ms"}) and a caption describing it."""
     with st.container(border=True):
@@ -625,9 +609,8 @@ def test_script(voice_names: list[str], short) -> tuple[dict | None, str]:
             )
             pairs = va.parse_lines(text)
         elif key == "simulate":
-            goals = {g["id"]: g for g in va.raw_scripts() if g.get("goal")}
+            goals = sim_goals(scenario)
             options = [*goals, "custom"]
-            st.session_state.setdefault("va_sim_goal", options[0])
             g1, g2 = st.columns([3, 1])
             goal_key = g1.selectbox(
                 tr("使用者的目標", "The user's goal"),

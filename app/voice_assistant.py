@@ -180,6 +180,15 @@ def demo_data(pairs: list[tuple[str, bool]], voice: str) -> dict:
     return demo_payload([{"text": t, "barge": b, "pcm": demo_pcm(t, voice)} for t, b in pairs])
 
 
+def scene_labels() -> dict:
+    """The scenario panel's words (voice_scenarios.py)."""
+    return {
+        "scene_empty": tr("系統裡還沒有東西", "Nothing in the system yet"),
+        "scene_goal": tr("角色卡目標", "Role card's goal"),
+        "scene_pass": tr("達成角色卡目標", "Role card's goal reached"),
+    }
+
+
 def labels() -> dict:
     return {
         "mic": tr("開始對話（麥克風）", "Talk (microphone)"),

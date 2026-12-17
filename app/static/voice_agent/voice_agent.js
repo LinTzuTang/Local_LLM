@@ -52,7 +52,7 @@ export default function (component) {
     mic: $(".va-mic"), demo: $(".va-demo"), stop: $(".va-stop"), dot: $(".va-dot"),
     status: $(".va-status"), chat: $(".va-chat"), live: $(".va-live"),
     liveText: $(".va-live-text"), cards: $(".va-cards"), timeline: $(".va-timeline"),
-    metrics: $(".va-metrics"),
+    metrics: $(".va-metrics"), scene: $(".va-scene"),
   };
   $(".va-mic-label").textContent = L.mic;
   $(".va-demo-label").textContent = L.demo;
@@ -82,6 +82,7 @@ export default function (component) {
     ui.status.className = "va-status" + (s && s.error ? " va-error" : "");
     ui.status.textContent = statusText();
     renderChat();
+    renderScene();
     renderCards();
     renderTimeline();
     renderMetrics();
@@ -141,6 +142,25 @@ export default function (component) {
     const hearing = s.userSpeaking;
     ui.live.className = "va-live" + (hearing ? " on" : "");
     ui.liveText.textContent = hearing ? L.user_talking : (s.toolsRunning ? L.tools_running : "");
+  }
+
+  // A scenario call (voice_scenarios.py): what the business's system holds now, and the check
+  // against the caller's role card.
+  function renderScene() {
+    const v = s && s.scene;
+    if (!v) { ui.scene.innerHTML = ""; ui.scene.className = "va-scene"; return; }
+    const lines = (v.lines || []).map((x) => `<li>${esc(x)}</li>`).join("") ||
+      `<li class="va-note">${esc(L.scene_empty || "—")}</li>`;
+    const checks = ((v.check || {}).items || []).map((c) =>
+      `<li class="${c.ok ? "ok" : "no"}"><span class="va-icon">${c.ok ? "check_circle" : "radio_button_unchecked"}</span>` +
+      `${esc(c.what)}</li>`).join("");
+    const ok = (v.check || {}).ok;
+    ui.scene.className = "va-scene on" + (ok ? " pass" : "");
+    ui.scene.innerHTML =
+      `<div class="va-head"><span class="va-icon">storefront</span><span>${esc(v.name)}` +
+      ` · ${esc(v.status || "")}</span></div><ul class="va-scene-lines">${lines}</ul>` +
+      `<div class="va-scene-check"><b>${esc(ok ? (L.scene_pass || "達成") : (L.scene_goal || "角色卡目標"))}</b>` +
+      `<ul>${checks}</ul></div>`;
   }
 
   function renderCards() {
@@ -457,6 +477,9 @@ export default function (component) {
           if (seg) { seg.cut = true; if (seg.end === null) seg.end = ev.at; }
         });
         s.bargeIns += 1;
+        break;
+      case "scenario_state":
+        s.scene = ev;
         break;
       case "tool_start":
         s.cards[ev.call_id] = { ...ev, ok: null };
@@ -791,7 +814,7 @@ export default function (component) {
       asr: p.asr, llm: p.llm, voice: p.voice, rate: String(p.rate || 0),
       net: p.net ? "1" : "0", barge: p.barge ? "1" : "0", s2tw: "1",
       engine: p.engine || "cascade", captions: p.captions === false ? "0" : "1",
-      hear: p.hear ? "1" : "0",
+      hear: p.hear ? "1" : "0", scenario: p.scenario || "",
       held: mode === "demo" ? "1" : "0",  // replies are played once fully made (see enqueueAudio)
     });
     let ws;

@@ -113,3 +113,15 @@
 .va-metrics th { color: var(--va-muted); font-weight: 600; }
 .va-note { font-size: 0.75rem; color: var(--va-muted); line-height: 1.45; }
 .va-unsaid { color: #94a3b8; text-decoration: line-through; text-decoration-color: #fca5a5; }
+
+/* a scenario call: the business's system and the role card's checklist (voice_scenarios.py) */
+.va-scene { display: none; }
+.va-scene.on { display: block; margin-bottom: 10px; border: 1px solid rgba(59, 130, 246, .35); border-radius: 10px;
+  padding: 6px 10px 8px; background: rgba(59, 130, 246, .06); }
+.va-scene.pass { border-color: rgba(34, 197, 94, .55); background: rgba(34, 197, 94, .08); }
+.va-scene ul { margin: 4px 0; padding-left: 18px; }
+.va-scene-check ul { list-style: none; padding-left: 0; }
+.va-scene-check li { display: flex; gap: 6px; align-items: center; font-size: .92em; }
+.va-scene-check li.ok { color: #16a34a; }
+.va-scene-check li.no { opacity: .75; }
+.va-scene-check .va-icon { font-size: 16px; }
