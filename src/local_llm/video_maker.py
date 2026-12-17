@@ -454,46 +454,12 @@ def finish(
 # -- making it -------------------------------------------------------------------------------------
 
 
-def make(
-    storyboard: dict,
-    voice: str,
-    *,
-    tts_model: str = "eleven_v4",
-    aspect: str = "16:9",
-    video_model: str = "veo-3.1-fast-generate-001",
-    picture: tuple[bytes, str] | None = None,
-    avatar_model: str = "creatify-aurora-2",
-    refs: list[tuple[bytes, str]] = (),
-    music: bool = True,
-    subtitles: bool = True,
-    report: Callable[[str, float], None] = lambda text, frac: None,
-    cancelled: Callable[[], bool] = lambda: False,
-    poll: float = 4.0,
-    workdir: Path | None = None,
-    ids: dict | None = None,
-) -> dict:
-    """Make the video. `ids` {segment index: generation id} is filled as clips are sent; passed
-    again with the same `workdir` after a failure, those clips and their narration are reused
-    instead of paid for again. Returns {"video" (MP4 bytes), "seconds", "srt", "segments", "music",
-    "subtitles", "aspect", "minutes", "workdir"}; every segment has its kind, line, said_s,
-    length_s and generation id."""
-    started = time.perf_counter()
-    ids = {} if ids is None else ids
-    work = Path(workdir or tempfile.mkdtemp(prefix="el_video_"))
-    work.mkdir(parents=True, exist_ok=True)
-    size = SIZES[aspect]
-    style = storyboard.get("style", "").strip()
-    segs = [dict(s) for s in storyboard["segments"]]
-    problems = check_plan(storyboard, picture is not None)
-    if problems:
-        raise ValueError("；".join(problems))
+Step = Callable[[str, float], None]
 
-    def step(text: str, frac: float) -> None:
-        if cancelled():
-            raise Cancelled(text)
-        report(text, frac)
 
-    # 1. narration: its length sets every clip's length
+def narrate(segs: list[dict], voice: str, tts_model: str, work: Path, ids: dict, step: Step) -> None:
+    """Every line read aloud (kept in `work` and reused while voice, model and line stay the same);
+    its length sets the clip's length."""
     for i, s in enumerate(segs):
         step(f"旁白 {i + 1}/{len(segs)}", 0.02 + 0.08 * i / len(segs))
         s["narration"], said_by = work / f"line{i}.wav", work / f"line{i}.txt"
@@ -503,30 +469,32 @@ def make(
             said_by.write_text(key)
             if s["kind"] == "presenter":  # a talking photo's lips follow the narration
                 ids.pop(i, None)
-        said = {"seconds": round(duration(s["narration"]), 2)}
-        s["said_s"] = said["seconds"]
-        if s["kind"] == "presenter" and said["seconds"] > ec.AVATAR_MAX_S:
-            raise ValueError(
-                f"第 {i + 1} 段旁白 {said['seconds']:.0f} 秒，說話照片最長 {ec.AVATAR_MAX_S:.0f} 秒"
-            )
+        s["said_s"] = round(duration(s["narration"]), 2)
+        if s["kind"] == "presenter" and s["said_s"] > ec.AVATAR_MAX_S:
+            raise ValueError(f"第 {i + 1} 段旁白 {s['said_s']:.0f} 秒，說話照片最長 {ec.AVATAR_MAX_S:.0f} 秒")
 
-    # 2. every clip starts at once and is polled
-    http = ec._http()
-    pending = {}
+
+def send(segs: list[dict], opts: dict, ids: dict, http, step: Step) -> dict:
+    """Start every clip not sent before: {segment index: generation id}."""
+    style = opts["style"]
     for i, s in enumerate(segs):
         step(f"送出畫面 {i + 1}/{len(segs)}", 0.1)
         if s["kind"] == "scene":
             prompt = f"{style}. {s['visual']}" if style else s["visual"]
-            s["clip_s"] = clip_seconds(s["said_s"] + GAP)
-            body = ec.video_body(
-                prompt, video_model, s["clip_s"], aspect, refs=list(refs), avoid=AVOID
-            )
+            body = ec.video_body(prompt, opts["video_model"], clip_seconds(s["said_s"] + GAP), opts["aspect"],
+                                 refs=list(opts["refs"]), avoid=AVOID)  # fmt: skip
             s["clip_s"] = body["duration_secs"]
         else:
-            body = ec.avatar_body(picture, (s["narration"].read_bytes(), "audio/wav"), avatar_model)
+            speech = (s["narration"].read_bytes(), "audio/wav")
+            body = ec.avatar_body(opts["picture"], speech, opts["avatar_model"])
         if i not in ids:
             ids[i] = ec.start("video", body, http)
-        s["id"] = pending[i] = ids[i]
+        s["id"] = ids[i]
+    return {i: s["id"] for i, s in enumerate(segs)}
+
+
+def collect(segs: list[dict], pending: dict, work: Path, http, poll: float, step: Step) -> None:
+    """Poll until every clip is made, riding out dropped connections."""
     dropped = 0
     while pending:
         done = len(segs) - len(pending)
@@ -548,56 +516,97 @@ def make(
         if pending:
             time.sleep(poll)
 
-    # 3. even them out and join
+
+def assemble(segs: list[dict], size: tuple[int, int], work: Path, step: Step) -> Path:
+    """Every clip to one size with its narration, joined."""
     parts = []
     for i, s in enumerate(segs):
         step(f"剪接 {i + 1}/{len(segs)}", 0.74 + 0.08 * i / len(segs))
-        s["length_s"] = round(
-            max(duration(s["clip"]) if s["kind"] == "scene" else 0, s["said_s"] + GAP), 2
-        )
+        clip_s = duration(s["clip"]) if s["kind"] == "scene" else 0
+        s["length_s"] = round(max(clip_s, s["said_s"] + GAP), 2)
         part = work / f"part{i}.mp4"
-        segment_file(
-            s["clip"], s["narration"], s["length_s"], size, part, stretch=s["kind"] == "scene"
-        )
+        segment_file(s["clip"], s["narration"], s["length_s"], size, part, stretch=s["kind"] == "scene")
         parts.append(part)
-    body_file = work / "body.mp4"
-    join(parts, body_file)
+    body = work / "body.mp4"
+    join(parts, body)
+    return body
 
-    # 4. music written for this video
+
+def subtitle_files(cue_list: list, size: tuple[int, int], work: Path, step: Step) -> list:
+    """[(png, start, end)], or [] when no font with Chinese is found."""
+    font = font_path()
+    if not font:
+        return []
+    step("字幕", 0.92)
+    f = _font(font, int(min(size) * 0.055))
+    subs = []
+    for i, (text, a, b) in enumerate(cue_list):
+        png = work / f"sub{i}.png"
+        subtitle_png(text, size[0], f, png)
+        subs.append((png, a, b))
+    return subs
+
+
+def make(
+    storyboard: dict,
+    voice: str,
+    *,
+    tts_model: str = "eleven_v4",
+    aspect: str = "16:9",
+    video_model: str = "veo-3.1-fast-generate-001",
+    picture: tuple[bytes, str] | None = None,
+    avatar_model: str = "creatify-aurora-2",
+    refs: list[tuple[bytes, str]] = (),
+    music: bool = True,
+    subtitles: bool = True,
+    report: Step = lambda text, frac: None,
+    cancelled: Callable[[], bool] = lambda: False,
+    poll: float = 4.0,
+    workdir: Path | None = None,
+    ids: dict | None = None,
+) -> dict:
+    """Make the video. `ids` {segment index: generation id} is filled as clips are sent; passed
+    again with the same `workdir` after a failure, those clips and their narration are reused
+    instead of paid for again. Returns {"video" (MP4 bytes), "seconds", "srt", "segments", "music",
+    "subtitles", "aspect", "minutes", "workdir"}; every segment has its kind, line, said_s,
+    length_s and generation id."""
+    started = time.perf_counter()
+    ids = {} if ids is None else ids
+    work = Path(workdir or tempfile.mkdtemp(prefix="el_video_"))
+    work.mkdir(parents=True, exist_ok=True)
+    size = SIZES[aspect]
+    segs = [dict(s) for s in storyboard["segments"]]
+    problems = check_plan(storyboard, picture is not None)
+    if problems:
+        raise ValueError("；".join(problems))
+
+    def step(text: str, frac: float) -> None:
+        if cancelled():
+            raise Cancelled(text)
+        report(text, frac)
+
+    narrate(segs, voice, tts_model, work, ids, step)
+    http = ec._http()
+    opts = {"style": storyboard.get("style", "").strip(), "video_model": video_model, "aspect": aspect,
+            "refs": refs, "picture": picture, "avatar_model": avatar_model}  # fmt: skip
+    collect(segs, send(segs, opts, ids, http, step), work, http, poll, step)
+    body = assemble(segs, size, work, step)
     music_file = None
-    if music:
+    if music:  # written by ElevenLabs for this very video
         step("配樂", 0.84)
         music_file = work / "music.mp3"
-        music_file.write_bytes(
-            ec.video_music(body_file.read_bytes(), storyboard.get("music") or None)
-        )
-
-    # 5. subtitles
+        music_file.write_bytes(ec.video_music(body.read_bytes(), storyboard.get("music") or None))
     cue_list = cues(segs)
-    subs, font = [], font_path() if subtitles else None
-    if font:
-        step("字幕", 0.92)
-        f = _font(font, int(min(size) * 0.055))
-        for i, (text, a, b) in enumerate(cue_list):
-            png = work / f"sub{i}.png"
-            subtitle_png(text, size[0], f, png)
-            subs.append((png, a, b))
+    subs = subtitle_files(cue_list, size, work, step) if subtitles else []
     out = work / "video.mp4"
     step("合成", 0.95)
-    finish(body_file, music_file, subs, size, out)
+    finish(body, music_file, subs, size, out)
     report("完成", 1.0)
     keep = ("kind", "line", "visual", "said_s", "length_s", "clip_s", "id")
-    return {
-        "video": out.read_bytes(),
-        "seconds": round(duration(out), 1),
-        "srt": srt(cue_list),
-        "segments": [{k: s[k] for k in keep if k in s} for s in segs],
-        "music": music_file is not None,
-        "subtitles": bool(subs),
-        "aspect": aspect,
-        "minutes": round((time.perf_counter() - started) / 60, 1),
-        "workdir": str(work),
-    }
+    return {"video": out.read_bytes(), "seconds": round(duration(out), 1), "srt": srt(cue_list),
+            "segments": [{k: s[k] for k in keep if k in s} for s in segs], "music": music_file is not None,
+            "subtitles": bool(subs), "aspect": aspect, "minutes": round((time.perf_counter() - started) / 60, 1),
+            "workdir": str(work)}  # fmt: skip
 
 
 __all__ = [
