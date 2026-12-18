@@ -23,3 +23,11 @@ def test_the_page_draws_the_scenario_with_its_role_card_and_default_model():
     assert any("好食堡" in m.value for m in at.markdown)
     assert any("你的角色" in i.value and "雙層起司堡" in i.value for i in at.info)
     assert at.selectbox[0].value == "cascade|gemma4:12b"
+
+
+def test_without_local_voices_it_says_to_turn_on_cloud_voices():
+    none = "from local_llm import tts\ntts.voices = lambda *a, **k: []\nrunpy.run_path"
+    script = SCRIPT.replace("runpy.run_path", none)
+    at = AppTest.from_string(script, default_timeout=60).run()
+    assert not at.exception
+    assert any("雲端模型" in w.value for w in at.warning)

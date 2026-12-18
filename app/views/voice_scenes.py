@@ -106,6 +106,11 @@ with right:
     )
     engine, llm = key.split("|", 1)
     voices = [v["name"] for v in tts.voices(("zh_TW", "zh_CN")) if local_or_allowed(v)]
+    if engine == "cascade" and not voices:  # a server without local voices (GCP: cloud ones only)
+        st.warning(tr("這台機器沒有本機的語音合成；打開右上角的「雲端模型」就能用雲端聲音（Azure、Google、ElevenLabs）。",
+                      "This machine has no local voice; turn on Cloud models at the top right to use a cloud "
+                      "voice (Azure, Google, ElevenLabs)."), icon=":material/record_voice_over:")  # fmt: skip
+        st.stop()
     if engine == "cascade":
         wanted = (va.ASSISTANT_VOICE_TW, va.ASSISTANT_VOICE_FALLBACK, va.ASSISTANT_VOICE)
         st.session_state.setdefault("vs_voice", first_voice(voices, wanted))
