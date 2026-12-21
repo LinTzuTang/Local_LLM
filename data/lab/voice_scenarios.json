@@ -148,10 +148,17 @@
    },
    "mascot": {
     "color": "#F59E0B",
-    "accessory": "cap",
     "icon": "🍔",
-    "name": "店員小堡"
-   }
+    "name": "店員小堡",
+    "shape": "bun",
+    "tab_icon": "directions_car"
+   },
+   "marks": [
+    "雙層起司堡",
+    "中杯可樂",
+    "不要醬",
+    "去冰"
+   ]
   },
   {
    "id": "drinks_phone",
@@ -286,10 +293,19 @@
    },
    "mascot": {
     "color": "#C08457",
-    "accessory": "headset",
     "icon": "🧋",
-    "name": "茶茶"
-   }
+    "name": "茶茶",
+    "shape": "cup",
+    "tab_icon": "call"
+   },
+   "marks": [
+    "下午 3 點",
+    "姓陳",
+    "2 杯大杯珍珠奶茶",
+    "半糖少冰",
+    "1 杯中杯四季春青茶",
+    "無糖去冰"
+   ]
   },
   {
    "id": "shop_support",
@@ -348,10 +364,17 @@
    },
    "mascot": {
     "color": "#10B981",
-    "accessory": "headset",
     "icon": "📦",
-    "name": "小森"
-   }
+    "name": "小森",
+    "shape": "box",
+    "tab_icon": "shopping_bag"
+   },
+   "marks": [
+    "A12345",
+    "右耳沒有聲音",
+    "退貨退款",
+    "手機殼要留著"
+   ]
   },
   {
    "id": "flight_change",
@@ -420,10 +443,16 @@
    },
    "mascot": {
     "color": "#3B82F6",
-    "accessory": "pilot",
     "icon": "✈️",
-    "name": "飛飛"
-   }
+    "name": "飛飛",
+    "shape": "cloud",
+    "tab_icon": "flight_takeoff"
+   },
+   "marks": [
+    "K7Q2MX",
+    "下午出發的班機",
+    "2,500 元"
+   ]
   },
   {
    "id": "clinic",
@@ -525,10 +554,16 @@
    },
    "mascot": {
     "color": "#EC4899",
-    "accessory": "nurse",
     "icon": "🏥",
-    "name": "安安"
-   }
+    "name": "安安",
+    "shape": "pill",
+    "tab_icon": "stethoscope"
+   },
+   "marks": [
+    "耳鼻喉科",
+    "明天下午",
+    "姓王"
+   ]
   }
  ]
 }

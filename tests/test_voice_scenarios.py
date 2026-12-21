@@ -204,3 +204,12 @@ def test_a_claim_without_a_call_is_caught_but_a_question_is_not():
     assert p.search("好的，幫您加入中杯四季春青茶。請問您要什麼時候來取餐呢？")
     assert p.search("已經幫您送出了。")
     assert not p.search("要幫您加入套餐嗎？") and not p.search("請問還需要什麼？")
+
+
+def test_every_scenario_has_a_mascot_shape_and_its_marks_are_in_the_role():
+    from local_llm import voice_scenarios
+
+    for sid, s in voice_scenarios.load().items():
+        assert s["mascot"]["shape"] in {"bun", "cup", "box", "cloud", "pill"}, sid
+        assert s["mascot"]["tab_icon"], sid
+        assert s["marks"] and all(m in voice_scenarios.role_card(sid) for m in s["marks"]), sid

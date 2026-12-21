@@ -8,27 +8,34 @@
   <div class="va-grid">
     <section class="va-stage">
       <svg class="va-mascot" viewBox="0 0 200 210" aria-hidden="true">
-        <ellipse class="m-shadow" cx="100" cy="196" rx="54" ry="8"/>
+        <defs>
+          <radialGradient id="va-m-gloss" cx="34%" cy="26%" r="80%">
+            <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".16"/>
+          </radialGradient>
+          <filter id="va-m-grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.25"/>
+            <feComposite in2="SourceGraphic" operator="in"/>
+          </filter>
+        </defs>
+        <ellipse class="m-shadow" cx="100" cy="198" rx="58" ry="7"/>
+        <circle class="m-ring" cx="100" cy="112" r="88"/>
         <g class="m-all">
-          <path class="m-body" d="M100 42 C152 42 174 82 174 122 C174 164 142 186 100 186 C58 186 26 164 26 122 C26 82 48 42 100 42Z"/>
-          <ellipse class="m-belly" cx="100" cy="150" rx="44" ry="28"/>
-          <ellipse class="m-cheek" cx="60" cy="132" rx="11" ry="7"/>
-          <ellipse class="m-cheek" cx="140" cy="132" rx="11" ry="7"/>
-          <g class="m-eyes">
-            <ellipse cx="74" cy="108" rx="9" ry="12"/><ellipse cx="126" cy="108" rx="9" ry="12"/>
-            <circle class="m-glint" cx="77" cy="103" r="3.2"/><circle class="m-glint" cx="129" cy="103" r="3.2"/>
-          </g>
-          <ellipse class="m-mouth" cx="100" cy="136" rx="11" ry="6"/>
-          <g class="acc acc-cap"><path d="M52 66 C60 30 140 30 148 66 Z"/><path class="acc-dark" d="M136 62 C160 62 172 68 170 74 C150 72 140 70 136 68Z"/><circle class="acc-dark" cx="100" cy="34" r="5"/></g>
-          <g class="acc acc-headset"><path class="acc-band" d="M40 104 C40 40 160 40 160 104" fill="none"/><rect x="28" y="96" width="18" height="30" rx="8"/><rect x="154" y="96" width="18" height="30" rx="8"/><path class="acc-band" d="M36 124 C40 146 62 150 78 146" fill="none"/><circle cx="80" cy="146" r="5"/></g>
-          <g class="acc acc-pilot"><path d="M48 70 C52 38 148 38 152 70 C130 64 70 64 48 70Z"/><rect class="acc-dark" x="46" y="66" width="108" height="9" rx="4"/><path class="acc-gold" d="M92 44 L100 38 L108 44 L104 54 L96 54Z"/></g>
-          <g class="acc acc-nurse"><path d="M58 62 C62 36 138 36 142 62 Z"/><rect class="acc-red" x="96" y="42" width="8" height="18" rx="2"/><rect class="acc-red" x="91" y="47" width="18" height="8" rx="2"/></g>
+          <path class="m-shape m-body"/><path class="m-shape m-gloss" fill="url(#va-m-gloss)"/>
+          <path class="m-shape m-grain" filter="url(#va-m-grain)"/>
+          <g class="m-eyepos"><g class="m-eyes">
+            <rect x="72" y="92" width="16" height="30" rx="8"/><rect x="112" y="92" width="16" height="30" rx="8"/>
+          </g></g>
         </g>
-        <g class="m-dots"><circle cx="150" cy="30" r="6"/><circle cx="168" cy="22" r="6"/><circle cx="186" cy="14" r="6"/></g>
-        <g class="m-waves"><path d="M18 100 Q10 112 18 124" fill="none"/><path d="M8 92 Q-4 112 8 132" fill="none"/></g>
+        <g class="m-dots"><circle cx="154" cy="34" r="6"/><circle cx="172" cy="24" r="6"/><circle cx="190" cy="14" r="6"/></g>
+        <g class="m-waves"><path d="M182 96 Q192 112 182 128" fill="none"/><path d="M194 86 Q208 112 194 138" fill="none"/></g>
       </svg>
       <div class="va-mascot-name"></div>
       <div class="va-mascot-state"></div>
+      <button class="va-call" type="button"><span class="va-icon">call</span></button>
+      <div class="va-call-status"></div>
+      <button class="va-ai" type="button"><span class="va-icon">smart_toy</span><span class="va-ai-label"></span></button>
       <div class="va-captions"><div class="va-cap-user"></div><div class="va-cap-asst"></div></div>
     </section>
     <section class="va-left">
@@ -37,6 +44,8 @@
       <div class="va-live"><span class="va-icon">graphic_eq</span><span class="va-live-text"></span></div>
     </section>
     <section class="va-right">
+      <div class="va-role"><div class="va-role-head"><span class="va-icon va-role-icon"></span><span class="va-role-title"></span></div>
+        <div class="va-role-text"></div></div>
       <div class="va-scene"></div>
       <div class="va-head"><span class="va-icon">pending_actions</span><span class="va-board-title"></span></div>
       <div class="va-cards"></div>

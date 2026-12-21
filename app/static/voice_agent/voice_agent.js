@@ -43,6 +43,15 @@ function pcm16(b64) {
   return new Int16Array(bytes.buffer, 0, Math.floor(bytes.length / 2));
 }
 
+// The scenario mascots' shapes (viewBox 200 x 210, voice_scenarios.json "shape"); eyes sit near (100, 107).
+const MASCOT_SHAPES = {
+  bun: "M28 150 C24 86 58 44 100 44 C142 44 176 86 172 150 C171 168 158 178 140 178 L60 178 C42 178 29 168 28 150 Z",
+  cup: "M40 58 C40 49 47 44 56 44 L144 44 C153 44 160 49 160 58 L148 166 C146 178 138 184 126 184 L74 184 C62 184 54 178 52 166 Z",
+  box: "M100 38 C158 38 172 52 172 112 C172 172 158 186 100 186 C42 186 28 172 28 112 C28 52 42 38 100 38 Z",
+  cloud: "M58 178 C34 178 20 160 22 140 C24 120 40 108 56 108 C54 72 76 50 104 50 C130 50 148 68 152 92 C172 92 182 112 180 134 C178 160 162 178 140 178 Z",
+  pill: "M100 34 C132 34 154 58 154 90 L154 134 C154 166 132 188 100 188 C68 188 46 166 46 134 L46 90 C46 58 68 34 100 34 Z",
+};
+
 export default function (component) {
   const { data, parentElement, setTriggerValue } = component;
   const L = data.labels;
@@ -55,6 +64,7 @@ export default function (component) {
     metrics: $(".va-metrics"), scene: $(".va-scene"),
     root: $(".va-root"), mascot: $(".va-mascot"), mascotName: $(".va-mascot-name"),
     mascotState: $(".va-mascot-state"), capUser: $(".va-cap-user"), capAsst: $(".va-cap-asst"),
+    call: $(".va-call"), callStatus: $(".va-call-status"), ai: $(".va-ai"),
   };
   // "character" view (views/voice_scenes.py): a mascot that talks instead of the chat, timeline and metrics
   const character = data.view === "character";
@@ -62,8 +72,24 @@ export default function (component) {
   if (character && data.mascot) {
     ui.mascot.style.setProperty("--m", data.mascot.color);
     ui.root.style.setProperty("--va-mascot", data.mascot.color);
-    ui.mascot.setAttribute("data-acc", data.mascot.accessory || "");
+    ui.mascot.setAttribute("data-shape", data.mascot.shape || "box");
+    const d = MASCOT_SHAPES[data.mascot.shape] || MASCOT_SHAPES.box;
+    parentElement.querySelectorAll(".m-shape").forEach((x) => x.setAttribute("d", d));
     ui.mascotName.textContent = data.mascot.name || "";
+    // one round button calls and hangs up; the AI caller under it (both drive the bar's buttons)
+    ui.call.onclick = () => (ui.mic.disabled ? ui.stop : ui.mic).click();
+    ui.ai.onclick = () => ui.demo.click();
+    $(".va-ai-label").textContent = L.demo;
+  }
+  if (character && data.role) {  // the caller's part, its key items marked as with a highlighter
+    $(".va-role-icon").textContent = data.role.icon || "call";
+    $(".va-role-title").textContent = data.role.title || "";
+    let html = esc(data.role.text || "");
+    for (const m of data.role.marks || []) {
+      const e = esc(m);
+      if (e) html = html.replace(e, `<mark>${e}</mark>`);
+    }
+    $(".va-role-text").innerHTML = html;
   }
   $(".va-mic-label").textContent = L.mic;
   $(".va-demo-label").textContent = L.demo;
@@ -168,6 +194,13 @@ export default function (component) {
     else if (live) state = "idle";
     ui.mascot.setAttribute("class", `va-mascot ${state}`);
     ui.mascotState.textContent = (L.mascot_states || {})[state] || "";
+    ui.root.classList.toggle("calling", Boolean(live));
+    ui.call.classList.toggle("live", Boolean(live));
+    ui.call.querySelector(".va-icon").textContent = live ? "call_end" : "call";
+    ui.call.disabled = ui.mic.disabled && ui.stop.disabled;
+    ui.ai.hidden = Boolean(live) || ui.demo.disabled;
+    ui.callStatus.className = "va-call-status" + (s && s.error ? " va-error" : "");
+    ui.callStatus.textContent = live || (s && s.error) ? statusText() : "";
     const last = (role) => {
       const m = s ? [...s.messages].reverse().find((x) => x.role === role && x.text) : null;
       return m ? m.text : "";
