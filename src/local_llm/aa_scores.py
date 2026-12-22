@@ -46,7 +46,8 @@ MODELS = {
     "Nanbeige4.3 33B": ("nanbeige4-3-33b", "nanbeige4-3-33b"),
     "Inkling 2 Mini 26B-A5B": ("inkling-2-mini", "inkling-2-mini"),
     "Muse Glimmer 30B": ("muse-glimmer", "muse-glimmer"),
-    # added 12-18: the larger models screened 12-03 to 12-17 (AA lists Qwen3-Next and gpt-oss at their top effort)
+    # added 12-18: the larger models screened 12-03 to 12-17
+    # (AA lists Qwen3-Next and gpt-oss at their top effort)
     "Qwen3-Next 80B-A3B": ("qwen3-next-80b-a3b", "qwen3-next-80b-a3b-reasoning"),
     "Qwen4 35B-A3B": ("qwen4-35b-a3b", "qwen4-35b-a3b"),
     "Nemotron 3.5 Bolt 74B": ("nemotron-3-5-bolt-74b-a9b", "nemotron-3-5-bolt-74b-a9b"),
