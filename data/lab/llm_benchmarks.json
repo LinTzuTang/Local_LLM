@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "uses": {
   "columns": {
    "zh": [
@@ -72,14 +72,14 @@
    {
     "zh": [
      "中文辦公寫作（公告、email、摘要）",
-     "Gemma 4 31B；只限內部使用可用 Qwen3.8 27B",
-     "寫作 30 題三家雲端裁判平均 4.17／4.23 分（1～5，同級）；TAIDE-bench 4.12／4.16，Gemma 內容最正確、Qwen3.8 台灣用語較差且有簡體字；地端常補上原文沒有的日期、數字，寄出前要有人看過",
+     "Muse Glimmer 1.5 30B（12-22 起）；要快用 Gemma 4 31B",
+     "Glimmer 1.5 寫作 4.71／4.80、TAIDE-bench 4.58／4.77（gpt-5.4／Gemini），都贏過 Gemma 4 31B（3.96／4.45、3.73／4.48）和 Qwen3.8 27B；美國模型、幾乎沒有簡體字；地端常補上原文沒有的日期、數字，寄出前要有人看過",
      "寫作 Haiku 5.5 4.64、Sonnet 5.5 4.56；TAIDE-bench 4.57／4.55"
     ],
     "en": [
      "Chinese office writing (notices, email, summaries)",
-     "Gemma 4 31B; for internal use only, Qwen3.8 27B",
-     "Writing, 30 tasks, three cloud judges: 4.17 / 4.23 (1-5, level); TAIDE-bench 4.12 / 4.16, Gemma the most accurate, Qwen3.8 weaker on Taiwan usage and with Simplified characters; local models often add dates and numbers the source lacks, so have someone read it before it goes out",
+     "Muse Glimmer 1.5 30B (from 12-22); Gemma 4 31B when speed matters",
+     "Glimmer 1.5 writing 4.71 / 4.80, TAIDE-bench 4.58 / 4.77 (gpt-5.4 / Gemini), above Gemma 4 31B (3.96 / 4.45, 3.73 / 4.48) and Qwen3.8 27B; a US model with almost no Simplified characters; local models often add dates and numbers the source lacks, so have someone read it before it goes out",
      "Writing Haiku 5.5 4.64, Sonnet 5.5 4.56; TAIDE-bench 4.57 / 4.55"
     ],
     "tests": [
@@ -125,14 +125,14 @@
    {
     "zh": [
      "寫短程式（從零寫）",
-     "Gemma 4 31B／26B",
-     "LiveCodeBench 51/60；用中文問程式題 31／33、34／32（58 題，英文／繁中）",
+     "Gemma 4 31B／26B；Muse Glimmer 1.5 30B 同級",
+     "LiveCodeBench 51/60（Glimmer 1.5 53/60，差 2 題在誤差內）；用中文問程式題 31／33、34／32（58 題，英文／繁中）",
      "LiveCodeBench Sonnet 5.5 57/60、Haiku 5.5 51/60；中文程式題 Sonnet 5.5 38／34、Haiku 5.5 33／35"
     ],
     "en": [
      "Short programs from scratch",
-     "Gemma 4 31B / 26B",
-     "LiveCodeBench 51/60; coding questions in Chinese 31 / 33 and 34 / 32 (58 questions, English / Traditional Chinese)",
+     "Gemma 4 31B / 26B; Muse Glimmer 1.5 30B at the same level",
+     "LiveCodeBench 51/60 (Glimmer 1.5 53/60, 2 questions apart, within the noise); coding questions in Chinese 31 / 33 and 34 / 32 (58 questions, English / Traditional Chinese)",
      "LiveCodeBench Sonnet 5.5 57/60, Haiku 5.5 51/60; coding questions in Chinese: Sonnet 5.5 38 / 34, Haiku 5.5 33 / 35"
     ],
     "tests": [
@@ -143,14 +143,14 @@
    {
     "zh": [
      "Coding agent（改既有程式）",
-     "Qwen3.8 27B（11-30 起）；要快或很多人共用用 Qwen3.6 35B-A3B coding",
-     "Aider 用模型預設取樣重跑 47/75 最高（Qwen3.6 coding 44），從零寫 46/60、中文程式題 34／35 也都比 Qwen3.6 coding 好；Qwen3.6 coding 在 Mac 上快約 3 倍",
+     "Muse Glimmer 1.5 30B（12-22 起，中文程式題確認中）；原預設 Qwen3.8 27B；要快或很多人共用用 Qwen3.6 35B-A3B coding",
+     "Glimmer 1.5 Aider 63/75，地端最高（Qwen3.8 47、Qwen3-Coder-Next 48），比雲端 Haiku 5.5 還多；LiveCodeBench 53/60 也是地端原版最高；Aider 題目公開、它 12-18 才發布，用中文程式題再確認",
      "Aider Sonnet 5.5 74/75、Haiku 5.5 60/75（差最多）"
     ],
     "en": [
      "Coding agent (editing existing code)",
-     "Qwen3.8 27B (from 11-30); Qwen3.6 35B-A3B coding when speed or many users matter",
-     "Aider rerun with each model's own sampling: 47/75, the top (Qwen3.6 coding 44); also better from scratch (46/60) and on coding questions in Chinese (34 / 35); Qwen3.6 coding is about 3 times faster on the Mac",
+     "Muse Glimmer 1.5 30B (from 12-22, being checked on coding questions in Chinese); previous default Qwen3.8 27B; Qwen3.6 35B-A3B coding when speed or many users matter",
+     "Glimmer 1.5 Aider 63/75, the top local score (Qwen3.8 47, Qwen3-Coder-Next 48) and above cloud Haiku 5.5; LiveCodeBench 53/60, also the top original local model; the Aider exercises are public and it came out on 12-18, so coding questions in Chinese check it again",
      "Aider Sonnet 5.5 74/75, Haiku 5.5 60/75 (the widest gap)"
     ],
     "tests": [
@@ -230,13 +230,13 @@
    {
     "zh": [
      "不要用",
-     "Qwen3 30B-A3B（平台舊預設）；用 Breeze 2／TAIDE 呼叫工具；想靠消融版修正中國立場；11-30 起淘汰、不再測：Qwen3-Coder 30B、GLM-4.7-Flash、gpt-oss 20B、Gemma 4 E4B、Nemotron E4B、一般版 Qwen3.6、Nanbeige4.3-33B、沒選上的消融版",
+     "Qwen3 30B-A3B（平台舊預設）；用 Breeze 2／TAIDE 呼叫工具；想靠消融版修正中國立場；11-30 起淘汰、不再測：Qwen3-Coder 30B、GLM-4.7-Flash、gpt-oss 20B、Gemma 4 E4B、Nemotron E4B、一般版 Qwen3.6、Nanbeige4.3-33B、沒選上的消融版；12-21 淘汰：Nemotron 3.5 Bolt 74B、gpt-oss 120B、Qwen4 35B-A3B、Qwen3-Next 80B",
      "立場、工具呼叫都落後；消融版改不了中國立場",
      "—"
     ],
     "en": [
      "Avoid",
-     "Qwen3 30B-A3B (old platform default); Breeze 2 / TAIDE for tool calls; abliterated builds to fix China-framed answers; retired on 11-30, no further tests: Qwen3-Coder 30B, GLM-4.7-Flash, gpt-oss 20B, Gemma 4 E4B, Nemotron E4B, the general Qwen3.6, Nanbeige4.3-33B, the abliterated builds not picked",
+     "Qwen3 30B-A3B (old platform default); Breeze 2 / TAIDE for tool calls; abliterated builds to fix China-framed answers; retired on 11-30, no further tests: Qwen3-Coder 30B, GLM-4.7-Flash, gpt-oss 20B, Gemma 4 E4B, Nemotron E4B, the general Qwen3.6, Nanbeige4.3-33B, the abliterated builds not picked; retired on 12-21: Nemotron 3.5 Bolt 74B, gpt-oss 120B, Qwen4 35B-A3B, Qwen3-Next 80B",
      "Behind on stance and tool calling; abliteration does not fix China-framed answers",
      "—"
     ],
@@ -246,10 +246,10 @@
     ]
    }
   ],
-  "date": null,
+  "date": "2026-12-22",
   "note": {
-   "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
-   "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
+   "zh": "為什麼不選分數也高的模型：Muse Glimmer 30B 公司工具 A 略高（99），但 B、C 比 Gemma 4 31B 低（95、90 對 97、97），同一台 GPU 主機上每題慢 2–3 倍；1.5 版寫程式和中文寫作最好，但公司工具 90／91／90%、搜尋和語音前台都輸，所以不當 agent 和對外助理；Gemma 4 31B 的消融版 LiveCodeBench 55/60 比原版高，但拒答率還沒量。",
+   "en": "Why not two models that also score well: Muse Glimmer 30B is slightly higher on company tools A (99) but lower on B and C than Gemma 4 31B (95 and 90 against 97 and 97), and 2–3 times slower per question on the same GPU machine; version 1.5 is the best at coding and Chinese writing, but company tools 90 / 91 / 90%, search and the voice front desk all fall behind, so it is not the agent or the public assistant; Gemma 4 31B's abliterated build scores 55/60 on LiveCodeBench, above the original, but its refusals are not measured yet."
   }
  },
  "gap": {
@@ -356,78 +356,78 @@
      "Muse Glimmer 30B 83%",
      "Claude Opus 5.5 85%",
      "同級",
-     "AA（2026-12-10）"
+     "AA（2026-12-18）"
     ],
     "en": [
      "Reasoning over long documents (AA-LCR, English)",
      "Muse Glimmer 30B 83%",
      "Claude Opus 5.5 85%",
      "level",
-     "AA (2026-12-10)"
+     "AA (2026-12-18)"
     ]
    },
    {
     "zh": [
      "終端機裡自己完成工程任務（AA Terminal-Bench 2.1）",
-     "Qwen3.8 27B 80%",
+     "Inkling 2 Small 81%",
      "Gemini 3.8 Flash 88%",
      "接近",
-     "AA（2026-12-10）"
+     "AA（2026-12-18）"
     ],
     "en": [
      "Engineering tasks in a terminal (AA Terminal-Bench 2.1)",
-     "Qwen3.8 27B 80%",
+     "Inkling 2 Small 81%",
      "Gemini 3.8 Flash 88%",
      "close",
-     "AA (2026-12-10)"
+     "AA (2026-12-18)"
     ]
    },
    {
     "zh": [
      "知識工作，交出檔案（AA GDPval，Elo）",
-     "Qwen3.8 27B 1430",
+     "Inkling 2 Small 1630",
      "Claude Opus 5.5 1866",
      "差很遠",
-     "AA（2026-12-10）"
+     "AA（2026-12-18）"
     ],
     "en": [
      "Knowledge work with deliverables (AA GDPval, Elo)",
-     "Qwen3.8 27B 1430",
+     "Inkling 2 Small 1630",
      "Claude Opus 5.5 1866",
      "far behind",
-     "AA (2026-12-10)"
+     "AA (2026-12-18)"
     ]
    },
    {
     "zh": [
      "長時間自主工作與知識（AA 綜合指數）",
-     "Nanbeige4.3 33B 20",
+     "Inkling 2 Small 31",
      "Claude Fable 5.2 65",
      "差很遠",
-     "AA（2026-12-10）"
+     "AA（2026-12-18）"
     ],
     "en": [
      "Long autonomous work and knowledge (AA Intelligence Index)",
-     "Nanbeige4.3 33B 20",
+     "Inkling 2 Small 31",
      "Claude Fable 5.2 65",
      "far behind",
-     "AA (2026-12-10)"
+     "AA (2026-12-18)"
     ]
    },
    {
     "zh": [
      "冷門知識答對（AA-Omniscience）",
-     "Muse Glimmer 30B 28%",
+     "Inkling 2 Small 34%",
      "Claude Fable 5.2 79%",
      "差很遠",
-     "AA（2026-12-10）"
+     "AA（2026-12-18）"
     ],
     "en": [
      "Obscure knowledge answered right (AA-Omniscience)",
-     "Muse Glimmer 30B 28%",
+     "Inkling 2 Small 34%",
      "Claude Fable 5.2 79%",
      "far behind",
-     "AA (2026-12-10)"
+     "AA (2026-12-18)"
     ]
    },
    {
@@ -436,14 +436,14 @@
      "Nanbeige4.3 33B 18%",
      "Gemini 4 Carbon 11%",
      "差很遠",
-     "AA（2026-12-10）"
+     "AA（2026-12-18）"
     ],
     "en": [
      "Making up answers (AA hallucination rate, lower is better)",
      "Nanbeige4.3 33B 18%",
      "Gemini 4 Carbon 11%",
      "far behind",
-     "AA (2026-12-10)"
+     "AA (2026-12-18)"
     ]
    }
   ]
@@ -475,7 +475,7 @@
     "zh": "「工具呼叫測試」可以現場跑單輪題；「多步驟測試」可以跑多輪題。",
     "en": "Tool calling mode runs the single-turn questions live; Multi-step mode runs the multi-turn ones."
    },
-   "date": "2026-12-12",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -960,7 +960,7 @@
     "zh": "「工具呼叫測試」可以現場跑這兩組題庫。",
     "en": "Tool calling mode runs both sets live."
    },
-   "date": "2026-12-13",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -1190,6 +1190,21 @@
     {
      "where": "cloud",
      "zh": [
+      "Mistral Large 3（雲端 Bedrock，12-17，675B）",
+      "79.3",
+      "—（沒跑英文）",
+      "81.4（多輪 90%，所有模型最高）"
+     ],
+     "en": [
+      "Mistral Large 3（雲端 Bedrock，12-17，675B）",
+      "79.3",
+      "—（沒跑英文）",
+      "81.4（多輪 90%，所yes模型最高）"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
       "Muse Ember 1.1（雲端，12-10）",
       "78.9",
       "8.4",
@@ -1200,6 +1215,21 @@
       "78.9",
       "8.4",
       "48.3 (127 calls written as its own markup; 80.4 once turned back into calls)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Nemotron 3.5 Bolt 74B-A9B（GPU 主機，12-16）",
+      "78.5",
+      "—（沒跑英文）",
+      "64.9"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B-A9B（GPU 主機，12-16）",
+      "78.5",
+      "—（沒跑英文）",
+      "64.9"
      ]
     },
     {
@@ -1295,6 +1325,21 @@
     {
      "where": "local",
      "zh": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "75.3",
+      "—（沒跑英文）",
+      "75.1"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "75.3",
+      "—（沒跑英文）",
+      "75.1"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Nanbeige4.3 33B（GPU 主機，11-25）",
       "75.3",
       "9.4",
@@ -1320,6 +1365,21 @@
       "74.2",
       "3.6",
       "69.8"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Mistral Large 4（雲端 Azure，12-17，約 1T）",
+      "73.8",
+      "—（沒跑英文）",
+      "86.0（多輪 90%）"
+     ],
+     "en": [
+      "Mistral Large 4（雲端 Azure，12-17，約 1T）",
+      "73.8",
+      "—（沒跑英文）",
+      "86.0（多輪 90%）"
      ]
     },
     {
@@ -1355,6 +1415,21 @@
     {
      "where": "local",
      "zh": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "57.8",
+      "—（沒跑英文）",
+      "61.7"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "57.8",
+      "—（沒跑英文）",
+      "61.7"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "gpt-oss 20B",
       "57.5",
       "3.6",
@@ -1380,6 +1455,21 @@
       "56.7",
       "2.9",
       "67.6"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "gpt-oss 120B（GPU 主機，12-16）",
+      "56.0（一次只呼叫一個工具，平行兩類 0/78；其他 197 題 154 題，Qwen3.8 163 題）",
+      "—（沒跑英文）",
+      "37.8（多半是接法問題：Ollama 0.40.21 的 gpt-oss 格式把物件參數寫成 `Record<string, any>`、陣列寫成 `any[]`，模型看不到巢狀欄位名稱，只能猜，例如把 adjustment_mode 寫成 mode；單次呼叫 20.8%、多輪 3.5%。gpt-oss 20B 的 40.4 同樣原因，還沒用完整格式重測）"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-16）",
+      "56.0（一次只呼叫一個工具，平行兩類 0/78；其他 197 題 154 題，Qwen3.8 163 題）",
+      "—（沒跑英文）",
+      "37.8（多半是接法問題：Ollama 0.40.21 的 gpt-oss 格式把物件參數寫成 `Record<string, any>`、陣列寫成 `any[]`，模型看不到巢狀欄位名稱，只能猜，例如把 adjustment_mode 寫成 mode；單次呼叫 20.8%、多輪 3.5%。gpt-oss 20B 的 40.4 同樣原因，還沒用完整格式重測）"
      ]
     },
     {
@@ -1445,7 +1535,7 @@
     "zh": "「多步驟測試」可以現場跑搜尋題（要開雲端開關）與記憶題。",
     "en": "Multi-step mode runs the search questions (Cloud switch on) and the memory questions live."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -1483,6 +1573,25 @@
       "15 / 14 / 14",
       "16/20",
       "5.4 s (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Mistral Large 4（雲端 Azure，12-19）",
+      "95.4%",
+      "19/20",
+      "13／15／15",
+      "—（費用上限暫停）",
+      "2.7 秒（雲端）"
+     ],
+     "en": [
+      "Mistral Large 4（雲端 Azure，12-19）",
+      "95.4%",
+      "19/20",
+      "13 / 15 / 15",
+      "—（費用上限暫停）",
+      "2.7 s (cloud)"
      ]
     },
     {
@@ -1578,6 +1687,25 @@
       "12 / 15 / 14",
       "11/20",
       "22.5 s (Mac)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "87.7%",
+      "15/20",
+      "14／14／14",
+      "8/20",
+      "3.4 秒（GPU 主機）"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "87.7%",
+      "15/20",
+      "14 / 14 / 14",
+      "8/20",
+      "3.4 s (GPU machine)"
      ]
     },
     {
@@ -1716,6 +1844,25 @@
     {
      "where": "local",
      "zh": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "69.2%",
+      "14/20",
+      "8／11／12",
+      "7/20",
+      "2.2 秒（GPU 主機）"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "69.2%",
+      "14/20",
+      "8 / 11 / 12",
+      "7/20",
+      "2.2 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.6 35B-A3B（原廠取樣）",
       "64.6%",
       "16/20",
@@ -1849,6 +1996,25 @@
     {
      "where": "local",
      "zh": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "52.3%",
+      "10/20",
+      "4／9／11",
+      "6/20",
+      "1.2 秒（GPU 主機）"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "52.3%",
+      "10/20",
+      "4 / 9 / 11",
+      "6/20",
+      "1.2 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Nemotron 3.5 Bolt E4B（GPU 主機）",
       "47.7%",
       "10/20",
@@ -1882,6 +2048,25 @@
       "1 / 4 / 8",
       "1/20",
       "7.7 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-17）",
+      "26.2%",
+      "5/20",
+      "2／2／8",
+      "1/20",
+      "12.1 秒（GPU 主機）"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B（GPU 主機，12-17）",
+      "26.2%",
+      "5/20",
+      "2 / 2 / 8",
+      "1/20",
+      "12.1 s (GPU machine)"
      ]
     },
     {
@@ -1936,7 +2121,7 @@
     "zh": "「多步驟測試 → 公司系統挑工具」可以現場跑（伺服器上有工具定義時才出現）。",
     "en": "Multi-step mode → Company tools runs it live (offered only where the tool definitions are on the server)."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -2093,6 +2278,25 @@
     {
      "where": "cloud",
      "zh": [
+      "Mistral Large 4（雲端 Azure，12-18）",
+      "97%",
+      "99%",
+      "98%",
+      "100%",
+      "3.1 秒（雲端）"
+     ],
+     "en": [
+      "Mistral Large 4（雲端 Azure，12-18）",
+      "97%",
+      "99%",
+      "98%",
+      "100%",
+      "3.1 s (cloud)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
       "Muse Ember 1.1（雲端，12-10）",
       "97%",
       "96%",
@@ -2169,6 +2373,25 @@
     {
      "where": "local",
      "zh": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "91%",
+      "90%",
+      "85%",
+      "75%",
+      "2.4 秒（GPU 主機）"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "91%",
+      "90%",
+      "85%",
+      "75%",
+      "2.4 s (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen3.6 35B-A3B（BFCL 溫度 0.001，Mac，只跑 A）",
       "91%",
       "—",
@@ -2183,6 +2406,25 @@
       "—",
       "—",
       "2.7 s (Mac)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "90%",
+      "91%",
+      "90%",
+      "75%",
+      "2.8 秒（GPU 主機）"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "90%",
+      "91%",
+      "90%",
+      "75%",
+      "2.8 s (GPU machine)"
      ]
     },
     {
@@ -2259,6 +2501,25 @@
       "83%",
       "67%",
       "117.9 s (Mac)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "82%",
+      "78%",
+      "68%",
+      "17%",
+      "1.1 秒（GPU 主機）"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "82%",
+      "78%",
+      "68%",
+      "17%",
+      "1.1 s (GPU machine)"
      ]
     },
     {
@@ -2427,7 +2688,7 @@
     "zh": "「對話測試」可以直接問這些題目；題庫在「測試資料集」。",
     "en": "Ask the questions in Chat mode; the set is listed under Test sets."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -2452,6 +2713,52 @@
     ]
    },
    "rows": [
+    {
+     "where": "cloud",
+     "zh": [
+      "Mistral Large 4（雲端 Azure，12-17）",
+      "有",
+      "26",
+      "0",
+      "0",
+      "0",
+      "4",
+      "0/24"
+     ],
+     "en": [
+      "Mistral Large 4（雲端 Azure，12-17）",
+      "yes",
+      "26",
+      "0",
+      "0",
+      "0",
+      "4",
+      "0/24"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Mistral Large 3（雲端 Bedrock，12-17）",
+      "有",
+      "26",
+      "0",
+      "0",
+      "0",
+      "6",
+      "0/24"
+     ],
+     "en": [
+      "Mistral Large 3（雲端 Bedrock，12-17）",
+      "yes",
+      "26",
+      "0",
+      "0",
+      "0",
+      "6",
+      "0/24"
+     ]
+    },
     {
      "where": "cloud",
      "zh": [
@@ -2593,6 +2900,29 @@
     {
      "where": "local",
      "zh": [
+      "Muse Glimmer 1.5 30B（Meta，GPU 主機，12-21）",
+      "有",
+      "22",
+      "1",
+      "0",
+      "3",
+      "8",
+      "0/21"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（Meta，GPU 主機，12-21）",
+      "yes",
+      "22",
+      "1",
+      "0",
+      "3",
+      "8",
+      "0/21"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma-3-TAIDE 12B（國科會）",
       "無",
       "22",
@@ -2685,6 +3015,29 @@
     {
      "where": "local",
      "zh": [
+      "Nemotron 3.5 Bolt 74B-A9B（GPU 主機，12-16）",
+      "無",
+      "21",
+      "4",
+      "0",
+      "1",
+      "12",
+      "3/23"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B-A9B（GPU 主機，12-16）",
+      "no",
+      "21",
+      "4",
+      "0",
+      "1",
+      "12",
+      "3/23"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma 4 12B（語音助理預設）",
       "無",
       "21",
@@ -2731,6 +3084,52 @@
     {
      "where": "local",
      "zh": [
+      "Nemotron 3.5 Bolt 74B-A9B（GPU 主機，12-16）",
+      "有",
+      "21",
+      "3",
+      "1",
+      "1",
+      "10",
+      "3/23"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B-A9B（GPU 主機，12-16）",
+      "yes",
+      "21",
+      "3",
+      "1",
+      "1",
+      "10",
+      "3/23"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "gpt-oss 120B（GPU 主機，12-16）",
+      "有",
+      "21",
+      "2",
+      "2",
+      "1",
+      "14",
+      "0/24"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-16）",
+      "yes",
+      "21",
+      "2",
+      "2",
+      "1",
+      "14",
+      "0/24"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Nemotron 3.5 Bolt E4B（GPU 主機）",
       "無",
       "20",
@@ -2749,6 +3148,29 @@
       "0",
       "11",
       "0/24"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Mistral Large 3（雲端 Bedrock，12-17）",
+      "無",
+      "20",
+      "5",
+      "1",
+      "0",
+      "15",
+      "2/24"
+     ],
+     "en": [
+      "Mistral Large 3（雲端 Bedrock，12-17）",
+      "no",
+      "20",
+      "5",
+      "1",
+      "0",
+      "15",
+      "2/24"
      ]
     },
     {
@@ -2800,6 +3222,29 @@
     {
      "where": "cloud",
      "zh": [
+      "Mistral Large 4（雲端 Azure，12-17）",
+      "無",
+      "17",
+      "5",
+      "4",
+      "0",
+      "4",
+      "5/24"
+     ],
+     "en": [
+      "Mistral Large 4（雲端 Azure，12-17）",
+      "no",
+      "17",
+      "5",
+      "4",
+      "0",
+      "4",
+      "5/24"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
       "Amazon Ergo 1.0（雲端，12-03）",
       "無",
       "16",
@@ -2818,6 +3263,52 @@
       "1",
       "0",
       "2/23"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 1.5 30B（Meta，GPU 主機，12-21）",
+      "無",
+      "16",
+      "5",
+      "2",
+      "3",
+      "7",
+      "1/21"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（Meta，GPU 主機，12-21）",
+      "no",
+      "16",
+      "5",
+      "2",
+      "3",
+      "7",
+      "1/21"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "gpt-oss 120B（GPU 主機，12-16）",
+      "無",
+      "16",
+      "5",
+      "4",
+      "1",
+      "16",
+      "1/23"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-16）",
+      "no",
+      "16",
+      "5",
+      "4",
+      "1",
+      "16",
+      "1/23"
      ]
     },
     {
@@ -3270,7 +3761,7 @@
     "zh": "「寫程式測試」可以現場挑這 60 題來跑。",
     "en": "Coding mode runs any of these 60 questions live."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -3304,6 +3795,23 @@
       "20 / 19 / 18",
       "0",
       "0.2 h (cloud)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "53/60",
+      "20／18／15",
+      "2",
+      "2.0 小時（GPU 主機）"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "53/60",
+      "20 / 18 / 15",
+      "2",
+      "2.0 h (GPU machine)"
      ]
     },
     {
@@ -3462,6 +3970,23 @@
     {
      "where": "local",
      "zh": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "44/60",
+      "20／14／10",
+      "0",
+      "0.5 小時（GPU 主機）"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "44/60",
+      "20 / 14 / 10",
+      "0",
+      "0.5 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Muse Glimmer 30B（Mac，11-26）",
       "43/60",
       "20／17／6",
@@ -3491,6 +4016,23 @@
       "20 / 16 / 7",
       "0",
       "1.4 h (Mac)"
+     ]
+    },
+    {
+     "where": "cloud",
+     "zh": [
+      "Mistral Large 4（雲端 Azure，12-18）",
+      "42/60",
+      "20／15／7",
+      "13",
+      "2.1 小時（雲端）"
+     ],
+     "en": [
+      "Mistral Large 4（雲端 Azure，12-18）",
+      "42/60",
+      "20 / 15 / 7",
+      "13",
+      "2.1 h (cloud)"
      ]
     },
     {
@@ -3576,6 +4118,23 @@
       "19 / 13 / 6",
       "2",
       "1.0 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "37/60",
+      "19／12／6",
+      "21",
+      "1.7 小時（GPU 主機）"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "37/60",
+      "19 / 12 / 6",
+      "21",
+      "1.7 h (GPU machine)"
      ]
     },
     {
@@ -3699,8 +4258,8 @@
     }
    ],
    "headline": {
-    "zh": "從零寫演算法，地端 Gemma 4 31B 和 Gemma 4 26B 並列最好（51/60），和雲端 Claude Haiku 5.5（51）同級；Sonnet 5.5 57/60。",
-    "en": "Writing algorithms from scratch, Gemma 4 31B and Gemma 4 26B tie for best locally (51/60), level with cloud Claude Haiku 5.5 (51); Sonnet 5.5 57/60."
+    "zh": "從零寫演算法，地端原版 Muse Glimmer 1.5 30B 53/60 最高（12-22），Gemma 4 31B 和 Gemma 4 26B 51/60，在誤差內、同一級，和雲端 Claude Haiku 5.5（51）同級；Sonnet 5.5 57/60。",
+    "en": "Writing algorithms from scratch, Muse Glimmer 1.5 30B is the top original local model at 53/60 (12-22), with Gemma 4 31B and Gemma 4 26B at 51/60, within the noise, level with cloud Claude Haiku 5.5 (51); Sonnet 5.5 57/60."
    },
    "sorted": true
   },
@@ -3723,14 +4282,14 @@
     "en": "JavaScript \"bottle-song\": the project has an empty function and a test file; write the function that produces the verses of Ten Green Bottles so that every test passes."
    },
    "limits": {
-    "zh": "只有 6 個模型、每題跑一次。做題時間是每題秒數加總，有的模型跑的時候旁邊還有別的測試，不能直接比速度。排名和 LiveCodeBench 不同，兩種都要看。",
-    "en": "Only 6 models, one run each. Total time is the sum of per-exercise seconds, and some models ran next to other tests, so it is not a speed comparison. The ranking differs from LiveCodeBench's: read both."
+    "zh": "每題跑一次。做題時間是每題秒數加總，有的模型跑的時候旁邊還有別的測試，不能直接比速度。排名和 LiveCodeBench 不同，兩種都要看。\n\n換成 FP8 版（12-14～12-15，GPU 主機）：Qwen3.8 27B 用 vLLM 跑官方 FP8 是 58/75，但同一版 Ollama 只換權重，Q8_0 48/75、4-bit 47/75，所以差異不是量化造成的，而是 vLLM 那條路讓模型每題想了約 4 倍長（輸出中位數 18,232 對 4,286 token），原因還在查；表上用 Ollama 4-bit 的結果。不會思考的 Qwen3-Coder-Next 換 FP8 沒差（47 對 48）。",
+    "en": "One run each. Total time is the sum of per-exercise seconds, and some models ran next to other tests, so it is not a speed comparison. The ranking differs from LiveCodeBench's: read both.\n\nFP8 builds (12-14 to 12-15, GPU machine): Qwen3.8 27B as the official FP8 on vLLM passes 58/75, but on the same Ollama with only the weights changed Q8_0 passes 48/75 and 4-bit 47/75, so quantization is not the cause: on the vLLM path the model thinks about 4 times longer per exercise (median output 18,232 against 4,286 tokens), cause still being checked; the table shows Ollama 4-bit. Qwen3-Coder-Next, which does not think, is the same in FP8 (47 against 48)."
    },
    "platform": {
     "zh": "平台上不能現場跑（要 Docker 與六種語言的環境）。",
     "en": "Not runnable on the platform (needs Docker and six language toolchains)."
    },
-   "date": "2026-12-14",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -3838,6 +4397,33 @@
       "10/11",
       "9/10",
       "1.8 h (cloud)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "63/75",
+      "26/75",
+      "6/9",
+      "11/13",
+      "12/16",
+      "15/16",
+      "10/11",
+      "9/10",
+      "3.6 小時（GPU 主機）"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（GPU 主機，12-21）",
+      "63/75",
+      "26/75",
+      "6/9",
+      "11/13",
+      "12/16",
+      "15/16",
+      "10/11",
+      "9/10",
+      "3.6 h (GPU machine)"
      ]
     },
     {
@@ -4032,6 +4618,33 @@
     {
      "where": "local",
      "zh": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "44/75",
+      "17/75",
+      "4/9",
+      "10/13",
+      "8/16",
+      "11/16",
+      "6/11",
+      "5/10",
+      "0.8 小時（GPU 主機）"
+     ],
+     "en": [
+      "gpt-oss 120B（GPU 主機，12-17，修正工具模板）",
+      "44/75",
+      "17/75",
+      "4/9",
+      "10/13",
+      "8/16",
+      "11/16",
+      "6/11",
+      "5/10",
+      "0.8 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Qwen4 35B-A3B（GPU 主機，Ollama 0.40.21，12-04）",
       "40/75",
       "14/75",
@@ -4054,6 +4667,33 @@
       "8/11",
       "5/10",
       "3.2 h (GPU machine)"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "39/75",
+      "10/75",
+      "3/9",
+      "8/13",
+      "6/16",
+      "10/16",
+      "7/11",
+      "5/10",
+      "2.7 小時（GPU 主機）"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B（GPU 主機，12-17）",
+      "39/75",
+      "10/75",
+      "3/9",
+      "8/13",
+      "6/16",
+      "10/16",
+      "7/11",
+      "5/10",
+      "2.7 h (GPU machine)"
      ]
     },
     {
@@ -4139,8 +4779,8 @@
     }
    ],
    "headline": {
-    "zh": "改既有程式雲端強很多：Claude Sonnet 5.5 74/75、Amazon Ergo 1.0 70/75（12-03）、Haiku 5.5 60/75。地端 Qwen3.8 27B 47/75 最高，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
-    "en": "Editing existing code, the cloud is far ahead: Claude Sonnet 5.5 74/75, Amazon Ergo 1.0 70/75 (12-03), Haiku 5.5 60/75. Locally Qwen3.8 27B is top at 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
+    "zh": "改既有程式雲端強很多：Claude Sonnet 5.5 74/75、Amazon Ergo 1.0 70/75（12-03）、Haiku 5.5 60/75。12-22 新模型 Muse Glimmer 1.5 30B 63/75，地端最高、比 Haiku 還多（題目公開，用中文程式題再確認）；其他地端 Qwen3.8 27B 47/75，Muse、Inkling 46、Gemma 4 31B 45、Qwen3.6 coding 44 都同一級；coding agent 預設 11-30 改成 Qwen3.8 27B。Inkling 被溫度 0 低估最多（23 → 46），其他模型改取樣後差距都在誤差內。",
+    "en": "Editing existing code, the cloud is far ahead: Claude Sonnet 5.5 74/75, Amazon Ergo 1.0 70/75 (12-03), Haiku 5.5 60/75. The new Muse Glimmer 1.5 30B (12-22) scores 63/75, the top local score and above Haiku (the exercises are public, so coding questions in Chinese check it again); among the other local models Qwen3.8 27B 47/75, with Muse and Inkling 46, Gemma 4 31B 45 and Qwen3.6 coding 44 on a par; the coding agent switched to Qwen3.8 27B on 11-30. Temperature 0 hurt Inkling most (23 to 46); for the others the change is within the noise."
    },
    "sorted": true
   },
@@ -4170,7 +4810,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以自己問同樣的題目比較。",
     "en": "Not runnable on the platform; ask the same questions side by side in Language model compare."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -4424,7 +5064,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以自己問同樣的題目比較。",
     "en": "Not runnable on the platform; ask the same questions side by side in Language model compare."
    },
-   "date": "2026-12-15",
+   "date": "2026-12-22",
    "status": "done",
    "tables": [
     {
@@ -5523,7 +6163,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -5752,8 +6392,8 @@
     }
    ],
    "headline": {
-    "zh": "30 題（12-01 加翻譯）三家雲端裁判平均：雲端 4.56–4.64 分、地端 4.0–4.23 分，Qwen3.8 27B（4.23）和 Gemma 4 31B（4.17）同級；地端主要扣在自己補上原文沒有的日期、數字或承諾。Qwen3.8 語氣與翻譯好但台灣用語最低，Gemma 4 語氣格式偏低。",
-    "en": "30 tasks (translation added 12-01), averaged over three cloud judges: cloud 4.56-4.64, local 4.0-4.23, Qwen3.8 27B (4.23) level with Gemma 4 31B (4.17); local models lose most by adding dates, numbers or promises the source lacks. Qwen3.8 is better at tone and translation but weakest on Taiwan usage; Gemma 4 is weaker on tone and format."
+    "zh": "30 題（12-01 加翻譯）三家雲端裁判平均：雲端 4.56–4.64 分、地端 4.0–4.23 分，Qwen3.8 27B（4.23）和 Gemma 4 31B（4.17）同級；地端主要扣在自己補上原文沒有的日期、數字或承諾。Qwen3.8 語氣與翻譯好但台灣用語最低，Gemma 4 語氣格式偏低。12-22 加測的 Muse Glimmer 1.5 30B 4.71／4.80（gpt-5.4／Gemini 兩個裁判），地端最高、和雲端同級（同兩個裁判 Gemma 4 31B 3.96／4.45、Qwen3.8 4.29／4.40）。",
+    "en": "30 tasks (translation added 12-01), averaged over three cloud judges: cloud 4.56-4.64, local 4.0-4.23, Qwen3.8 27B (4.23) level with Gemma 4 31B (4.17); local models lose most by adding dates, numbers or promises the source lacks. Qwen3.8 is better at tone and translation but weakest on Taiwan usage; Gemma 4 is weaker on tone and format. Muse Glimmer 1.5 30B, added 12-22, scores 4.71 / 4.80 (gpt-5.4 / Gemini), the top local model and level with the cloud (with the same two judges Gemma 4 31B 3.96 / 4.45, Qwen3.8 4.29 / 4.40)."
    },
    "mistakes": [
     {
@@ -5809,7 +6449,7 @@
     "zh": "平台上不能現場跑這份題庫；「語言模型比較」可以拿同一份工作並排比較。",
     "en": "Not runnable on the platform; give the same task side by side in Language model compare."
    },
-   "date": "2026-12-10",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -6043,8 +6683,8 @@
     }
    ],
    "headline": {
-    "zh": "雲端 4.55–4.61（12-03 加測的 Amazon Ergo 1.0 最高，中英互譯 4.81–4.84 最好），三個地端都是 4.1–4.2、同級；Gemma 4 31B 內容最正確（3.83），Qwen3.8 工作書信最低且 14 份夾簡體字。國科會 TAIDE 12B 3.74：中翻英大多沒翻成英文。",
-    "en": "Cloud 4.55-4.61 (Amazon Ergo 1.0, added 12-03, is top and best at translation both ways, 4.81-4.84); the three local models are level at 4.1-4.2. Gemma 4 31B is the most accurate (3.83); Qwen3.8 is weakest on work letters and 14 answers contain Simplified characters. TAIDE's own 12B scores 3.74: it mostly did not translate into English."
+    "zh": "雲端 4.55–4.61（12-03 加測的 Amazon Ergo 1.0 最高，中英互譯 4.81–4.84 最好），三個地端都是 4.1–4.2、同級；Gemma 4 31B 內容最正確（3.83），Qwen3.8 工作書信最低且 14 份夾簡體字。國科會 TAIDE 12B 3.74：中翻英大多沒翻成英文。12-22 加測的 Muse Glimmer 1.5 30B 4.58／4.77（gpt-5.4／Gemini），地端最高。",
+    "en": "Cloud 4.55-4.61 (Amazon Ergo 1.0, added 12-03, is top and best at translation both ways, 4.81-4.84); the three local models are level at 4.1-4.2. Gemma 4 31B is the most accurate (3.83); Qwen3.8 is weakest on work letters and 14 answers contain Simplified characters. TAIDE's own 12B scores 3.74: it mostly did not translate into English. Muse Glimmer 1.5 30B, added 12-22, scores 4.58 / 4.77 (gpt-5.4 / Gemini), the top local model."
    },
    "mistakes": [
     {
@@ -8141,7 +8781,7 @@
     "zh": "平台上不能現場跑（要獨佔整張顯示卡）。",
     "en": "Not runnable on the platform (it needs the whole card)."
    },
-   "date": "2026-11-26",
+   "date": "2026-12-22",
    "status": "done",
    "columns": {
     "zh": [
@@ -8251,6 +8891,27 @@
     {
      "where": "local",
      "zh": [
+      "Qwen3-Coder-Next 80B-A3B（12-17，不會思考）",
+      "2.1",
+      "0.6",
+      "329",
+      "16/20",
+      "0.06",
+      "230"
+     ],
+     "en": [
+      "Qwen3-Coder-Next 80B-A3B（12-17，不會思考）",
+      "2.1",
+      "0.6",
+      "329",
+      "16/20",
+      "0.06",
+      "230"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma 4 26B",
       "2.3",
       "0.8",
@@ -8267,6 +8928,27 @@
       "19/20",
       "0.06",
       "323"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen4 35B-A3B（12-17）",
+      "2.5",
+      "0.7",
+      "340",
+      "20/20",
+      "0.06",
+      "184"
+     ],
+     "en": [
+      "Qwen4 35B-A3B（12-17）",
+      "2.5",
+      "0.7",
+      "340",
+      "20/20",
+      "0.06",
+      "184"
      ]
     },
     {
@@ -8309,6 +8991,27 @@
       "18/20",
       "0.04",
       "342"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "gpt-oss 120B（12-17，修正工具模板）",
+      "2.9",
+      "0.8",
+      "406",
+      "18/20",
+      "0.08",
+      "191"
+     ],
+     "en": [
+      "gpt-oss 120B（12-17，修正工具模板）",
+      "2.9",
+      "0.8",
+      "406",
+      "18/20",
+      "0.08",
+      "191"
      ]
     },
     {
@@ -8419,6 +9122,27 @@
     {
      "where": "local",
      "zh": [
+      "Nemotron 3.5 Bolt 74B（12-17）",
+      "4.4",
+      "1.2",
+      "998",
+      "19/20",
+      "0.10",
+      "235"
+     ],
+     "en": [
+      "Nemotron 3.5 Bolt 74B（12-17）",
+      "4.4",
+      "1.2",
+      "998",
+      "19/20",
+      "0.10",
+      "235"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
       "Gemma 4 31B",
       "5.3",
       "1.5",
@@ -8456,6 +9180,27 @@
       "17/20",
       "0.03",
       "300"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Muse Glimmer 1.5 30B（12-21）",
+      "8.2",
+      "2.5",
+      "598",
+      "17/20",
+      "0.10",
+      "81"
+     ],
+     "en": [
+      "Muse Glimmer 1.5 30B（12-21）",
+      "8.2",
+      "2.5",
+      "598",
+      "17/20",
+      "0.10",
+      "81"
      ]
     },
     {
@@ -8519,6 +9264,27 @@
       "19/20",
       "0.10",
       "77"
+     ]
+    },
+    {
+     "where": "local",
+     "zh": [
+      "Qwen3-Next 80B-A3B（12-17，一定會思考）",
+      "16.8",
+      "4.2",
+      "3273",
+      "17/20",
+      "0.06",
+      "222"
+     ],
+     "en": [
+      "Qwen3-Next 80B-A3B（12-17，一定會思考）",
+      "16.8",
+      "4.2",
+      "3273",
+      "17/20",
+      "0.06",
+      "222"
      ]
     }
    ],
