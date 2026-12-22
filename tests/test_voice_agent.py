@@ -395,6 +395,27 @@ def test_append_only_asr_commits_after_speech_ends():
     s.agent.close()
 
 
+def test_append_only_asr_waits_for_a_number_it_still_owes():
+    # Voxtral writes 「電話是」, holds the number back until the speech is over, then writes it
+    s = Session(append_only=True)
+    a = s.agent
+    a.on_asr({"type": "speech_start", "t_audio": 0.0}, a.t0)
+    a.on_asr({"type": "final", "text": "我姓陳，電話是", "t_audio": 1.5}, a.t0)
+    a.on_asr({"type": "speech_end", "t_audio": 4.0}, a.t0)
+    time.sleep(voice_agent.COMMIT_DELAY_S + 0.2)
+    assert not s.of("user_final")  # 2.5 s of speech without text: the number is still to come
+    for piece, t in [("0933", 4.3), ("-222", 4.5), ("-111。", 4.7)]:
+        a.on_asr({"type": "final", "text": piece, "t_audio": t}, a.t0)
+    s.wait(lambda: s.of("user_final"))
+    assert [e["text"] for e in s.of("user_final")] == ["我姓陳，電話是0933-222-111。"]
+    # text up to the end: committed as before
+    a.on_asr({"type": "speech_start", "t_audio": 8.0}, a.t0)
+    a.on_asr({"type": "final", "text": "對，沒錯。", "t_audio": 9.1}, a.t0)
+    a.on_asr({"type": "speech_end", "t_audio": 9.0}, a.t0)
+    s.wait(lambda: len(s.of("user_final")) == 2, timeout=voice_agent.COMMIT_DELAY_S + 0.3)
+    a.close()
+
+
 def test_early_commit_at_speech_end_and_only_new_words_from_the_final():
     s = Session()
     a = s.agent
@@ -533,3 +554,58 @@ def test_lookup_text_keeps_what_follow_ups_need():
     assert (
         text == "內湖 附近的早午餐：1. 營養早午餐，350 公尺，Mo-Su 06:30-14:00，成功路三段187巷2號"
     )
+
+
+def test_unsaid_drops_pieces_already_said_this_turn():
+    said = "好的，已幫您加入一杯中杯四季春青茶，無糖、去冰。"
+    pieces = ["好的，已幫您加入一杯中杯四季春青茶，", "無糖、去冰。", "請問還有其他的嗎？"]
+    assert voice_agent.unsaid(pieces, said) == ["請問還有其他的嗎？"]
+    assert voice_agent.unsaid(pieces, "") == pieces
+
+
+class TwoCallsLLM:
+    """A filler that is already the whole confirmation, two lookups in one turn, and an answer
+    that repeats the filler (Gemma 4 in the scenarios, 12-21)."""
+
+    def __init__(self):
+        self.composes = []
+
+    def __call__(self, base, model, messages, tools, think, max_tokens, cancel=None):
+        last = messages[-1]["content"]
+        if last.startswith("（系統："):
+            self.composes.append(last)
+            yield {"content": "好的，已經幫您加好了。"}
+            yield {"content": "還要別的嗎？"}
+        else:
+            yield {"content": "好的，已經幫您加好了。"}
+            yield {"tool_calls": [
+                {"function": {"name": "get_weather", "arguments": {"location": "內湖"}}},
+                {"function": {"name": "get_weather", "arguments": {"location": "基隆"}}},
+            ]}  # fmt: skip
+        yield {"done": True, "load_s": 0.0}
+
+
+def test_one_answer_for_a_turn_with_two_lookups_without_repeating_the_filler():
+    llm = TwoCallsLLM()
+    s = Session(chat=llm)
+    s.say("內湖和基隆", 0.0, 0.8)
+    s.wait(lambda: len(s.of("tool_end")) == 2 and s.idles() >= 1)
+    time.sleep(0.2)
+    assert len(llm.composes) == 1  # both results, one answer
+    assert llm.composes[0].count("get_weather:") == 2
+    assert "你剛才已經說了「好的，已經幫您加好了。」" in llm.composes[0]
+    answers = [e["text"] for e in s.of("audio") if e["kind"] == "answer" and e.get("text")]
+    assert answers == ["還要別的嗎？"]
+    s.agent.close()
+
+
+def test_a_filler_is_not_mentioned_in_the_answer_note():
+    from local_llm.voice_answer import compose_note
+
+    calls = [{"name": "add_item", "result": {"ok": True}}]
+    note = compose_note("兩杯珍奶", calls, "好的。", False, lambda n, r: "加入 珍珠奶茶 ×2")
+    assert "已經說了" not in note and "加入 珍珠奶茶 ×2" in note
+    note = compose_note("兩杯珍奶", calls, "好的，已經幫您加入兩杯珍奶。", False, lambda n, r: "")
+    assert "你剛才已經說了「好的，已經幫您加入兩杯珍奶。」" in note
+    note = compose_note("two teas", calls, "Sure, one moment.", True, lambda n, r: "")
+    assert "already said" not in note

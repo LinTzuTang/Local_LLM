@@ -729,6 +729,21 @@ def test_voxtral_restart_hears_earlier_speech_only_after_text():
     [fresh.feed(frame(32)) for _ in range(3)]  # locked up from the start: no context
     assert fresh.restarts == 1 and made[1].fed == [3 * 1280] and fresh.used == 0
 
+    # Quiet right after text waits `restart_held_s` instead: Voxtral holds a phone number back
+    # until it has heard all of it, and a restart then stalls it for seconds.
+    made.clear()
+    held = VoxtralSession(Model(), 480, restart_quiet_s=0.24, restart_context_s=0.24,
+                          restart_held_s=0.48)  # fmt: skip
+    outs = [held.feed(frame(v)) for v in (13, 13, 13, 32, 32, 32, 32, 14)]
+    assert held.restarts == 0 and outs[-1] == [("好", True)]  # the held text came: no restart
+    [held.feed(frame(32)) for _ in range(6)]
+    assert held.restarts == 1 and made[1].fed == [9 * 1280]  # three of context, six quiet
+    made.clear()
+    fresh = VoxtralSession(Model(), 480, restart_quiet_s=0.24, restart_context_s=0.24,
+                           restart_held_s=0.48)  # fmt: skip
+    [fresh.feed(frame(32)) for _ in range(3)]  # nothing written before: no longer wait
+    assert fresh.restarts == 1 and made[1].fed == [3 * 1280]
+
 
 def test_mlx_diarization_backend_numbers_speakers_in_order(monkeypatch, tmp_path):
     np = pytest.importorskip("numpy")

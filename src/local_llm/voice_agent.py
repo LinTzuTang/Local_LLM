@@ -40,6 +40,18 @@ import httpx
 
 from . import geo_tools, voice_scenarios
 from .speech_live import speakable
+from .voice_answer import compose_note, said_in, unsaid  # noqa: F401  (unsaid: tests)
+from .voice_text import (  # noqa: F401  (also used from here by tests and the panel)
+    _CJK,
+    _PUNCT,
+    PROMISE,
+    REPAIR,
+    after_prefix,
+    is_english,
+    join_pieces,
+    split_sentences,
+)
+from .voice_tool_specs import TOOL_NAMES, TOOL_SPECS  # noqa: F401
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 # Chosen on the seven test conversations of data/lab/voice_scripts.json (2026-10-20, thinking
@@ -68,6 +80,14 @@ HISTORY_MESSAGES = 10
 MAX_TOKENS = 220
 KEEP_ALIVE = "30m"
 COMMIT_DELAY_S = 0.35  # append-only ASR (Voxtral): wait this long after speech ends
+# ...unless it still owes text: the speech went on OWED_S past the last text it wrote. Voxtral
+# holds a phone number back until it has heard all of it and writes it 0.3-1 s after the speech
+# ends (「我姓陳，電話是」 at speech end, 0933-222-111 after), so committing at 0.35 s cut the
+# number in two turns. Then the turn waits until the text has stopped coming for
+# OWED_SETTLE_S, at most OWED_MAX_S after the speech end.
+OWED_S = 1.0
+OWED_SETTLE_S = 0.4
+OWED_MAX_S = 3.0
 # Early commit waits until the partial text has not changed for EARLY_SETTLE_S after the VAD's
 # speech end, at most EARLY_MAX_S: a streaming model can still be decoding the last words of
 # fast speech when the VAD fires (measured: 「今天天氣如何」 at 6.7 characters a second was
@@ -75,52 +95,6 @@ COMMIT_DELAY_S = 0.35  # append-only ASR (Voxtral): wait this long after speech 
 EARLY_SETTLE_S = 0.3
 EARLY_MAX_S = 0.6
 WEEKDAYS = "一二三四五六日"
-
-TOOL_SPECS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "get_weather",
-            "description": (
-                "查詢某個地點現在的天氣，以及今天、明天的氣溫與降雨機率（Open-Meteo）。"
-                "只有在知道使用者在哪裡時才呼叫；不知道地點就先問使用者。"
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "location": {
-                        "type": "string",
-                        "description": "地名，用使用者說的中文名稱，例如「內湖」「台北市信義區」",
-                    }
-                },
-                "required": ["location"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "search_places",
-            "description": (
-                "用 OpenStreetMap 找某個地點附近約 1.5 公里內的店家（早午餐、咖啡、餐廳等），"
-                "回傳店名、距離、營業時間與地址。"
-                "使用者說「這附近」時，location 用使用者目前的位置。"
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "location": {"type": "string", "description": "地名，例如「內湖」"},
-                    "query": {
-                        "type": "string",
-                        "description": "要找的店家類型，例如「早午餐」「咖啡」「拉麵」",
-                    },
-                },
-                "required": ["location", "query"],
-            },
-        },
-    },
-]
-TOOL_NAMES = tuple(t["function"]["name"] for t in TOOL_SPECS)
 
 
 # The rules above are in Chinese, and a small front model then answers English in Chinese
@@ -344,65 +318,6 @@ def synthesize(text: str, voice: str, rate: int | None = None) -> tuple[bytes, f
     return tts.speak_wav(text, voice, rate)
 
 
-# -- text helpers -----------------------------------------------------------------------------
-
-_SENTENCE_END = "。！？!?；;…\n"
-REPAIR = "（系統：請直接呼叫工具查詢，不要回覆文字。）"
-# It says it will look something up but calls nothing (measured with Gemma 4 E4B: 「我幫你搜尋一下
-# 內湖附近的早午餐店。」, 「我需要先幫你查詢一下板橋明天的天氣狀況。」): ask once more for the call.
-PROMISE = re.compile(r"(幫你|我來|我先|讓我)?(查|找)(一下|看看|查|找)|(搜尋|查詢|搜)一下|"
-                     r"let me (check|look|search|find)", re.I)  # fmt: skip
-_CJK = re.compile(r"[一-鿿]")
-
-
-def split_sentences(buffer: str, final: bool = False, soft: int = 18) -> tuple[list[str], str]:
-    """Pieces of streamed text ready to be spoken, and the rest. A piece ends at a sentence
-    mark, or at a comma once it is `soft` characters long (so speech starts sooner)."""
-    out, start = [], 0
-    for i, ch in enumerate(buffer):
-        if ch in _SENTENCE_END or (ch in "，,、：:" and i + 1 - start >= soft):
-            piece = buffer[start : i + 1].strip()
-            if piece.strip(_SENTENCE_END + "，,、：: "):
-                out.append(piece)
-            start = i + 1
-    rest = buffer[start:]
-    if final and rest.strip():
-        out.append(rest.strip())
-        rest = ""
-    return out, rest
-
-
-_PUNCT = " \t\n，,。.！!？?、；;：:…「」\"'"
-
-
-def join_pieces(said: str, piece: str) -> str:
-    """Spoken pieces joined back into the shown text: English needs the space that splitting
-    at a comma or full stop stripped ("zero," + "so you" -> "zero, so you")."""
-    if said and piece and said[-1].isascii() and piece[0].isascii() and not said[-1].isspace():
-        return f"{said} {piece}"
-    return said + piece
-
-
-def after_prefix(text: str, prefix: str) -> str | None:
-    """What `text` adds after `prefix`, comparing without spaces and punctuation; None when
-    `text` does not start with `prefix`."""
-    i = 0
-    for ch in prefix:
-        if ch in _PUNCT:
-            continue
-        while i < len(text) and text[i] in _PUNCT:
-            i += 1
-        if i >= len(text) or text[i] != ch:
-            return None
-        i += 1
-    return text[i:].lstrip(_PUNCT)
-
-
-def is_english(text: str) -> bool:
-    latin = sum(ch.isascii() and ch.isalpha() for ch in text or "")
-    return latin >= 6 and not _CJK.search(text or "")
-
-
 def filler(name: str, args: dict, user_text: str) -> str:
     """What the assistant says the moment it decides to look something up."""
     place = str(args.get("location") or "").strip()
@@ -501,6 +416,8 @@ class VoiceAgent:
         self.awaiting: dict | None = None  # committed at speech end, final text pending
         self.commit_timer: threading.Timer | None = None
         self.early_deadline: float | None = None  # early commit waiting for the text to settle
+        self.text_audio: float | None = None  # audio time of the last text (append-only ASR)
+        self.owed_deadline: float | None = None  # waiting for text the recogniser still owes
         self.hears_audio = hears_audio
         self.audio = bytearray()  # the microphone, 16 kHz PCM16 (heard turns only)
         self.audio_base = 0.0  # seconds of audio dropped from the front of `audio`
@@ -572,7 +489,7 @@ class VoiceAgent:
                 if self.commit_timer:  # still the same utterance (speaking again)
                     self.commit_timer.cancel()
                     self.commit_timer = None
-                self.early_deadline = None
+                self.early_deadline = self.owed_deadline = None
                 if self.awaiting:
                     self.awaiting["resumed"] = True
             self.emit({"type": "vad", "state": "start", "at": t})
@@ -586,10 +503,8 @@ class VoiceAgent:
                 if self.audio_spans and self.audio_spans[-1][1] is None:
                     self.audio_spans[-1][1] = event["t_audio"]
             self.emit({"type": "vad", "state": "end", "at": t})
-            if self.append_only and self.partial.strip():
-                with self.lock:
-                    self.commit_timer = threading.Timer(COMMIT_DELAY_S, self._commit)
-                    self.commit_timer.start()
+            if self.append_only:
+                self._append_end(event["t_audio"])
             elif not self.append_only and self.early_commit and self.partial.strip():
                 with self.lock:
                     self.early_deadline = time.monotonic() + EARLY_MAX_S
@@ -599,8 +514,7 @@ class VoiceAgent:
             if self.append_only:
                 if not self.partial and not text.strip(_PUNCT):
                     return  # punctuation that belongs to the utterance already committed
-                self.partial += text
-                self.emit({"type": "user_partial", "text": self.partial})
+                self._append_text(text, event.get("t_audio"))
                 return
             if self.awaiting:  # text of an utterance already committed at its speech end
                 rest = after_prefix(text, self.awaiting["text"])
@@ -656,9 +570,37 @@ class VoiceAgent:
         if text:
             self._user(text, early=True)
 
+    def _append_end(self, t_audio: float) -> None:
+        """Speech ended (append-only ASR): commit soon, or once the owed text has come."""
+        with self.lock:
+            if self.text_audio is not None and t_audio - self.text_audio > OWED_S:
+                self.owed_deadline = time.monotonic() + OWED_MAX_S
+                self._arm_commit(OWED_MAX_S)
+            elif self.partial.strip():
+                self._arm_commit(COMMIT_DELAY_S)
+
+    def _append_text(self, text: str, t_audio: float | None) -> None:
+        with self.lock:
+            self.partial += text
+            if t_audio is not None:
+                self.text_audio = t_audio
+            if self.owed_deadline is not None:  # the owed text is coming: wait until it stops
+                left = self.owed_deadline - time.monotonic()
+                self._arm_commit(min(OWED_SETTLE_S, max(left, 0.0)))
+        self.emit({"type": "user_partial", "text": self.partial})
+
+    def _arm_commit(self, delay: float) -> None:
+        """(Re)start the append-only commit timer; the caller holds the lock."""
+        if self.commit_timer:
+            self.commit_timer.cancel()
+        self.commit_timer = threading.Timer(delay, self._commit)
+        self.commit_timer.daemon = True
+        self.commit_timer.start()
+
     def _commit(self) -> None:
         with self.lock:
             text, self.partial, self.commit_timer = self.partial.strip(), "", None
+            self.owed_deadline = None
         if text.strip(_PUNCT):  # a late full stop alone is not a turn
             self._user(text)
 
@@ -943,20 +885,16 @@ class VoiceAgent:
                 self.running_tools -= 1
 
     def _answer_from_tool(self, call: dict) -> None:
+        """The spoken answer once all of the turn's lookups are back (voice_answer.py)."""
         turn = self.turns[call["turn"]]
+        mine = [c for c in self.calls if c["call_id"] in (turn.get("tool_calls") or [])]
+        if turn.get("composed") or any(c.get("end") is None for c in mine):
+            return  # another lookup of this turn is still running, or its answer was made
+        turn["composed"] = True
         epoch = self.epoch
         english = is_english(turn["user"])
-        if english:
-            note = (
-                f"(System: the {call['name']} result is below. Answer the user's question "
-                f'"{turn["user"]}" from it, in spoken English.)\n'
-                f"{tool_digest(call['name'], call['result'])}"
-            )
-        else:
-            note = (
-                f"（系統：{call['name']} 的查詢結果如下，請據此回答使用者剛才的問題"
-                f"「{turn['user']}」。）\n{tool_digest(call['name'], call['result'])}"
-            )
+        said = said_in(turn, self.speeches)
+        note = compose_note(turn["user"], mine, said, english, tool_digest)
         messages = self._messages(
             self.persona.compose_prompt(english), [{"role": "user", "content": note}]
         )
@@ -971,11 +909,11 @@ class VoiceAgent:
                     call["compose_first_s"] = round(self.clock() - started, 3)
                 buffer += item["content"]
                 pieces, buffer = split_sentences(buffer)
-                if not self._say(speech, pieces, epoch):
+                if not self._say(speech, unsaid(pieces, said), epoch):
                     break
         if epoch == self.epoch:
             pieces, buffer = split_sentences(buffer, final=True)
-            self._say(speech, pieces, epoch)
+            self._say(speech, unsaid(pieces, said), epoch)
         call["compose_s"] = round(self.clock() - started, 3)
         self.emit({"type": "llm", "turn": turn["turn"], "phase": "end", "what": "compose"})
         self._finish_speech(speech)

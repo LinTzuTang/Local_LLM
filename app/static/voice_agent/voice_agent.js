@@ -327,6 +327,7 @@ export default function (component) {
         return;
       }
       s.lastPiece = performance.now();
+      (s.lastPieceOf = s.lastPieceOf || {})[ev.speech_id] = s.lastPiece;
       const item = { sid: ev.speech_id, seq: ev.seq, buffer: buf };
       if (s.demo && !s.made[ev.speech_id]) {
         (s.held[ev.speech_id] = s.held[ev.speech_id] || []).push(item);
@@ -350,11 +351,14 @@ export default function (component) {
   // of stuttering. Speech made faster than real time (the cascade's TTS) is hardly delayed.
   const PREBUFFER_S = 2.0;
   const SETTLE_MS = 1500;
+  // 12-21: settling is per speech, and a fully made one plays at once: a short filler (「好的。」)
+  // waited 7 s while the answer behind it was still arriving piece by piece.
   function primed() {
     const sid = s.queue[0].sid;
-    if (s.flowing === sid) return true;
+    if (s.flowing === sid || s.made[sid]) return true;
     const queued = s.queue.filter((q) => q.sid === sid).reduce((t, q) => t + q.buffer.duration, 0);
-    return queued >= PREBUFFER_S || performance.now() - s.lastPiece >= SETTLE_MS;
+    const last = (s.lastPieceOf || {})[sid] || s.lastPiece;
+    return queued >= PREBUFFER_S || performance.now() - last >= SETTLE_MS;
   }
 
   function playNext() {
@@ -862,8 +866,10 @@ export default function (component) {
       messages: [], cards: {}, turns: {}, events: [], speaking: new Set(),
       segs: { user: [], llm: [], asst: [], tool: [] }, speechKind: {}, speechStart: {},
       queue: [], current: null, flowing: null, lastPiece: 0, primeTimer: null,
-      // test-script mode: each reply is held until it is fully made, then played whole
-      demo: mode === "demo", held: {}, made: {}, speechAt: {},
+      // test-script mode: each reply is held until it is fully made, then played whole (fair
+      // timings between models); a scenario's AI caller (character view) hears it as it comes,
+      // like a real call, so the agent does not go quiet for the length of its whole reply
+      demo: mode === "demo" && !character, held: {}, made: {}, speechAt: {},
       stopped: new Set(), decodeChain: Promise.resolve(),
       finals: 0, idleCount: 0, idleMark: 0, lastFinalTurn: null, bargeIns: 0, toolsRunning: 0, toolCount: 0,
       userSpeaking: false, lastT: null, lastLocal: 0, firstT: null, demoStep: null,
@@ -880,7 +886,7 @@ export default function (component) {
       net: p.net ? "1" : "0", barge: p.barge ? "1" : "0", s2tw: "1",
       engine: p.engine || "cascade", captions: p.captions === false ? "0" : "1",
       hear: p.hear ? "1" : "0", scenario: p.scenario || "",
-      held: mode === "demo" ? "1" : "0",  // replies are played once fully made (see enqueueAudio)
+      held: mode === "demo" && !character ? "1" : "0",  // replies played once fully made (enqueueAudio)
     });
     let ws;
     try {
