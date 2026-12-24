@@ -9,6 +9,9 @@ confirmed twice.
 12-22: told only when it said more than a filler. Told 「你剛才已經說了「好的。」，
 只說還沒說的」 after adding two milk teas, Gemma 4 12B asked what ice they wanted instead of
 confirming; the caller said it again and the order got four.
+
+12-24: after the filler 「好的。」 the answer still began 「好的，已經幫您加入…」, which sounds
+like saying it twice; the answer's opening acknowledgement is dropped once something was said.
 """
 
 from __future__ import annotations
@@ -28,6 +31,22 @@ def unsaid(pieces: list[str], said: str) -> list[str]:
     """The pieces not already said this turn (compared without punctuation or spaces)."""
     done = _bare(said)
     return [p for p in pieces if not (done and len(_bare(p)) >= 2 and _bare(p) in done)]
+
+
+# an opening acknowledgement, dropped from the answer when the turn already said something
+_ACK = re.compile(
+    r"^\s*(?:好的|好喔|好|沒問題|了解|收到|ok(?:ay)?|sure|alright|all right)[\s，,、。.!！]+",
+    re.IGNORECASE,
+)
+
+
+def drop_ack(pieces: list[str], said: str) -> list[str]:
+    """`pieces` (the answer's first sentences) without an opening 「好的，」 when the turn said
+    something already; a piece that was only the acknowledgement goes."""
+    if not said or not pieces:
+        return pieces
+    first = _ACK.sub("", pieces[0], count=1)
+    return ([first] if _bare(first) else []) + pieces[1:]
 
 
 def said_in(turn: dict, speeches: dict) -> str:

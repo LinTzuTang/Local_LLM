@@ -155,7 +155,7 @@ default = f"cascade|{voice_agent.DEFAULT_LLM}"
 st.session_state.setdefault("vs_model", default if default in choices else next(iter(choices)))
 if st.session_state.vs_model not in choices:
     st.session_state.vs_model = next(iter(choices))
-pick_model, pick_voice = st.columns([3, 2])
+pick_model, pick_voice, pick_caller = st.columns([3, 2, 2])
 with pick_model:
     key = st.selectbox(
         tr(
@@ -191,10 +191,16 @@ if engine == "fish-realtime1":
 user_voices = [
     v["name"] for v in tts.voices(("zh_TW", "zh_CN"), neural="all") if local_or_allowed(v)
 ]
-# the AI caller speaks with another voice than the agent's, so the two sides can be told apart
-caller = first_voice(
-    [v for v in user_voices if v != voice], (va.USER_VOICE_TW, "Tingting", "Kokoro")
-)
+# the AI caller speaks with another voice than the agent's, so the two sides can be told apart; a cloud
+# ElevenLabs voice first when allowed (the local cloned voices drift from line to line)
+caller_voices = [v for v in user_voices if v != voice]
+CALLER_WANTED = ("ElevenLabs Anna Su", "ElevenLabs", va.USER_VOICE_TW, "Tingting", "Kokoro")
+if st.session_state.get("vs_caller") not in caller_voices:
+    st.session_state.vs_caller = first_voice(caller_voices, CALLER_WANTED)
+with pick_caller:
+    caller = st.selectbox(
+        tr("AI 顧客的聲音", "The AI caller's voice"), caller_voices, **kept("vs_caller")
+    )
 sim = {"goal": voice_scenarios.role_card(sid), "voice": caller, "lang": "zh", "max_turns": 8}
 labels = (
     va.labels()

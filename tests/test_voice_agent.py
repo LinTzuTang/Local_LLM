@@ -609,3 +609,17 @@ def test_a_filler_is_not_mentioned_in_the_answer_note():
     assert "你剛才已經說了「好的，已經幫您加入兩杯珍奶。」" in note
     note = compose_note("two teas", calls, "Sure, one moment.", True, lambda n, r: "")
     assert "already said" not in note
+
+
+def test_the_answer_does_not_open_with_a_second_okay_after_a_filler():
+    from local_llm.voice_answer import drop_ack
+
+    assert drop_ack(["好的，已經幫您加入兩杯珍奶。", "還需要什麼嗎？"], "好的。") == [
+        "已經幫您加入兩杯珍奶。",
+        "還需要什麼嗎？",
+    ]
+    assert drop_ack(["好的。", "單號 102。"], "好，幫您送出。") == ["單號 102。"]
+    assert drop_ack(["Sure, I added two teas."], "Sure.") == ["I added two teas."]
+    # nothing said yet, or no acknowledgement: untouched
+    assert drop_ack(["好的，已經加入。"], "") == ["好的，已經加入。"]
+    assert drop_ack(["好喝的四季春已加入。"], "好的。") == ["好喝的四季春已加入。"]

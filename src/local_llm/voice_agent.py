@@ -40,7 +40,7 @@ import httpx
 
 from . import geo_tools, voice_scenarios
 from .speech_live import speakable
-from .voice_answer import compose_note, said_in, unsaid  # noqa: F401  (unsaid: tests)
+from .voice_answer import compose_note, drop_ack, said_in, unsaid  # noqa: F401  (unsaid: tests)
 from .voice_text import (  # noqa: F401  (also used from here by tests and the panel)
     _CJK,
     _PUNCT,
@@ -909,11 +909,11 @@ class VoiceAgent:
                     call["compose_first_s"] = round(self.clock() - started, 3)
                 buffer += item["content"]
                 pieces, buffer = split_sentences(buffer)
-                if not self._say(speech, unsaid(pieces, said), epoch):
+                if not self._say(speech, self._fresh(speech, pieces, said), epoch):
                     break
         if epoch == self.epoch:
             pieces, buffer = split_sentences(buffer, final=True)
-            self._say(speech, unsaid(pieces, said), epoch)
+            self._say(speech, self._fresh(speech, pieces, said), epoch)
         call["compose_s"] = round(self.clock() - started, 3)
         self.emit({"type": "llm", "turn": turn["turn"], "phase": "end", "what": "compose"})
         self._finish_speech(speech)
@@ -923,6 +923,12 @@ class VoiceAgent:
         suffix = "（被使用者打斷）" if epoch != self.epoch else ""
         self._remember("assistant", spoken + suffix)
         self._turn_metrics(turn)
+
+    @staticmethod
+    def _fresh(speech: dict, pieces: list[str], said: str) -> list[str]:
+        """The answer's pieces not said yet this turn, without a second 「好的，」 at its start."""
+        pieces = unsaid(pieces, said)
+        return pieces if speech["seq"] else drop_ack(pieces, said)
 
     # -- speech output -----------------------------------------------------------------------
 
